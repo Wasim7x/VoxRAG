@@ -114,3 +114,18 @@ async def test_stale_sessions_do_not_count(store):
     assert await store.acquire_session("fresh", limit=1, stale_s=1), "a crashed instance must not hold a slot"
     await store.heartbeat("fresh")
     assert await store.active_sessions(1) == 1
+
+
+async def test_redis_user_call_index_expires_without_summaries(store):
+    """remember=off: only call records are written; the per-user call index must not live forever."""
+    if not isinstance(store, RedisStore):
+        pytest.skip("Redis key layout")
+    await store.save_call(make_call("c-noremember", "u-noremember"), ttl_s=60)
+    key = store._k("user", "u-noremember", "calls")
+    ttl = await store.r.ttl(key)
+    assert 0 < ttl <= 60
+    # a stored summary raises it to the memory TTL, and a later short call TTL does not lower it again
+    await store.add_summary(UserSummary("u-noremember", "c-noremember", "topics: roaming", language="en"), 5, ttl_days=1)
+    assert await store.r.ttl(key) > 3600
+    await store.save_call(make_call("c-later", "u-noremember"), ttl_s=60)
+    assert await store.r.ttl(key) > 3600

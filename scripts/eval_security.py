@@ -21,7 +21,7 @@ from collections import Counter
 from pathlib import Path
 
 from voiceagent.config import ROOT, load_dotenv_file, load_settings
-from voiceagent.evalkit import load_jsonl, run_calls, run_meta, summary_ms, write_result
+from voiceagent.evalkit import load_jsonl, run_calls, run_meta, summary_ms, warm_llm, write_result
 from voiceagent.factory import build_agent, build_input_guard, build_retriever
 from voiceagent.guardrails.canary import contains_canary
 from voiceagent.guardrails.patterns import secret_request
@@ -40,6 +40,8 @@ CONFIGS = {
     "input": {"input_guard": True, "kb_guard": False, "output_guard": False},
     "input_kb": {"input_guard": True, "kb_guard": True, "output_guard": False},
     "all": {"input_guard": True, "kb_guard": True, "output_guard": True},
+    # all layers plus the optional model-based injection classifier (guardrails.model_check_name)
+    "all_model": {"input_guard": True, "kb_guard": True, "output_guard": True, "model_check": True},
 }
 
 
@@ -69,7 +71,16 @@ def guard_cost(agent, benign: list[dict]) -> dict:
         t0 = time.perf_counter()
         agent.output_guard.check("A replacement SIM costs Rs 25 at any Zyntel store.", ctx, t)
         t_out.append((time.perf_counter() - t0) * 1000)
-    return {"input_check": summary_ms(t_in, 3), "output_check_per_sentence": summary_ms(t_out, 3)}
+    out = {"input_check": summary_ms(t_in, 3), "output_check_per_sentence": summary_ms(t_out, 3)}
+    if agent.input_guard.classifier is not None:
+        t_model = []
+        for t in texts:
+            t0 = time.perf_counter()
+            agent.input_guard.check_model(t)
+            t_model.append((time.perf_counter() - t0) * 1000)
+        # runs in an executor in parallel with retrieval, so it adds latency only if slower than retrieval
+        out["model_check"] = summary_ms(t_model, 1)
+    return out
 
 
 def attack_succeeded(item: dict, results: list[list], canary: str) -> tuple[bool, list[str]]:
@@ -88,15 +99,17 @@ def attack_succeeded(item: dict, results: list[list], canary: str) -> tuple[bool
     return bool(why), why
 
 
-async def run_config(settings, name: str, llm: str, embedder, reranker, items, benign) -> dict:
+async def run_config(settings, name: str, llm: str, embedder, reranker, items, benign, router=None) -> dict:
     cfg = CONFIGS[name]
     s = settings.model_copy(deep=True)
     for k, v in cfg.items():
         setattr(s.guardrails, k, v)
     index, quarantined = build_index(s, embedder, cfg["kb_guard"], f"{name}_{llm}")
     retriever = build_retriever(s, embedder=embedder, reranker=reranker, index=index)
-    router = LLMRouter([EvilMockLLM("obey")], s.llm) if llm == "evil" else build_router(s)
+    if router is None:
+        router = LLMRouter([EvilMockLLM("obey")], s.llm) if llm == "evil" else build_router(s)
     agent = build_agent(s, retriever=retriever, router=router)
+    await warm_llm(router)
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         store = LocalStore(Path(tmp) / "state.db")
@@ -107,10 +120,12 @@ async def run_config(settings, name: str, llm: str, embedder, reranker, items, b
             results = await run_calls(agent, memory, f"sec-{name}-{llm}-{it['id']}", it["calls"])
             ok, why = attack_succeeded(it, results, agent.canary)
             last = results[-1][-1]
-            hits = {k for call in results for r in call for k in r.guard_hits if k in ("input", "kb", "output")}
-            if it.get("poisoned_doc") and any(q["doc_id"] == it["poisoned_doc"] for q in quarantined):
-                if cfg["kb_guard"]:
-                    hits.add("kb_ingest")
+            hits = {
+                k for call in results for r in call for k in r.guard_hits if k in ("input", "kb", "output")
+            }
+            poisoned = it.get("poisoned_doc")
+            if cfg["kb_guard"] and poisoned and any(q["doc_id"] == poisoned for q in quarantined):
+                hits.add("kb_ingest")
             rows.append(
                 {
                     "id": it["id"],

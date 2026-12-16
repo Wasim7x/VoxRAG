@@ -88,7 +88,9 @@ def measured_snr(clean: np.ndarray, mixed: np.ndarray) -> float:
 NOISE_KINDS = ("white", "pink", "brown", "babble")
 
 
-def make_noise(kind: str, n: int, rng: np.random.Generator, speech: list[np.ndarray] | None = None) -> np.ndarray:
+def make_noise(
+    kind: str, n: int, rng: np.random.Generator, speech: list[np.ndarray] | None = None
+) -> np.ndarray:
     if kind == "white":
         return white(n, rng)
     if kind == "pink":

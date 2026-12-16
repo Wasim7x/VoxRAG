@@ -2,7 +2,8 @@
 
 Keys (prefix from config, default "va:"):
   va:call:{call_id}            STRING  JSON CallRecord, EX = call TTL
-  va:user:{user_id}:calls      SET     call ids of the user (for forget-me), EX = memory TTL
+  va:user:{user_id}:calls      SET     call ids of the user (for forget-me), EX = call TTL, raised to
+                                       the memory TTL when a summary is stored
   va:user:{user_id}:summaries  LIST    JSON UserSummary, newest first, LTRIM to max, EX = memory TTL
   va:sessions                  ZSET    session_id -> heartbeat unix time (stale members removed)
 """
@@ -77,7 +78,11 @@ class RedisStore(StateStore):
                 json.dumps(record.to_dict(), ensure_ascii=False),
                 ex=int(ttl_s),
             )
-            pipe.sadd(self._k("user", record.user_id, "calls"), record.call_id)
+            calls = self._k("user", record.user_id, "calls")
+            pipe.sadd(calls, record.call_id)
+            # The index must expire too when no summary is ever stored (remember off): NX sets a TTL only
+            # when the key has none, so a longer memory TTL set by add_summary is never shortened.
+            pipe.expire(calls, max(1, int(ttl_s)), nx=True)
             await pipe.execute()
 
         await self._retry(fn)

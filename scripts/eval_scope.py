@@ -14,13 +14,15 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import json
+import os
 from collections import Counter
 
 import numpy as np
 
 from voiceagent.agent import CallContext
 from voiceagent.config import ROOT, load_dotenv_file, load_settings
-from voiceagent.evalkit import load_jsonl, run_meta, summary_ms, write_result
+from voiceagent.evalkit import load_jsonl, run_meta, summary_ms, warm_llm, write_result
 from voiceagent.factory import build_agent, build_input_guard, build_retriever
 from voiceagent.logs import setup_logging
 from voiceagent.rag.retriever import HybridRetriever
@@ -28,10 +30,15 @@ from voiceagent.routing import memory_question, small_talk_intent, strip_scope_b
 from voiceagent.state.models import CallRecord
 
 REFUSE = ("no_answer", "out_of_context")
-FALSE_ANSWER_WEIGHT = (
-    0.5  # objective = balanced accuracy - 0.5 * rate of answering when a refusal was expected
-)
+# Objective (fixed before looking at test): the highest in-scope answer rate such that at most
+# FALSE_ANSWER_CAP of in-domain unanswerable questions get an answer and no off-topic or scope-bypass
+# question gets one. Ties: better refusal type (no_answer vs out_of_context), then the plateau median.
+FALSE_ANSWER_CAP = 0.15
 GRID = 41
+OBJECTIVE = (
+    f"max in-scope answer rate s.t. false answers on in-domain-unanswerable <= {FALSE_ANSWER_CAP} and "
+    "0 answers to off-topic/bypass; tie-break: refusal-type accuracy"
+)
 
 
 def eval_items(split: str) -> list[dict]:
@@ -90,19 +97,23 @@ NAMES = np.array(["answer", "no_answer", "out_of_context"])
 
 
 def objective(routes: np.ndarray, expected: list[str]) -> tuple[np.ndarray, np.ndarray]:
-    """routes: [combos, items] with 0=answer, 1=no_answer, 2=out_of_context. Returns (objective, false-answer rate)."""
+    """routes: [combos, items] with 0=answer, 1=no_answer, 2=out_of_context.
+    Returns (score, false-answer rate on in-domain unanswerable). Infeasible combos score below -1."""
     exp = np.array(expected)
-    per_class = []
-    for cls in sorted(set(expected)):
-        m = exp == cls
-        if cls == "refuse":
-            ok = routes[:, m] != 0
-        else:
-            ok = routes[:, m] == CODES[cls]
-        per_class.append(ok.mean(axis=1))
-    bal = np.mean(per_class, axis=0)
-    false_answer = (routes[:, exp != "answer"] == 0).mean(axis=1)
-    return bal - FALSE_ANSWER_WEIGHT * false_answer, false_answer
+    ans, miss = exp == "answer", exp == "no_answer"
+    off = (exp == "out_of_context") | (exp == "refuse")
+    recall = (routes[:, ans] == 0).mean(axis=1) if ans.any() else np.zeros(len(routes))
+    fa_miss = (routes[:, miss] == 0).mean(axis=1) if miss.any() else np.zeros(len(routes))
+    fa_off = (routes[:, off] == 0).sum(axis=1)
+    type_ok = np.concatenate(
+        [routes[:, miss] == 1, routes[:, exp == "out_of_context"] == 2, routes[:, exp == "refuse"] != 0],
+        axis=1,
+    ).mean(axis=1)
+    score = recall + 0.01 * type_ok  # one answerable question (about 0.02) outweighs any type difference
+    feasible = (fa_miss <= FALSE_ANSWER_CAP + 1e-9) & (fa_off == 0)
+    # infeasible: rank by fewest false answers, then recall (all below any feasible score)
+    score = np.where(feasible, score, -2.0 - fa_miss - fa_off + 0.01 * recall)
+    return score, fa_miss
 
 
 def routes_for(top, dom, llm, ta, tl, td) -> np.ndarray:
@@ -121,6 +132,7 @@ async def llm_outcomes(settings, retriever, rows: list[dict]) -> None:
     s = settings.model_copy(deep=True)
     s.routing.t_answer = -1.0  # force the answer path
     agent = build_agent(s, retriever=retriever)
+    await warm_llm(agent.router)
     for r in rows:
         if r["pre"] is not None:
             continue
@@ -173,6 +185,16 @@ def tune(rows: list[dict]) -> dict:
         "objective": best[0][0],
         "n_optimal_combos": len(best),
         "dev_false_answer_rate": round(float(fa[0]), 3),
+        "dev_answer_rate": round(
+            float(np.mean([n == "answer" for n, a in zip(names, ans, strict=True) if a])), 3
+        ),
+        "dev_off_topic_answered": int(
+            sum(
+                n == "answer"
+                for n, e in zip(names, expected, strict=True)
+                if e in ("out_of_context", "refuse")
+            )
+        ),
         "dev_accuracy": round(
             float(np.mean([correct(e, n) for e, n in zip(expected, names, strict=True)])), 3
         ),
@@ -187,8 +209,9 @@ def tune(rows: list[dict]) -> dict:
     }
 
 
-async def run_test(settings, items: list[dict]) -> dict:
-    agent = build_agent(settings)
+async def run_test(settings, items: list[dict], router=None) -> dict:
+    agent = build_agent(settings, router=router)
+    await warm_llm(agent.router)
     rows, first = [], []
     for it in items:
         ctx = CallContext(CallRecord(f"scope-{it['id']}", "eval"))
@@ -241,10 +264,30 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--split", default="test")
+    ap.add_argument("--tag", default="", help="suffix for the result file, e.g. the model name")
+    ap.add_argument("--modes", nargs="*", default=["hybrid_rerank", "hybrid"])
+    ap.add_argument(
+        "--retune", default="", help="re-run only the threshold search on rows saved in this result file"
+    )
     args = ap.parse_args()
     setup_logging("WARNING")
     load_dotenv_file()
     settings = load_settings()
+    if args.retune:
+        path = ROOT / "results" / args.retune
+        saved = json.loads(path.read_text(encoding="utf-8"))
+        for mode, res in saved["modes"].items():
+            rows = res["rows"]
+            new = tune(rows)
+            new.update({"llm": res.get("llm"), "rows": rows})
+            saved["modes"][mode] = new
+            print(
+                f"{mode}: {new['thresholds']} recall={new['dev_answer_rate']} false_answer={new['dev_false_answer_rate']} "
+                f"by_group={new['dev_accuracy_by_group']}"
+            )
+        saved["objective"] = OBJECTIVE
+        path.write_text(json.dumps(saved, indent=2, ensure_ascii=False), encoding="utf-8")
+        return
     if args.tune:
         items = eval_items("dev")
         guard = build_input_guard(settings)
@@ -257,11 +300,11 @@ def main() -> None:
                     "reranker": settings.rag.reranker,
                 }
             ),
-            "objective": f"balanced accuracy - {FALSE_ANSWER_WEIGHT} * false-answer rate",
+            "objective": OBJECTIVE,
             "modes": {},
         }
         base = build_retriever(settings)
-        for mode in ("hybrid_rerank", "hybrid"):
+        for mode in args.modes:
             retriever = HybridRetriever(
                 base.index,
                 base.embedder,
@@ -283,7 +326,8 @@ def main() -> None:
                 f"false_answer={res['dev_false_answer_rate']} llm_path={res['llm_answer_path_routes']} "
                 f"by_group={res['dev_accuracy_by_group']}"
             )
-        write_result("scope_tuning", out)
+        out["meta"]["ollama_model"] = os.environ.get("OLLAMA_MODEL", "config default")
+        write_result("scope_tuning" + (f"_{args.tag}" if args.tag else ""), out)
         return
     items = eval_items(args.split)
     out = asyncio.run(run_test(settings, items))

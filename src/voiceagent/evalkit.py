@@ -111,6 +111,13 @@ def write_result(name: str, payload: dict) -> Path:
     return path
 
 
+async def warm_llm(router, timeout: float = 120.0) -> bool:
+    """Load the model before measuring (a cold Ollama load can exceed the first-token timeout)."""
+    from voiceagent.llm.router import warm_router
+
+    return await warm_router(router, timeout)
+
+
 # --------------------------------------------------------------------------- retrieval metrics
 def recall_at_k(ranked: list[str], gold: set[str], k: int) -> float:
     """1.0 if any gold id is in the top k (hit rate), else 0.0."""
@@ -212,3 +219,31 @@ async def run_calls(agent, memory, user_id: str, calls: list[list[str]], remembe
             await memory.finish_call(record)
         out.append(results)
     return out
+
+
+class Judge:
+    """LLM judge via Ollama (a different, larger model than the default answerer when available)."""
+
+    def __init__(self, spec: str, settings):
+        self.spec = spec
+        self.provider = None
+        if spec.startswith("ollama:"):
+            from voiceagent.llm.ollama_llm import OllamaProvider
+
+            p = OllamaProvider(settings.llm.providers["ollama"])
+            p.model = spec.split(":", 1)[1]
+            ok, why = p.availability()
+            if ok:
+                self.provider = p
+            else:
+                print(f"judge unavailable ({why}); using word-overlap proxy only")
+
+    async def ask(self, prompt: str) -> bool | None:
+        from voiceagent.llm.base import Message
+
+        if self.provider is None:
+            return None
+        text = "".join(
+            [d async for d in self.provider.stream([Message("user", prompt)], JUDGE_SYSTEM, 5, 0.0)]
+        )
+        return parse_yes(text)

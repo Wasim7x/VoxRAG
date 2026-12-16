@@ -1,0 +1,26 @@
+{
+  "librispeech_test_clean": {
+    "available": true,
+    "utterances": 2620,
+    "license": "CC BY 4.0",
+    "source": "https://www.openslr.org/resources/12/test-clean.tar.gz"
+  },
+  "librispeech_test_other": {
+    "available": true,
+    "utterances": 2939,
+    "license": "CC BY 4.0",
+    "source": "https://www.openslr.org/resources/12/test-other.tar.gz"
+  },
+  "svarah": {
+    "available": false,
+    "reason": "gated dataset ai4bharat/Svarah: HF_TOKEN not set (terms must be accepted on the Hub)"
+  },
+  "indicvoices": {
+    "available": false,
+    "reason": "gated dataset ai4bharat/IndicVoices: HF_TOKEN not set (terms must be accepted on the Hub)"
+  },
+  "common_voice": {
+    "available": false,
+    "reason": "The Common Voice dataset repositories on the Hugging Face Hub no longer contain the audio (checked 2026-12-16); a manual download from Mozilla is needed, which this script does not automate."
+  }
+}

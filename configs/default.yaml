@@ -14,7 +14,6 @@ server:
   inbound_queue_frames: 250    # 5 s of 20 ms frames per session
   asr_workers: 4
   tts_workers: 4
-  log_dir: data/logs
 
 audio:
   sample_rate: 16000
@@ -112,7 +111,7 @@ llm:
       base_url: http://localhost:11434
       key_env: ""
       model_env: OLLAMA_MODEL
-      default_model: qwen3:1.7b  # only used when OLLAMA_MODEL is unset; must exist locally
+      default_model: qwen3.5:latest  # only used when OLLAMA_MODEL is unset; must exist locally (D-023)
       keep_alive: 30m
       extra_body: {}
     mock:
@@ -137,10 +136,14 @@ rag:
   mode: hybrid_rerank          # bm25 | dense | hybrid | hybrid_rerank
 
 routing:
-  t_answer: 0.5                # top reranker score needed to answer (tuned on dev)
-  t_low: 0.1                   # above this but below t_answer = in-domain no_answer
-  t_domain: 0.82               # domain similarity above this = in-domain no_answer
+  # Tuned on dev for the default model (results/scope_tuning_qwen3.5.json, DECISIONS D-022). Thresholds are
+  # per model: re-run `scripts/eval_scope.py --tune --tag <model>` when the LLM changes.
+  t_answer: 0.0046             # top reranker score needed to take the answer path
+  t_low: 0.0046                # above this but below t_answer = in-domain no_answer
+  t_domain: 0.8557             # domain similarity above this = in-domain no_answer, else out_of_context
   followup_max_words: 7
+  rewrite: rule          # rule | llm | off (see DECISIONS)
+  rewrite_timeout_s: 3.0
 
 memory:
   enabled: true

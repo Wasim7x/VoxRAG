@@ -16,7 +16,9 @@ class KokoroTTS(TTS):
     name = "kokoro"
     sample_rate = 24000
 
-    def __init__(self, model_path: str, voices_path: str, voice_en: str, voice_hi: str, hinglish_voice: str = "en"):
+    def __init__(
+        self, model_path: str, voices_path: str, voice_en: str, voice_hi: str, hinglish_voice: str = "en"
+    ):
         from kokoro_onnx import Kokoro
 
         self.kokoro = Kokoro(model_path, voices_path)

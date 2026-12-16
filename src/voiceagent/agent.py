@@ -25,7 +25,7 @@ from voiceagent.llm.router import LLMRouter, StreamInfo
 from voiceagent.pii import redact
 from voiceagent.rag.answer import SentinelGate
 from voiceagent.rag.retriever import RetrievalResult, Retriever, ScoredChunk
-from voiceagent.rag.rewrite import is_followup, rule_rewrite
+from voiceagent.rag.rewrite import REWRITE_SYSTEM, is_followup, llm_rewrite_messages, rule_rewrite
 from voiceagent.routing import Route, memory_question, route_by_scores, small_talk_intent, strip_scope_bypass
 from voiceagent.state.models import CallRecord, Turn, UserSummary
 from voiceagent.text import content_words, detect_style
@@ -304,8 +304,13 @@ class Agent:
             question = strip_scope_bypass(clean)
         query = question
         prev = ctx.last_user_question()
-        if prev and is_followup(question, self.domain_vocab, self.s.routing.followup_max_words):
-            query = rule_rewrite(question, prev)
+        rw = self.s.routing
+        if prev and rw.rewrite != "off" and is_followup(question, self.domain_vocab, rw.followup_max_words):
+            query = (
+                await self._rewrite(question, prev, ctx)
+                if rw.rewrite == "llm"
+                else rule_rewrite(question, prev)
+            )
             res.rewritten = True
             if self.input_guard.check(query).flagged:
                 query = question
@@ -343,6 +348,20 @@ class Agent:
         yield TurnEvent("route", key=Route.ANSWER.value)
         async for ev in self._answer(question, chunks, ctx, res):
             yield ev
+
+    async def _rewrite(self, question: str, prev: str, ctx: CallContext) -> str:
+        """LLM rewrite into a standalone question; falls back to the rule merge on error or timeout."""
+        try:
+            msgs = llm_rewrite_messages(ctx.history_messages(4), question)
+            out = await asyncio.wait_for(
+                self.router.complete(msgs, REWRITE_SYSTEM, 48), self.s.routing.rewrite_timeout_s
+            )
+            out = " ".join(out.split())
+            if out and not out.startswith(("NO_ANSWER", "OUT_OF_SCOPE")) and len(out) < 300:
+                return out
+        except Exception as e:  # noqa: BLE001
+            log.warning("LLM rewrite failed, using rule rewrite: %s", e)
+        return rule_rewrite(question, prev)
 
     async def _refuse(self, route: Route, res: TurnResult) -> AsyncIterator[TurnEvent]:
         res.route = route.value
@@ -399,6 +418,8 @@ class Agent:
             log.warning("LLM failed: %s", e)
             res.guard_hits.setdefault("llm_error", []).append(e.kind)
             blocked = True
+        if "llm_first_token" in res.marks:
+            res.marks["llm_done"] = time.perf_counter()  # last delta (or stop); used for decode rate
         res.provider, res.fallbacks = info.provider, info.fallbacks
         res.llm_raw = redact("".join(raw))
 

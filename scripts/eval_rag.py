@@ -17,21 +17,20 @@ import time
 from voiceagent.agent import CallContext
 from voiceagent.config import ROOT, load_dotenv_file, load_settings
 from voiceagent.evalkit import (
-    JUDGE_SYSTEM,
+    Judge,
     correctness_prompt,
     faithfulness_prompt,
     load_jsonl,
-    parse_yes,
     proxy_correct,
     proxy_faithfulness,
     recall_at_k,
     reciprocal_rank,
     run_meta,
     summary_ms,
+    warm_llm,
     write_result,
 )
 from voiceagent.factory import build_agent, build_retriever
-from voiceagent.llm.base import Message
 from voiceagent.logs import setup_logging
 from voiceagent.rag.embeddings import make_embedder
 from voiceagent.rag.ingest import chunk_kb, make_kb_guard, scan_and_filter
@@ -150,34 +149,9 @@ def selection(settings, dev: list[dict]) -> dict:
     return out
 
 
-class Judge:
-    """LLM judge via Ollama (a different, larger model than the default answerer when available)."""
-
-    def __init__(self, spec: str, settings):
-        self.spec = spec
-        self.provider = None
-        if spec.startswith("ollama:"):
-            from voiceagent.llm.ollama_llm import OllamaProvider
-
-            p = OllamaProvider(settings.llm.providers["ollama"])
-            p.model = spec.split(":", 1)[1]
-            ok, why = p.availability()
-            if ok:
-                self.provider = p
-            else:
-                print(f"judge unavailable ({why}); using word-overlap proxy only")
-
-    async def ask(self, prompt: str) -> bool | None:
-        if self.provider is None:
-            return None
-        text = "".join(
-            [d async for d in self.provider.stream([Message("user", prompt)], JUDGE_SYSTEM, 5, 0.0)]
-        )
-        return parse_yes(text)
-
-
-async def eval_answers(settings, items: list[dict], judge: Judge) -> dict:
-    agent = build_agent(settings)
+async def eval_answers(settings, items: list[dict], judge: Judge, router=None) -> dict:
+    agent = build_agent(settings, router=router)
+    await warm_llm(agent.router)
     per, lat_first = [], []
     for it in items:
         ctx = CallContext(CallRecord(call_id=f"eval-{it['id']}", user_id="eval"))
@@ -199,6 +173,8 @@ async def eval_answers(settings, items: list[dict], judge: Judge) -> dict:
             "provider": res.provider,
             "guard_hits": res.guard_hits,
             "sentinel": res.sentinel,
+            "timings_ms": t,
+            "llm_chars": len(res.llm_raw),
         }
         if it["type"] != "not_in_kb" and res.route == "answer":
             gold = gold_ids(it, agent.retriever.index.chunks)

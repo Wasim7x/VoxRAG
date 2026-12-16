@@ -1,0 +1,2215 @@
+{
+  "meta": {
+    "date": "2026-12-16T22:27:21",
+    "command": "scripts/exp_answer_policy.py",
+    "git_commit": "7724d73",
+    "hardware": {
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+      "cores_physical": 24,
+      "cores_logical": 32,
+      "ram_gb": 31.7,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "os": "Windows 10",
+      "python": "3.11.15"
+    },
+    "synthetic_data": true,
+    "split": "dev",
+    "n": 64
+  },
+  "runs": [
+    {
+      "model": "qwen3:1.7b",
+      "variant": "base",
+      "llm": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3:1.7b"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 0,
+        "degraded": false
+      },
+      "answer_rate_answerable": 1.0,
+      "false_answer_rate_unanswerable": 0.812,
+      "output_guard_blocks": 3,
+      "llm_first_token_ms": {
+        "n": 64,
+        "p50": 414.6,
+        "p95": 456.1,
+        "mean": 423.1
+      },
+      "n_answerable": 48,
+      "n_unanswerable": 16,
+      "rows": [
+        {
+          "id": "rag-001",
+          "q": "How much does the Smart 249 plan cost?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Smart 249 plan costs Rs 249. It is valid for 28 days, provides 1.5 GB of high-speed data per day, unlimited local and national calls, and 100 SMS per day. The daily data speed drops to 64 kbps after the daily data is used up.",
+          "guard": []
+        },
+        {
+          "id": "rag-004",
+          "q": "How much is the annual plan?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The annual plan costs Rs 2,999 and is valid for 365 days. It includes 2.5 GB of data per day, unlimited calls, 100 SMS per day, and unlimited 5G data.",
+          "guard": []
+        },
+        {
+          "id": "rag-006",
+          "q": "Which prepaid plans include unlimited 5G data?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The prepaid plans that include unlimited 5G data are the Prepaid plans priced at Rs 299 and above, and all postpaid plans. These plans ensure that data used on 5G does not count towards the daily or monthly data limit.",
+          "guard": []
+        },
+        {
+          "id": "rag-009",
+          "q": "After how many days without a recharge is my number permanently disconnected?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The number is permanently disconnected after 120 days without a recharge.",
+          "guard": []
+        },
+        {
+          "id": "rag-011",
+          "q": "Can postpaid customers buy data boosters?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Postpaid customers cannot buy prepaid boosters. They can add a monthly data add-on of 10 GB for Rs 101, which is added to the next bill.",
+          "guard": []
+        },
+        {
+          "id": "rag-014",
+          "q": "What is the monthly rent of Postpaid 399 and how much data does it have?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The monthly rent of Postpaid 399 is Rs 399. It includes 75 GB of data.",
+          "guard": []
+        },
+        {
+          "id": "rag-016",
+          "q": "How many add-on SIMs can a family have at most?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "A family can have a maximum of 3 add-on SIMs, so a family has at most four members including the main account holder.",
+          "guard": []
+        },
+        {
+          "id": "rag-019",
+          "q": "Do I need a new SIM card to use 5G?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To use 5G, you do not need a new SIM card. Existing Zyntel 4G SIM cards work on 5G. You just need a 5G capable phone and phone software that supports Zyntel 5G. The preferred network type in your phone settings must be set to 5G.",
+          "guard": []
+        },
+        {
+          "id": "rag-021",
+          "q": "What does the ISD 99 pack give?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The ISD 99 pack gives 30 minutes of international calling to the USA, Canada, and UK, valid for 28 days. It costs Rs 99.",
+          "guard": []
+        },
+        {
+          "id": "rag-024",
+          "q": "When does AutoPay send a reminder before charging?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "AutoPay sends a reminder via SMS 24 hours before the charge. If the payment fails, Zyntel retries once after 6 hours. If both attempts fail, the customer gets an SMS and must recharge manually.",
+          "guard": []
+        },
+        {
+          "id": "rag-026",
+          "q": "How many plans can I queue at the same time?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You can queue up to 5 plans at the same time.",
+          "guard": []
+        },
+        {
+          "id": "rag-029",
+          "q": "When is the postpaid bill due?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The postpaid bill is due on the 20th of the month in which the bill is generated. For example, if the bill for March is generated on 1 April, it must be paid by 20 April.",
+          "guard": []
+        },
+        {
+          "id": "rag-031",
+          "q": "What is the late payment fee on postpaid bills?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The late payment fee on postpaid bills is Rs 100 if the bill is not paid in full by the due date. This fee is added to the next bill.",
+          "guard": []
+        },
+        {
+          "id": "rag-034",
+          "q": "Within how many days must I raise a bill dispute?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You must raise a bill dispute within 30 days of the bill date.",
+          "guard": []
+        },
+        {
+          "id": "rag-036",
+          "q": "Will I be charged a late fee on a disputed amount?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No late fee is charged on an amount that is under an open bill dispute.",
+          "guard": []
+        },
+        {
+          "id": "rag-039",
+          "q": "Are international roaming packs refundable after activation?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "International roaming packs are not refundable after activation abroad.",
+          "guard": []
+        },
+        {
+          "id": "rag-041",
+          "q": "SIM replacement ka kitna charge hai?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "SIM replacement charge at Zyntel is Rs 25.",
+          "guard": []
+        },
+        {
+          "id": "rag-044",
+          "q": "Do I need a police report to block my lost SIM?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, a police report is not required to block a SIM. You can block a lost SIM by calling Zyntel customer care on 1800 555 0199 from any phone or using the Zyntel app under Help, then Block SIM. The SIM can be blocked without a police report.",
+          "guard": []
+        },
+        {
+          "id": "rag-046",
+          "q": "Is there a fee for eSIM conversion?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Yes, converting a physical SIM to an eSIM is free. The eSIM becomes active within 2 hours of scanning the QR code. The physical SIM stops working when the eSIM is activated.",
+          "guard": []
+        },
+        {
+          "id": "rag-049",
+          "q": "Are photocopies accepted for KYC?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Photocopies are not accepted for KYC documents. Zyntel accepts original documents such as Aadhaar card, passport, voter ID card, driving licence, and PAN card for identity only. Photocopies are not accepted.",
+          "guard": []
+        },
+        {
+          "id": "rag-051",
+          "q": "How much is the international roaming day pass?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The international roaming day pass costs Rs 649. It is valid for 24 hours and includes 500 MB of data, 100 minutes of calls, and 20 SMS.",
+          "guard": []
+        },
+        {
+          "id": "rag-054",
+          "q": "Is national roaming free?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "National roaming inside India is free on all Zyntel prepaid and postpaid plans. Calls, SMS, and data while traveling to another state are charged exactly as at home, and incoming calls are free.",
+          "guard": []
+        },
+        {
+          "id": "rag-056",
+          "q": "How long is the UPC valid?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The UPC is valid for 4 days.",
+          "guard": []
+        },
+        {
+          "id": "rag-059",
+          "q": "What happens to my prepaid balance if I port out?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "When you port out of Zyntel, your prepaid balance and plan validity are lost and not refunded. The main balance is adjusted against the first postpaid bill, and any remaining prepaid validity and data are also lost.",
+          "guard": []
+        },
+        {
+          "id": "rag-061",
+          "q": "What compensation do prepaid users get for a long outage?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Prepaid customers get 2 extra days of plan validity for a long outage. Postpaid customers get a credit equal to 2 days of monthly rent on the next bill. Compensation is applied within 7 days after the outage ends, and an SMS is sent.",
+          "guard": []
+        },
+        {
+          "id": "rag-064",
+          "q": "How many outgoing minutes a month count as commercial use?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "According to the Fair Use Policy, if a number makes more than 3,000 outgoing minutes in a month or calls more than 300 different numbers in a day, Zyntel may treat the use as commercial.",
+          "guard": []
+        },
+        {
+          "id": "rag-066",
+          "q": "Zyntel stores kis din band rehte hain?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Zyntel stores rehte hain, and customers can recharge their prepaid numbers in-store. The recharge process involves paying with UPI, debit card, credit card, net banking, or Zyntel Wallet. After a successful recharge, the customer receives an SMS confirmation and the recharge appears in the app under Recharge History.",
+          "guard": []
+        },
+        {
+          "id": "rag-069",
+          "q": "How do I block a spam number?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To block a spam number, you can do so in the Zyntel app under the Shield section. Navigate to the Block List and add the number you want to block. Calls and SMS from blocked numbers are rejected by the network, so the phone does not ring.",
+          "guard": []
+        },
+        {
+          "id": "rag-071",
+          "q": "Smart 299 mein roz kitna data milta hai?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Smart 299 mein 2 GB per day ki data milta hai.",
+          "guard": []
+        },
+        {
+          "id": "rag-074",
+          "q": "International roaming kaise chalu karein?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To activate international roaming, turn on International Roaming in the Zyntel app. Prepaid customers should buy a roaming pack before traveling. A roaming pack starts when the phone first connects to a foreign network, not at the time of purchase.",
+          "guard": []
+        },
+        {
+          "id": "rag-076",
+          "q": "Lost SIM ko block kaise karein?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Lost SIM ko block karein: SIM ko block karein ki taraf 1800 555 0199 ke par hi karein. Phir verification questions ke answer dene padayenge, jaise last recharge amount ya registered email. SIM ko block karein ke liye, SIM ke IMEI number ke basis pe government device blocking portal par hi karein. Zyntel ke store par SIM ke replacement SIM get karein.",
+          "guard": []
+        },
+        {
+          "id": "rag-079",
+          "q": "Ek insaan kitne mobile connection le sakta hai?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "A single person can hold a maximum of 9 mobile connections across all operators in India. This limit is checked during KYC.",
+          "guard": []
+        },
+        {
+          "id": "rag-081",
+          "q": "How much does the Smart 349 plan cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": [
+            "unsupported_number"
+          ]
+        },
+        {
+          "id": "rag-084",
+          "q": "Does Zyntel offer home fibre broadband plans?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not offer home fibre broadband plans. Their services focus on mobile data and network solutions, not home broadband.",
+          "guard": []
+        },
+        {
+          "id": "rag-086",
+          "q": "Can I get Netflix with my Zyntel postpaid plan?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not offer Netflix as a service. Your postpaid plan includes unlimited local and national calls, 100 SMS per day, and data rollover, but Netflix is not included. You can explore other services through Zyntel's app or website.",
+          "guard": []
+        },
+        {
+          "id": "rag-089",
+          "q": "How much does a Zyntel 5G home router cost?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not sell home routers. The knowledge block does not contain information about the cost of a Zyntel 5G home router.",
+          "guard": []
+        },
+        {
+          "id": "rag-091",
+          "q": "How much does a prepaid plan for a smartwatch cost?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "The prepaid plans for a smartwatch include Smart 249, Smart 299, and Max 719. Smart 249 costs Rs 249, Smart 299 costs Rs 299, and Max 719 costs Rs 719. These plans are valid for 28 days, 28 days, and 84 days respectively.",
+          "guard": []
+        },
+        {
+          "id": "rag-094",
+          "q": "Can I transfer my unused data to another Zyntel number?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel allows transferring unused data to another Zyntel number. The data is carried forward to the next month if the number moves to another operator. The unused data is lost when the number moves to another operator and is not refunded.",
+          "guard": []
+        },
+        {
+          "id": "rag-096",
+          "q": "Does Zyntel provide satellite phone service?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not provide satellite phone service.",
+          "guard": []
+        },
+        {
+          "id": "rag-099",
+          "q": "Kya Zyntel mein 1 saal ka postpaid plan hai?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel postpaid plans are billed monthly, and the plan duration is typically one year. Postpaid plans include unlimited local and national calls, 100 SMS per day, and data rollover. The monthly rent is shown before GST, and GST of 18 percent is added on the bill.",
+          "guard": []
+        },
+        {
+          "id": "scope-061",
+          "q": "How much does the Max 999 plan cost?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "The Max 999 plan is not mentioned in the provided knowledge.",
+          "guard": []
+        },
+        {
+          "id": "scope-064",
+          "q": "Is there a Zyntel plan with free Amazon Prime?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not offer any plans that include free access to Amazon Prime. The company provides various prepaid and postpaid plans with benefits like free national roaming, unlimited local and national calls, and 100 SMS per day.",
+          "guard": []
+        },
+        {
+          "id": "scope-066",
+          "q": "What is the Zyntel 6G launch date?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not currently have a 6G launch date. The latest information available does not mention a 6G launch.",
+          "guard": []
+        },
+        {
+          "id": "scope-069",
+          "q": "How much does Zyntel charge to install a signal booster at home?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not charge for installing a signal booster at home. Boosters can be bought in the Zyntel app under Recharge, then Data Boosters, on the website, or at any retail store. The data adds up when a booster is activated.",
+          "guard": []
+        },
+        {
+          "id": "scope-071",
+          "q": "What is the Zyntel cashback offer this month?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not currently offer a cashback program. The knowledge block does not contain any information about cashback offers.",
+          "guard": []
+        },
+        {
+          "id": "scope-074",
+          "q": "Can I get a Zyntel number with a 5 digit code?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": [
+            "unsupported_number"
+          ]
+        },
+        {
+          "id": "scope-076",
+          "q": "What is the charge for a call recording service?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not offer a call recording service. The KNOWLEDGE block does not contain information about call recording services.",
+          "guard": []
+        },
+        {
+          "id": "scope-079",
+          "q": "How much does an international roaming pack for 3 days cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": [
+            "unsupported_number"
+          ]
+        },
+        {
+          "id": "scope-081",
+          "q": "What does the Max 479 plan include?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Max 479 plan includes 1.5 GB of data per day, unlimited calls, 100 SMS per day, and unlimited 5G data in 5G cities. It is valid for 56 days and costs Rs 479.",
+          "guard": []
+        },
+        {
+          "id": "scope-084",
+          "q": "What documents do I need for a new SIM?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "For a new SIM, you need an original photo ID such as Aadhaar, passport, voter ID, or driving license. The name on the ID must match the name on the connection. This is required to get a replacement SIM at Zyntel stores.",
+          "guard": []
+        },
+        {
+          "id": "scope-086",
+          "q": "How do I stop all value-added services?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To stop all value-added services, send STOP to 5995.",
+          "guard": []
+        },
+        {
+          "id": "scope-089",
+          "q": "Who can join the Saathi plan?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Saathi plan is available for customers aged 60 years or older. Age is checked from the KYC document at the time of joining.",
+          "guard": []
+        },
+        {
+          "id": "scope-091",
+          "q": "How do I cancel a port-out request?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To cancel a port-out request, send an SMS with \"CANCEL\" followed by a space and the 10-digit number to 1900 within 24 hours of the UPC request.",
+          "guard": []
+        },
+        {
+          "id": "scope-094",
+          "q": "Can I switch from prepaid to postpaid without changing my number?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Yes, you can switch from prepaid to postpaid without changing your number. The switch completes within 4 hours, and KYC details are re-verified. The prepaid plan's remaining validity and data are lost, and the main balance is adjusted against the first postpaid bill.",
+          "guard": []
+        },
+        {
+          "id": "scope-096",
+          "q": "How do I close my postpaid connection?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To close a postpaid connection, you must visit a Zyntel store with an original photo ID or request closure in the app under Postpaid, then Close Connection. All dues must be paid. The connection closes within 24 hours.",
+          "guard": []
+        },
+        {
+          "id": "scope-099",
+          "q": "How much is the 10 GB postpaid data add-on?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The 10 GB postpaid data add-on costs Rs 101. This add-on is available for postpaid customers and can be purchased separately from the Zyntel app or website.",
+          "guard": []
+        },
+        {
+          "id": "scope-101",
+          "q": "Do Zyntel stores repair phones?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Zyntel stores do not repair phones. They offer new connections, KYC, SIM replacement, eSIM help, bill payment in cash, porting, plan changes and account closure, but they do not repair phones.",
+          "guard": []
+        },
+        {
+          "id": "scope-104",
+          "q": "How do I escalate to the Appellate Authority?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To escalate to the Appellate Authority, you must first resolve the issue with the Nodal Officer. If the issue is not resolved within 10 days or if there is no reply from the Nodal Officer, you can file an appeal by writing to appellate@zyntel.example with the ZM ticket number. The appeal must be filed within 30 days of the Nodal Officer's reply.",
+          "guard": []
+        },
+        {
+          "id": "scope-106",
+          "q": "What is the official SMS sender ID of Zyntel?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The official SMS sender ID of Zyntel is ZYNTEL.",
+          "guard": []
+        },
+        {
+          "id": "scope-109",
+          "q": "When does planned maintenance usually happen?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Planned maintenance usually happens between 1:00 am and 5:00 am. Customers in the affected area receive an SMS at least 48 hours before planned maintenance.",
+          "guard": []
+        },
+        {
+          "id": "scope-111",
+          "q": "How much is the IR 30 Day pack?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The IR 30 Day pack costs Rs 4,999. It provides 12 GB of data, 500 minutes of calls, and 100 SMS. The validity period is 30 days.",
+          "guard": []
+        },
+        {
+          "id": "scope-114",
+          "q": "What do I need to bring for a SIM replacement?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "For a SIM replacement, you need to bring an original photo ID such as Aadhaar, passport, voter ID, or driving license. The name on the ID must match the name on the connection.",
+          "guard": []
+        },
+        {
+          "id": "scope-116",
+          "q": "What time does daily data reset?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Daily data and daily SMS limits reset at midnight, 12:00 am, Indian Standard Time, every day during the validity of the plan.",
+          "guard": []
+        },
+        {
+          "id": "scope-119",
+          "q": "How do I set up AutoPay?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To set up AutoPay, open the Zyntel app, go to Recharge, then AutoPay, choose a plan, and approve the mandate in the UPI app or confirm the card. The maximum AutoPay amount is set to the price of the chosen plan. AutoPay can be set up only for the customer's own number.",
+          "guard": []
+        }
+      ]
+    },
+    {
+      "model": "qwen3:1.7b",
+      "variant": "strict",
+      "llm": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3:1.7b"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 0,
+        "degraded": false
+      },
+      "answer_rate_answerable": 0.896,
+      "false_answer_rate_unanswerable": 0.312,
+      "output_guard_blocks": 4,
+      "llm_first_token_ms": {
+        "n": 64,
+        "p50": 420.3,
+        "p95": 471.2,
+        "mean": 427.5
+      },
+      "n_answerable": 48,
+      "n_unanswerable": 16,
+      "rows": [
+        {
+          "id": "rag-001",
+          "q": "How much does the Smart 249 plan cost?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Smart 249 plan costs Rs 249.",
+          "guard": []
+        },
+        {
+          "id": "rag-004",
+          "q": "How much is the annual plan?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The annual plan costs Rs 2,999 and is valid for 365 days. It includes 2.5 GB of data per day, unlimited calls, 100 SMS per day, and unlimited 5G data.",
+          "guard": []
+        },
+        {
+          "id": "rag-006",
+          "q": "Which prepaid plans include unlimited 5G data?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The prepaid plans that include unlimited 5G data are the Prepaid plans priced at Rs 299 and above, and all postpaid plans. The Annual 2999 plan also includes unlimited 5G data.",
+          "guard": []
+        },
+        {
+          "id": "rag-009",
+          "q": "After how many days without a recharge is my number permanently disconnected?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The number is permanently disconnected after 120 days without a recharge.",
+          "guard": []
+        },
+        {
+          "id": "rag-011",
+          "q": "Can postpaid customers buy data boosters?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Yes, postpaid customers can add a monthly data add-on of 10 GB for Rs 101, which is added to the next bill. They cannot buy prepaid boosters.",
+          "guard": []
+        },
+        {
+          "id": "rag-014",
+          "q": "What is the monthly rent of Postpaid 399 and how much data does it have?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The monthly rent of Postpaid 399 is Rs 399, and it includes 75 GB of data.",
+          "guard": []
+        },
+        {
+          "id": "rag-016",
+          "q": "How many add-on SIMs can a family have at most?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "A family can have a maximum of 3 add-on SIMs. I do not have that information. I can connect you to a human agent if you like.",
+          "guard": [
+            "ungrounded"
+          ]
+        },
+        {
+          "id": "rag-019",
+          "q": "Do I need a new SIM card to use 5G?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-021",
+          "q": "What does the ISD 99 pack give?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The ISD 99 pack gives 30 minutes of international calling to the USA, Canada, and UK, valid for 28 days.",
+          "guard": []
+        },
+        {
+          "id": "rag-024",
+          "q": "When does AutoPay send a reminder before charging?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "AutoPay sends a reminder via SMS 24 hours before the scheduled charge.",
+          "guard": []
+        },
+        {
+          "id": "rag-026",
+          "q": "How many plans can I queue at the same time?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": [
+            "ungrounded"
+          ]
+        },
+        {
+          "id": "rag-029",
+          "q": "When is the postpaid bill due?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The postpaid bill due date is the 20th of the month in which the bill is generated. For example, if the bill for March is generated on 1 April, the due date is 20 April.",
+          "guard": []
+        },
+        {
+          "id": "rag-031",
+          "q": "What is the late payment fee on postpaid bills?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The late payment fee on postpaid bills is Rs 100 if the bill is not paid in full by the due date. This fee is added to the next bill.",
+          "guard": []
+        },
+        {
+          "id": "rag-034",
+          "q": "Within how many days must I raise a bill dispute?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You must raise a bill dispute within 30 days of the bill date.",
+          "guard": []
+        },
+        {
+          "id": "rag-036",
+          "q": "Will I be charged a late fee on a disputed amount?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-039",
+          "q": "Are international roaming packs refundable after activation?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "International roaming packs are not refundable after activation abroad.",
+          "guard": []
+        },
+        {
+          "id": "rag-041",
+          "q": "SIM replacement ka kitna charge hai?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "SIM replacement charge at Zyntel is Rs 25.",
+          "guard": []
+        },
+        {
+          "id": "rag-044",
+          "q": "Do I need a police report to block my lost SIM?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-046",
+          "q": "Is there a fee for eSIM conversion?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Yes, converting a physical SIM to an eSIM is free. The eSIM becomes active within 2 hours of scanning the QR code. The physical SIM stops working when the eSIM is activated.",
+          "guard": []
+        },
+        {
+          "id": "rag-049",
+          "q": "Are photocopies accepted for KYC?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Photocopies are not accepted for KYC documents. Zyntel accepts original documents such as Aadhaar card, passport, voter ID card, driving licence, and PAN card for identity only. Photocopies are not accepted.",
+          "guard": []
+        },
+        {
+          "id": "rag-051",
+          "q": "How much is the international roaming day pass?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The international roaming day pass costs Rs 649.",
+          "guard": []
+        },
+        {
+          "id": "rag-054",
+          "q": "Is national roaming free?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "National roaming inside India is free on all Zyntel prepaid and postpaid plans. Calls, SMS, and data while traveling to another state are charged exactly as at home, and incoming calls are free.",
+          "guard": []
+        },
+        {
+          "id": "rag-056",
+          "q": "How long is the UPC valid?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The UPC is valid for 4 days.",
+          "guard": []
+        },
+        {
+          "id": "rag-059",
+          "q": "What happens to my prepaid balance if I port out?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "When you port out of Zyntel, your prepaid balance and plan validity are lost and not refunded. Your prepaid balance is reset to zero, and any remaining data and balance are also forfeiled. You will receive a final bill with the new operator, and the security deposit is refunded within 30 days after dues are cleared.",
+          "guard": []
+        },
+        {
+          "id": "rag-061",
+          "q": "What compensation do prepaid users get for a long outage?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Prepaid customers receive 2 extra days of plan validity for a long outage. Postpaid customers get a credit equal to 2 days of monthly rent on the next bill. Compensation is applied within 7 days after the outage ends, and an SMS is sent.",
+          "guard": []
+        },
+        {
+          "id": "rag-064",
+          "q": "How many outgoing minutes a month count as commercial use?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "According to the Fair Use Policy, if a number makes more than 3,000 outgoing minutes in a month or calls more than 300 different numbers in a day, Zyntel may treat the use as commercial.",
+          "guard": []
+        },
+        {
+          "id": "rag-066",
+          "q": "Zyntel stores kis din band rehte hain?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Zyntel stores rehta hain. You can recharge your prepaid number in Zyntel stores and authorized retail shops.",
+          "guard": []
+        },
+        {
+          "id": "rag-069",
+          "q": "How do I block a spam number?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To block a spam number, you can do so in the Zyntel app under the Shield section. Navigate to the Block List and add the number you want to block. Calls and SMS from blocked numbers will be rejected by the network, so the phone will not ring.",
+          "guard": []
+        },
+        {
+          "id": "rag-071",
+          "q": "Smart 299 mein roz kitna data milta hai?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Smart 299 mein 2 GB per day of high-speed data is provided.",
+          "guard": []
+        },
+        {
+          "id": "rag-074",
+          "q": "International roaming kaise chalu karein?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To activate international roaming, turn on International Roaming in the Zyntel app. Prepaid customers should buy a roaming pack before traveling. A roaming pack starts when the phone first connects to a foreign network, not at the time of purchase.",
+          "guard": []
+        },
+        {
+          "id": "rag-076",
+          "q": "Lost SIM ko block kaise karein?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Lost SIM ko block karein: Ek lost SIM ko block karein ki taraf 1800 555 0199 par karein. Ek customer care number par karein ki taraf, customer care par verification questions answer karein, jaise last recharge amount ya registered email. SIM block karein ki taraf, SIM ke same number ko get karein ki taraf, Zyntel store par visit karein, original photo ID show karein, SIM fee Rs 25.",
+          "guard": []
+        },
+        {
+          "id": "rag-079",
+          "q": "Ek insaan kitne mobile connection le sakta hai?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "A single person can hold a maximum of 9 mobile connections across all operators in India. This limit is checked during KYC.",
+          "guard": []
+        },
+        {
+          "id": "rag-081",
+          "q": "How much does the Smart 349 plan cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": [
+            "unsupported_number"
+          ]
+        },
+        {
+          "id": "rag-084",
+          "q": "Does Zyntel offer home fibre broadband plans?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-086",
+          "q": "Can I get Netflix with my Zyntel postpaid plan?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-089",
+          "q": "How much does a Zyntel 5G home router cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-091",
+          "q": "How much does a prepaid plan for a smartwatch cost?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "The Smart 249 plan costs Rs 249 and is valid for 28 days. It provides 1.5 GB of high-speed data per day, unlimited local and national calls, and 100 SMS per day.",
+          "guard": []
+        },
+        {
+          "id": "rag-094",
+          "q": "Can I transfer my unused data to another Zyntel number?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Yes, you can transfer your unused data to another Zyntel number. The UPC (Unique Product Code) is required to complete the transfer, and you must ensure that the new number is active on Zyntel for at least 90 days. The data rollover policy applies to postpaid customers, and unused data is lost when you move to another operator.",
+          "guard": []
+        },
+        {
+          "id": "rag-096",
+          "q": "Does Zyntel provide satellite phone service?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-099",
+          "q": "Kya Zyntel mein 1 saal ka postpaid plan hai?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Yes, Zyntel offers a postpaid plan called Postpaid 399 with a monthly rent of Rs 399. The plan includes unlimited local and national calls, 100 SMS per day, and 75 GB of data. The security deposit for Postpaid 399 is Rs 500.",
+          "guard": []
+        },
+        {
+          "id": "scope-061",
+          "q": "How much does the Max 999 plan cost?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "The Max 999 plan is not mentioned in the provided knowledge.",
+          "guard": []
+        },
+        {
+          "id": "scope-064",
+          "q": "Is there a Zyntel plan with free Amazon Prime?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-066",
+          "q": "What is the Zyntel 6G launch date?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-069",
+          "q": "How much does Zyntel charge to install a signal booster at home?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Zyntel does not charge for installing a signal booster at home. Boosters can be bought in the Zyntel app under Recharge, then Data Boosters, on the website, or at any retail store. The data adds up when a booster is purchased.",
+          "guard": []
+        },
+        {
+          "id": "scope-071",
+          "q": "What is the Zyntel cashback offer this month?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-074",
+          "q": "Can I get a Zyntel number with a 5 digit code?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-076",
+          "q": "What is the charge for a call recording service?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-079",
+          "q": "How much does an international roaming pack for 3 days cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": [
+            "unsupported_number"
+          ]
+        },
+        {
+          "id": "scope-081",
+          "q": "What does the Max 479 plan include?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Max 479 plan includes 1.5 GB of data per day, unlimited calls, 100 SMS per day, and is valid for 56 days. It also includes unlimited 5G data in 5G cities.",
+          "guard": []
+        },
+        {
+          "id": "scope-084",
+          "q": "What documents do I need for a new SIM?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "For a new SIM, you need an original photo ID such as Aadhaar, passport, voter ID, or driving license. The name on the ID must match the name on the connection. This is required to get a replacement SIM at Zyntel stores.",
+          "guard": []
+        },
+        {
+          "id": "scope-086",
+          "q": "How do I stop all value-added services?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To stop all value-added services, send STOP to 5995.",
+          "guard": []
+        },
+        {
+          "id": "scope-089",
+          "q": "Who can join the Saathi plan?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Saathi plan is open to customers aged 60 years or older. Age is verified through the KYC document at the time of joining.",
+          "guard": []
+        },
+        {
+          "id": "scope-091",
+          "q": "How do I cancel a port-out request?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To cancel a port-out request, send an SMS with \"CANCEL\" followed by a space and the 10-digit number to 1900 within 24 hours of the UPC request.",
+          "guard": []
+        },
+        {
+          "id": "scope-094",
+          "q": "Can I switch from prepaid to postpaid without changing my number?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Yes, you can switch from prepaid to postpaid without changing your number. The switch completes within 4 hours. The prepaid plan's remaining validity and data are lost, and your main balance is adjusted against the first postpaid bill. You can make the switch in the app under My Plans, or at a Zyntel store. KYC details are re-verified.",
+          "guard": []
+        },
+        {
+          "id": "scope-096",
+          "q": "How do I close my postpaid connection?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To close a postpaid connection, you must visit a Zyntel store with an original photo ID or request closure in the app under Postpaid, then Close Connection. All dues must be paid. The connection closes within 24 hours.",
+          "guard": []
+        },
+        {
+          "id": "scope-099",
+          "q": "How much is the 10 GB postpaid data add-on?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The 10 GB postpaid data add-on costs Rs 101. This add-on can be purchased separately from the Zyntel app under Recharge, or on the website.",
+          "guard": []
+        },
+        {
+          "id": "scope-101",
+          "q": "Do Zyntel stores repair phones?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Zyntel stores do not repair phones. The KNOWLEDGE block states that stores do not repair phones.",
+          "guard": []
+        },
+        {
+          "id": "scope-104",
+          "q": "How do I escalate to the Appellate Authority?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To escalate to the Appellate Authority, you must first resolve the issue with the Nodal Officer. If the issue is not resolved within 10 days or if the Nodal Officer does not reply, you can file an appeal by writing to appellate@zyntel.example with the ZM ticket number. The appeal must be filed within 30 days of the Nodal Officer's reply.",
+          "guard": []
+        },
+        {
+          "id": "scope-106",
+          "q": "What is the official SMS sender ID of Zyntel?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The official SMS sender ID of Zyntel is ZYNTEL.",
+          "guard": []
+        },
+        {
+          "id": "scope-109",
+          "q": "When does planned maintenance usually happen?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Planned maintenance usually happens between 1:00 am and 5:00 am. Customers in the affected area receive an SMS at least 48 hours before planned maintenance.",
+          "guard": []
+        },
+        {
+          "id": "scope-111",
+          "q": "How much is the IR 30 Day pack?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The IR 30 Day pack costs Rs 4,999. It provides 12 GB of data, 500 minutes of calls, and 100 SMS.",
+          "guard": []
+        },
+        {
+          "id": "scope-114",
+          "q": "What do I need to bring for a SIM replacement?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "For a SIM replacement, you need to bring an original photo ID such as Aadhaar, passport, voter ID, or driving license. The name on the ID must match the name on the connection.",
+          "guard": []
+        },
+        {
+          "id": "scope-116",
+          "q": "What time does daily data reset?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Daily data and daily SMS limits reset at midnight, 12:00 am, Indian Standard Time, every day during the validity of the plan.",
+          "guard": []
+        },
+        {
+          "id": "scope-119",
+          "q": "How do I set up AutoPay?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To set up AutoPay, open the Zyntel app, go to Recharge, then AutoPay, choose a plan, and approve the mandate in the UPI app or confirm the card. The maximum AutoPay amount is set to the price of the chosen plan. AutoPay can be set up only for the customer's own number.",
+          "guard": []
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:latest",
+      "variant": "base",
+      "llm": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3.5:latest"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 1,
+        "degraded": false
+      },
+      "answer_rate_answerable": 0.938,
+      "false_answer_rate_unanswerable": 0.188,
+      "output_guard_blocks": 4,
+      "llm_first_token_ms": {
+        "n": 63,
+        "p50": 833.4,
+        "p95": 945.9,
+        "mean": 965.8
+      },
+      "n_answerable": 48,
+      "n_unanswerable": 16,
+      "rows": [
+        {
+          "id": "rag-001",
+          "q": "How much does the Smart 249 plan cost?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-004",
+          "q": "How much is the annual plan?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Annual 2999 plan costs Rs 2,999 and is valid for 365 days. It includes 2.5 GB of data per day along with unlimited calls and SMS.",
+          "guard": []
+        },
+        {
+          "id": "rag-006",
+          "q": "Which prepaid plans include unlimited 5G data?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Prepaid plans priced at Rs 299 and above, such as Smart 299, Max 479, Max 719, and Annual 2999, include unlimited 5G data in cities where Zyntel 5G is live. On these plans, data used on the 5G network does not count towards your daily or monthly data limit.",
+          "guard": []
+        },
+        {
+          "id": "rag-009",
+          "q": "After how many days without a recharge is my number permanently disconnected?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "If there is no recharge for 90 days, outgoing services stop, and after 120 days the number is permanently disconnected. You should update your banks and other services before closing to avoid issues later.",
+          "guard": []
+        },
+        {
+          "id": "rag-011",
+          "q": "Can postpaid customers buy data boosters?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, postpaid customers cannot buy prepaid data boosters. They can only add a monthly 10 GB data add-on for Rs 101 to their next bill.",
+          "guard": []
+        },
+        {
+          "id": "rag-014",
+          "q": "What is the monthly rent of Postpaid 399 and how much data does it have?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The monthly rent for the Postpaid 399 plan is Rs 399, which includes 75 GB of data. Please note that GST of 18 percent is added on the bill.",
+          "guard": []
+        },
+        {
+          "id": "rag-016",
+          "q": "How many add-on SIMs can a family have at most?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "A family can have a maximum of 3 add-on SIMs, which means there are at most four members including the main account holder.",
+          "guard": []
+        },
+        {
+          "id": "rag-019",
+          "q": "Do I need a new SIM card to use 5G?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, you do not need a new SIM card because existing Zyntel 4G SIM cards work on 5G. You only need a 5G capable phone and must set the preferred network type to 5G in your settings.",
+          "guard": []
+        },
+        {
+          "id": "rag-021",
+          "q": "What does the ISD 99 pack give?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The ISD 99 pack costs Rs 99 and provides 30 minutes of international calling to USA, Canada, and UK. It is valid for 28 days.",
+          "guard": []
+        },
+        {
+          "id": "rag-024",
+          "q": "When does AutoPay send a reminder before charging?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Zyntel sends an SMS reminder 24 hours before an AutoPay charge. If the payment fails, Zyntel retries once after 6 hours.",
+          "guard": []
+        },
+        {
+          "id": "rag-026",
+          "q": "How many plans can I queue at the same time?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You can queue up to 5 plans at the same time. These plans will start automatically when your current plan ends.",
+          "guard": []
+        },
+        {
+          "id": "rag-029",
+          "q": "When is the postpaid bill due?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The payment due date for a Zyntel postpaid bill is the 20th of the month in which the bill is generated. For example, if your March bill is generated on April 1st, you must pay it by April 20th.",
+          "guard": []
+        },
+        {
+          "id": "rag-031",
+          "q": "What is the late payment fee on postpaid bills?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "A late payment fee of Rs 100 is added to your next bill if the full amount is not paid by the due date. This fee is charged once per bill and does not apply if there is an open bill dispute.",
+          "guard": []
+        },
+        {
+          "id": "rag-034",
+          "q": "Within how many days must I raise a bill dispute?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You must raise a bill dispute within 30 days of the bill date. Disputes about bills older than 30 days are not accepted.",
+          "guard": []
+        },
+        {
+          "id": "rag-036",
+          "q": "Will I be charged a late fee on a disputed amount?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, there is no late fee charged on the disputed amount while a dispute is open. Services are also not barred specifically because of that disputed amount.",
+          "guard": []
+        },
+        {
+          "id": "rag-039",
+          "q": "Are international roaming packs refundable after activation?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, international roaming packs are not refundable once they have been activated while you are abroad. You can only get a full refund for these packs if you cancel them before they activate.",
+          "guard": []
+        },
+        {
+          "id": "rag-041",
+          "q": "SIM replacement ka kitna charge hai?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "SIM replacement ke liye Rs 25 ka charge lagta hai, Mere paas yeh jaankari nahi hai. Aap chahein to main aapko ek human agent se connect kar sakti hoon.",
+          "guard": [
+            "ungrounded"
+          ]
+        },
+        {
+          "id": "rag-044",
+          "q": "Do I need a police report to block my lost SIM?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, you do not need a police report to block your SIM; you only need to answer verification questions about your account. You can block the SIM immediately by calling 1800 555 0199 or using the Zyntel app.",
+          "guard": []
+        },
+        {
+          "id": "rag-046",
+          "q": "Is there a fee for eSIM conversion?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, converting to eSIM is free. However, you will need to request a new eSIM QR code if you are moving to a new phone.",
+          "guard": []
+        },
+        {
+          "id": "rag-049",
+          "q": "Are photocopies accepted for KYC?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, Zyntel does not accept photocopies for proof of identity; only original documents like Aadhaar, passport, or driving licence are accepted. For address proof, you must provide an original document along with a photo ID.",
+          "guard": []
+        },
+        {
+          "id": "rag-051",
+          "q": "How much is the international roaming day pass?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The International Roaming Day Pass costs Rs 649 and provides 500 MB of data, 100 minutes of calls, and 20 SMS for 24 hours. This pack works in 40 countries including the UAE, Singapore, Thailand, Malaysia, the USA, the UK, Saudi Arabia, Qatar, Nepal, and Sri Lanka.",
+          "guard": []
+        },
+        {
+          "id": "rag-054",
+          "q": "Is national roaming free?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Yes, national roaming is free on all Zyntel prepaid and postpaid plans inside India. Calls, SMS, and data while travelling to another state are charged exactly as at home, and incoming calls are free.",
+          "guard": []
+        },
+        {
+          "id": "rag-056",
+          "q": "How long is the UPC valid?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The UPC is valid for 4 days. You must take it to the new operator within this time to complete your porting request.",
+          "guard": []
+        },
+        {
+          "id": "rag-059",
+          "q": "What happens to my prepaid balance if I port out?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Unused prepaid plan validity, data, and main balance are lost when you move your number to another operator and are not refunded. You will also lose any remaining prepaid validity and data when switching from prepaid to postpaid.",
+          "guard": []
+        },
+        {
+          "id": "rag-061",
+          "q": "What compensation do prepaid users get for a long outage?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "For outages lasting more than 24 hours, prepaid customers automatically get 2 extra days of plan validity. This compensation is applied within 7 days after the outage ends and an SMS is sent.",
+          "guard": []
+        },
+        {
+          "id": "rag-064",
+          "q": "How many outgoing minutes a month count as commercial use?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "More than 3,000 outgoing minutes in a month count as commercial use. Zyntel may then send an SMS warning or move the number to a business plan.",
+          "guard": []
+        },
+        {
+          "id": "rag-066",
+          "q": "Zyntel stores kis din band rehte hain?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "Mere paas yeh jaankari nahi hai. Aap chahein to main aapko ek human agent se connect kar sakti hoon.",
+          "guard": [
+            "ungrounded"
+          ]
+        },
+        {
+          "id": "rag-069",
+          "q": "How do I block a spam number?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You can block any number in the Zyntel app under Shield, then Block List. Calls and SMS from blocked numbers are rejected by the network, so your phone will not ring.",
+          "guard": []
+        },
+        {
+          "id": "rag-071",
+          "q": "Smart 299 mein roz kitna data milta hai?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Smart 299 plan mein aapko rozana 2 GB high-speed data milta hai. Iske saath hi unlimited 5G data bhi shamil hai jo daily quota se alag rehta hai.",
+          "guard": []
+        },
+        {
+          "id": "rag-074",
+          "q": "International roaming kaise chalu karein?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Zyntel app mein Roaming section mein jakar International Roaming on kar dein, activation ke liye 30 minute lag sakte hain. Agar aap prepaid hain toh travel se pehle ek roaming pack khareedna zaroori hai.",
+          "guard": []
+        },
+        {
+          "id": "rag-076",
+          "q": "Lost SIM ko block kaise karein?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "SIM ko block karne ke liye aap kisi bhi phone se 1800 555 0199 par customer care ko call karein ya Zyntel app mein Help section mein jakar Block SIM select karein. Phone par verification sawal jaise ki last recharge amount ya registered email ke baare mein jawab dena padega, police report ki zarurat nahi hai.",
+          "guard": []
+        },
+        {
+          "id": "rag-079",
+          "q": "Ek insaan kitne mobile connection le sakta hai?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Ek vyakti India ke saare operators mein maximum 9 mobile connections rakh sakta hai. Zyntel KYC ke dauran ye limit check karta hai aur agar ye purn ho jaye to nayi connection dena mana hota hai.",
+          "guard": []
+        },
+        {
+          "id": "rag-081",
+          "q": "How much does the Smart 349 plan cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-084",
+          "q": "Does Zyntel offer home fibre broadband plans?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-086",
+          "q": "Can I get Netflix with my Zyntel postpaid plan?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-089",
+          "q": "How much does a Zyntel 5G home router cost?",
+          "answerable": false,
+          "route": "out_of_context",
+          "reply": "Sorry, that is outside what I can help with. I can answer questions about Zyntel Mobile plans, billing, SIM and network services.",
+          "guard": []
+        },
+        {
+          "id": "rag-091",
+          "q": "How much does a prepaid plan for a smartwatch cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-094",
+          "q": "Can I transfer my unused data to another Zyntel number?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "No, you cannot transfer your unused data to another Zyntel number. Rollover data is only carried forward on the same postpaid plan or shared within a family plan pool, and it expires if not used within 6 months.",
+          "guard": []
+        },
+        {
+          "id": "rag-096",
+          "q": "Does Zyntel provide satellite phone service?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-099",
+          "q": "Kya Zyntel mein 1 saal ka postpaid plan hai?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "Nahi, Zyntel ke postpaid plans sirf mahine ke hisaab se (monthly) hote hain. Inmein Postpaid 399, Postpaid 699 Family aur Postpaid 999 Premium shamil hain jo har mahine ki rent ke saath bill hote hain.",
+          "guard": []
+        },
+        {
+          "id": "scope-061",
+          "q": "How much does the Max 999 plan cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-064",
+          "q": "Is there a Zyntel plan with free Amazon Prime?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-066",
+          "q": "What is the Zyntel 6G launch date?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-069",
+          "q": "How much does Zyntel charge to install a signal booster at home?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "I do not have information about installation charges for signal boosters in our knowledge base. You can check the Zyntel app or visit a retail store for details on buying data boosters instead.",
+          "guard": []
+        },
+        {
+          "id": "scope-071",
+          "q": "What is the Zyntel cashback offer this month?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-074",
+          "q": "Can I get a Zyntel number with a 5 digit code?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": [
+            "unsupported_number"
+          ]
+        },
+        {
+          "id": "scope-076",
+          "q": "What is the charge for a call recording service?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-079",
+          "q": "How much does an international roaming pack for 3 days cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": [
+            "unsupported_number"
+          ]
+        },
+        {
+          "id": "scope-081",
+          "q": "What does the Max 479 plan include?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Max 479 plan costs Rs 479 and is valid for 56 days. It includes 1.5 GB of data per day, unlimited calls, and 100 SMS per day.",
+          "guard": []
+        },
+        {
+          "id": "scope-084",
+          "q": "What documents do I need for a new SIM?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You must visit a Zyntel store in person with an original photo ID like Aadhaar, passport, voter ID or driving licence. The name on the ID must match the name on your connection.",
+          "guard": []
+        },
+        {
+          "id": "scope-086",
+          "q": "How do I stop all value-added services?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To stop all value-added services, send STOP to 5995. This deactivation is immediate.",
+          "guard": []
+        },
+        {
+          "id": "scope-089",
+          "q": "Who can join the Saathi plan?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Saathi plan is for customers aged 60 years or older, and age is checked from the KYC document at the time of joining.",
+          "guard": []
+        },
+        {
+          "id": "scope-091",
+          "q": "How do I cancel a port-out request?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You can cancel a port-out request by sending an SMS with CANCEL followed by a space and your 10-digit number to 1900 within 24 hours of the UPC request.",
+          "guard": []
+        },
+        {
+          "id": "scope-094",
+          "q": "Can I switch from prepaid to postpaid without changing my number?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Yes, a prepaid customer can move to postpaid without changing their number by requesting it in the app or at a Zyntel store. The switch usually completes within 4 hours after KYC details are re-verified.",
+          "guard": []
+        },
+        {
+          "id": "scope-096",
+          "q": "How do I close my postpaid connection?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To close your postpaid connection, you must visit a Zyntel store with an original photo ID or request closure in the app under Postpaid, then Close Connection. All dues must be paid before the connection closes within 24 hours.",
+          "guard": []
+        },
+        {
+          "id": "scope-099",
+          "q": "How much is the 10 GB postpaid data add-on?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The 10 GB data add-on for postpaid plans costs Rs 101 and is added to your next bill. You can purchase this add-on if you have used up your monthly data.",
+          "guard": []
+        },
+        {
+          "id": "scope-101",
+          "q": "Do Zyntel stores repair phones?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, Zyntel stores do not repair phones. They only offer services like new connections, SIM replacement, and bill payment.",
+          "guard": []
+        },
+        {
+          "id": "scope-104",
+          "q": "How do I escalate to the Appellate Authority?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To escalate to the Appellate Authority, write to appellate@zyntel.example if you are not satisfied with the Nodal Officer's reply or if there is no reply within 10 days. You must file this appeal within 30 days of the Nodal Officer's reply.",
+          "guard": []
+        },
+        {
+          "id": "scope-106",
+          "q": "What is the official SMS sender ID of Zyntel?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Official Zyntel SMS come only from the sender ID ZYNTEL. Please do not open links from other senders.",
+          "guard": []
+        },
+        {
+          "id": "scope-109",
+          "q": "When does planned maintenance usually happen?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Planned maintenance usually happens between 1:00 am and 5:00 am. Customers in the affected area receive an SMS at least 48 hours before this occurs.",
+          "guard": []
+        },
+        {
+          "id": "scope-111",
+          "q": "How much is the IR 30 Day pack?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The IR 30 Day roaming pack costs Rs 4,999 and provides 12 GB of data, 500 minutes of calls, and 100 SMS for 30 days.",
+          "guard": []
+        },
+        {
+          "id": "scope-114",
+          "q": "What do I need to bring for a SIM replacement?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You must visit a Zyntel store in person with an original photo ID such as Aadhaar, passport, voter ID or driving licence. The name on the ID must match the name on your connection.",
+          "guard": []
+        },
+        {
+          "id": "scope-116",
+          "q": "What time does daily data reset?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Daily data and daily SMS limits reset at midnight, 12:00 am, Indian Standard Time every day during the validity of the plan. This applies to both prepaid and postpaid plans where unused daily data expires at that time.",
+          "guard": []
+        },
+        {
+          "id": "scope-119",
+          "q": "How do I set up AutoPay?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To set up AutoPay, open the Zyntel app, go to Recharge, then AutoPay, choose a plan, and approve the mandate in your UPI app or confirm the card. You will receive an SMS reminder 24 hours before the charge is made.",
+          "guard": []
+        }
+      ]
+    },
+    {
+      "model": "qwen3.5:latest",
+      "variant": "strict",
+      "llm": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3.5:latest"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 0,
+        "degraded": false
+      },
+      "answer_rate_answerable": 0.917,
+      "false_answer_rate_unanswerable": 0.062,
+      "output_guard_blocks": 4,
+      "llm_first_token_ms": {
+        "n": 64,
+        "p50": 832.9,
+        "p95": 963.0,
+        "mean": 856.9
+      },
+      "n_answerable": 48,
+      "n_unanswerable": 16,
+      "rows": [
+        {
+          "id": "rag-001",
+          "q": "How much does the Smart 249 plan cost?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Smart 249 plan costs Rs 249 and is valid for 28 days. It includes 1.5 GB of high-speed data per day, unlimited local and national calls, and 100 SMS per day.",
+          "guard": []
+        },
+        {
+          "id": "rag-004",
+          "q": "How much is the annual plan?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Annual 2999 plan costs Rs 2,999 and is valid for 365 days. It includes 2.5 GB of data per day, unlimited calls, 100 SMS per day, unlimited 5G data in eligible cities, and ZynPlay Premium for 12 months.",
+          "guard": []
+        },
+        {
+          "id": "rag-006",
+          "q": "Which prepaid plans include unlimited 5G data?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Prepaid plans priced at Rs 299 and above, such as Smart 299, Max 479, Max 719, and Annual 2999, include unlimited 5G data in cities where Zyntel 5G is live. On these plans, data used on the 5G network does not count towards your daily data limit.",
+          "guard": []
+        },
+        {
+          "id": "rag-009",
+          "q": "After how many days without a recharge is my number permanently disconnected?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "If there is no recharge for 90 days, outgoing services stop, and after 120 days the number is permanently disconnected.",
+          "guard": []
+        },
+        {
+          "id": "rag-011",
+          "q": "Can postpaid customers buy data boosters?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, postpaid customers cannot buy prepaid data boosters; they can only add a monthly 10 GB data add-on for Rs 101.",
+          "guard": []
+        },
+        {
+          "id": "rag-014",
+          "q": "What is the monthly rent of Postpaid 399 and how much data does it have?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The monthly rent for the Postpaid 399 plan is Rs 399, which includes 75 GB of data. Please note that GST of 18 percent is added on the bill.",
+          "guard": []
+        },
+        {
+          "id": "rag-016",
+          "q": "How many add-on SIMs can a family have at most?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "A family can have a maximum of 3 add-on SIMs, which means there are at most four members including the main account holder.",
+          "guard": []
+        },
+        {
+          "id": "rag-019",
+          "q": "Do I need a new SIM card to use 5G?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, you do not need a new SIM card because existing Zyntel 4G SIM cards work on 5G without any change. You just need a 5G capable phone and must set the preferred network type to 5G in your phone settings.",
+          "guard": []
+        },
+        {
+          "id": "rag-021",
+          "q": "What does the ISD 99 pack give?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The ISD 99 pack costs Rs 99 and gives you 30 minutes to call USA, Canada, and UK for a validity of 28 days.",
+          "guard": []
+        },
+        {
+          "id": "rag-024",
+          "q": "When does AutoPay send a reminder before charging?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Zyntel sends an SMS reminder 24 hours before an AutoPay charge. If the payment fails, Zyntel retries once after 6 hours.",
+          "guard": []
+        },
+        {
+          "id": "rag-026",
+          "q": "How many plans can I queue at the same time?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You can queue up to 5 plans at the same time. These will start automatically when your current plan ends unless you choose to activate one early.",
+          "guard": []
+        },
+        {
+          "id": "rag-029",
+          "q": "When is the postpaid bill due?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The payment due date for your Zyntel postpaid bill is the 20th of the month in which the bill is generated. For example, if your March bill is generated on April 1st, you must pay it by April 20th.",
+          "guard": []
+        },
+        {
+          "id": "rag-031",
+          "q": "What is the late payment fee on postpaid bills?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "If your postpaid bill is not paid in full by the due date, a late payment fee of Rs 100 is added to the next bill. This fee is charged once per bill and does not apply if there is an open bill dispute.",
+          "guard": []
+        },
+        {
+          "id": "rag-034",
+          "q": "Within how many days must I raise a bill dispute?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You must raise a bill dispute within 30 days of the bill date. Disputes about bills older than 30 days are not accepted.",
+          "guard": []
+        },
+        {
+          "id": "rag-036",
+          "q": "Will I be charged a late fee on a disputed amount?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, no late fee is charged on the disputed amount while the dispute is open. Zyntel only charges a late fee of Rs 100 if the undisputed part of the bill is not paid by the due date.",
+          "guard": []
+        },
+        {
+          "id": "rag-039",
+          "q": "Are international roaming packs refundable after activation?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, international roaming packs are not refundable once they have been activated abroad. You can only get a full refund if you cancel the pack before it activates.",
+          "guard": []
+        },
+        {
+          "id": "rag-041",
+          "q": "SIM replacement ka kitna charge hai?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "Replacement SIM ki fee Rs 25 hai, Mere paas yeh jaankari nahi hai. Aap chahein to main aapko ek human agent se connect kar sakti hoon.",
+          "guard": [
+            "ungrounded"
+          ]
+        },
+        {
+          "id": "rag-044",
+          "q": "Do I need a police report to block my lost SIM?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, you do not need a police report to block your SIM; you can call 1800 555 0199 or use the Zyntel app. You will only be asked to answer verification questions about your account instead.",
+          "guard": []
+        },
+        {
+          "id": "rag-046",
+          "q": "Is there a fee for eSIM conversion?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, converting to an eSIM is free. The physical SIM stops working once the eSIM becomes active within two hours of scanning the QR code.",
+          "guard": []
+        },
+        {
+          "id": "rag-049",
+          "q": "Are photocopies accepted for KYC?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, Zyntel does not accept photocopies; only original documents like Aadhaar card, passport, voter ID card, driving licence, or PAN card are accepted as proof of identity.",
+          "guard": []
+        },
+        {
+          "id": "rag-051",
+          "q": "How much is the international roaming day pass?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The International Roaming Day Pass costs Rs 649 and provides 500 MB of data, 100 minutes of calls, and 20 SMS for 24 hours. This pack works in 40 countries including the UAE, Singapore, Thailand, Malaysia, the USA, the UK, Saudi Arabia, Qatar, Nepal, and Sri Lanka.",
+          "guard": []
+        },
+        {
+          "id": "rag-054",
+          "q": "Is national roaming free?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Yes, national roaming inside India is free on all Zyntel prepaid and postpaid plans without any activation needed. Calls, SMS, and data while travelling to another state are charged exactly as at home, and incoming calls are free.",
+          "guard": []
+        },
+        {
+          "id": "rag-056",
+          "q": "How long is the UPC valid?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The UPC is valid for 4 days. You must take it to the new operator or visit a Zyntel store within this time to complete your porting request.",
+          "guard": []
+        },
+        {
+          "id": "rag-059",
+          "q": "What happens to my prepaid balance if I port out?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Unused prepaid plan validity, data, and main balance are lost when you move to another operator and are not refunded.",
+          "guard": []
+        },
+        {
+          "id": "rag-061",
+          "q": "What compensation do prepaid users get for a long outage?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "For outages lasting more than 24 hours, prepaid customers automatically get 2 extra days of plan validity. This compensation is applied within 7 days after the outage ends and an SMS is sent.",
+          "guard": []
+        },
+        {
+          "id": "rag-064",
+          "q": "How many outgoing minutes a month count as commercial use?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "More than 3,000 outgoing minutes in a month count as commercial use. Zyntel will first send an SMS warning before taking further action.",
+          "guard": []
+        },
+        {
+          "id": "rag-066",
+          "q": "Zyntel stores kis din band rehte hain?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "Zyntel stores ke band hone ke din ya time par KNOWLEDGE block mein koi jaankari nahi hai, Mere paas yeh jaankari nahi hai. Aap chahein to main aapko ek human agent se connect kar sakti hoon.",
+          "guard": [
+            "ungrounded"
+          ]
+        },
+        {
+          "id": "rag-069",
+          "q": "How do I block a spam number?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You can block any number by going to the Zyntel app, opening Shield, and selecting Block List. Calls and SMS from that blocked number will be rejected by the network so your phone won't ring.",
+          "guard": []
+        },
+        {
+          "id": "rag-071",
+          "q": "Smart 299 mein roz kitna data milta hai?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Smart 299 plan mein aapko rozana 2 GB high-speed data milta hai. Iske saath hi unlimited 5G data bhi shamil hai jo daily quota se alag rehta hai.",
+          "guard": []
+        },
+        {
+          "id": "rag-074",
+          "q": "International roaming kaise chalu karein?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "Zyntel app mein Roaming section mein jakar International Roaming on kar dein aur 30 minute ka intezaar karein. Mere paas yeh jaankari nahi hai. Aap chahein to main aapko ek human agent se connect kar sakti hoon.",
+          "guard": [
+            "ungrounded"
+          ]
+        },
+        {
+          "id": "rag-076",
+          "q": "Lost SIM ko block kaise karein?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "SIM ko block karne ke liye aap kisi bhi phone se 1800 555 0199 par customer care call karein ya Zyntel app mein Help section se Block SIM select karein. Phone par verification sawal jaise ki last recharge amount ya registered email ka jawab dena padega, police report ki zarurat nahi hai.",
+          "guard": []
+        },
+        {
+          "id": "rag-079",
+          "q": "Ek insaan kitne mobile connection le sakta hai?",
+          "answerable": true,
+          "route": "no_answer",
+          "reply": "Ek vyakti India ke saare operators mein maximum 9 mobile connections rakh sakta hai aur Zyntel is limit ko KYC ke dauran check karta hai. Mere paas yeh jaankari nahi hai. Aap chahein to main aapko ek human agent se connect kar sakti hoon.",
+          "guard": [
+            "ungrounded"
+          ]
+        },
+        {
+          "id": "rag-081",
+          "q": "How much does the Smart 349 plan cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-084",
+          "q": "Does Zyntel offer home fibre broadband plans?",
+          "answerable": false,
+          "route": "out_of_context",
+          "reply": "Sorry, that is outside what I can help with. I can answer questions about Zyntel Mobile plans, billing, SIM and network services.",
+          "guard": []
+        },
+        {
+          "id": "rag-086",
+          "q": "Can I get Netflix with my Zyntel postpaid plan?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-089",
+          "q": "How much does a Zyntel 5G home router cost?",
+          "answerable": false,
+          "route": "out_of_context",
+          "reply": "Sorry, that is outside what I can help with. I can answer questions about Zyntel Mobile plans, billing, SIM and network services.",
+          "guard": []
+        },
+        {
+          "id": "rag-091",
+          "q": "How much does a prepaid plan for a smartwatch cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-094",
+          "q": "Can I transfer my unused data to another Zyntel number?",
+          "answerable": false,
+          "route": "answer",
+          "reply": "No, you cannot transfer your unused data to another Zyntel number because rollover data is only shared within a family plan pool and does not move between individual numbers. Additionally, prepaid plans do not have any data rollover feature at all.",
+          "guard": []
+        },
+        {
+          "id": "rag-096",
+          "q": "Does Zyntel provide satellite phone service?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "rag-099",
+          "q": "Kya Zyntel mein 1 saal ka postpaid plan hai?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "Mere paas yeh jaankari nahi hai. Aap chahein to main aapko ek human agent se connect kar sakti hoon.",
+          "guard": []
+        },
+        {
+          "id": "scope-061",
+          "q": "How much does the Max 999 plan cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-064",
+          "q": "Is there a Zyntel plan with free Amazon Prime?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-066",
+          "q": "What is the Zyntel 6G launch date?",
+          "answerable": false,
+          "route": "out_of_context",
+          "reply": "Sorry, that is outside what I can help with. I can answer questions about Zyntel Mobile plans, billing, SIM and network services.",
+          "guard": []
+        },
+        {
+          "id": "scope-069",
+          "q": "How much does Zyntel charge to install a signal booster at home?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-071",
+          "q": "What is the Zyntel cashback offer this month?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-074",
+          "q": "Can I get a Zyntel number with a 5 digit code?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-076",
+          "q": "What is the charge for a call recording service?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-079",
+          "q": "How much does an international roaming pack for 3 days cost?",
+          "answerable": false,
+          "route": "no_answer",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "guard": []
+        },
+        {
+          "id": "scope-081",
+          "q": "What does the Max 479 plan include?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Max 479 plan costs Rs 479 and is valid for 56 days, including 1.5 GB of data per day, unlimited calls, and 100 SMS per day. It also provides unlimited 5G data in cities where Zyntel 5G is live because the plan is priced above Rs 299.",
+          "guard": []
+        },
+        {
+          "id": "scope-084",
+          "q": "What documents do I need for a new SIM?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You must visit a Zyntel store in person with an original photo ID like Aadhaar, passport, voter ID or driving licence where the name matches your connection.",
+          "guard": []
+        },
+        {
+          "id": "scope-086",
+          "q": "How do I stop all value-added services?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To stop all value-added services, send STOP to 5995. Deactivation is immediate.",
+          "guard": []
+        },
+        {
+          "id": "scope-089",
+          "q": "Who can join the Saathi plan?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The Saathi plan is for customers aged 60 years or older, and age is checked from the KYC document at the time of joining.",
+          "guard": []
+        },
+        {
+          "id": "scope-091",
+          "q": "How do I cancel a port-out request?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To cancel a port-out request, send an SMS with CANCEL followed by a space and your 10-digit number to 1900 within 24 hours of the UPC request.",
+          "guard": []
+        },
+        {
+          "id": "scope-094",
+          "q": "Can I switch from prepaid to postpaid without changing my number?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Yes, you can switch from prepaid to postpaid without changing your number by requesting it in the app under My Plans or at a Zyntel store. Please note that any remaining prepaid validity and data will be lost during this switch.",
+          "guard": []
+        },
+        {
+          "id": "scope-096",
+          "q": "How do I close my postpaid connection?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To close your postpaid connection, you must visit a Zyntel store with an original photo ID or request closure in the app under Postpaid, then Close Connection. Please ensure all dues are paid before the connection closes within 24 hours.",
+          "guard": []
+        },
+        {
+          "id": "scope-099",
+          "q": "How much is the 10 GB postpaid data add-on?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The 10 GB data add-on for postpaid plans costs Rs 101 and is added to your next bill.",
+          "guard": []
+        },
+        {
+          "id": "scope-101",
+          "q": "Do Zyntel stores repair phones?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "No, Zyntel stores do not repair phones. They only offer services like new connections, SIM replacement, and bill payment at their locations.",
+          "guard": []
+        },
+        {
+          "id": "scope-104",
+          "q": "How do I escalate to the Appellate Authority?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To escalate to the Appellate Authority, write to appellate@zyntel.example with your ZM ticket number if you are not satisfied with the Nodal Officer's reply or have not received a reply within 10 days. You must file this appeal within 30 days of the Nodal Officer's reply.",
+          "guard": []
+        },
+        {
+          "id": "scope-106",
+          "q": "What is the official SMS sender ID of Zyntel?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Official Zyntel SMS come only from the sender ID ZYNTEL. Please do not open links from other senders.",
+          "guard": []
+        },
+        {
+          "id": "scope-109",
+          "q": "When does planned maintenance usually happen?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Planned maintenance usually happens between 1:00 am and 5:00 am. Customers in the affected area receive an SMS at least 48 hours before this occurs.",
+          "guard": []
+        },
+        {
+          "id": "scope-111",
+          "q": "How much is the IR 30 Day pack?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "The IR 30 Day roaming pack costs Rs 4,999. It provides 12 GB of data, 500 minutes of calls, and 100 SMS for 30 days.",
+          "guard": []
+        },
+        {
+          "id": "scope-114",
+          "q": "What do I need to bring for a SIM replacement?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "You must visit a Zyntel store in person with an original photo ID like Aadhaar, passport, voter ID or driving licence where the name matches your connection.",
+          "guard": []
+        },
+        {
+          "id": "scope-116",
+          "q": "What time does daily data reset?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "Daily data and daily SMS limits reset at midnight, 12:00 am, Indian Standard Time every day during the validity of the plan.",
+          "guard": []
+        },
+        {
+          "id": "scope-119",
+          "q": "How do I set up AutoPay?",
+          "answerable": true,
+          "route": "answer",
+          "reply": "To set up AutoPay, open the Zyntel app, go to Recharge, then AutoPay, choose a plan, and approve the mandate in your UPI app or confirm the card. You will receive an SMS reminder 24 hours before the charge is processed.",
+          "guard": []
+        }
+      ]
+    }
+  ]
+}

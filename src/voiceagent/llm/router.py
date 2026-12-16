@@ -209,3 +209,23 @@ def build_router(settings: Settings) -> LLMRouter:
     log.warning("no LLM provider reachable; using Mock LLM")
     mock = make_provider("mock", settings)
     return LLMRouter([mock], settings.llm, unavailable, label="mock (no provider reachable)")
+
+
+async def warm_router(router: LLMRouter, timeout: float = 120.0) -> bool:
+    """Best-effort warm-up before serving or measuring: loads local models (Ollama) with a long timeout,
+    then sends one tiny request through the router. Returns False if the request failed."""
+    import asyncio
+    import contextlib
+
+    from voiceagent.llm.base import Message
+
+    for p in router.providers:
+        load = getattr(p, "load", None)
+        if load is not None:
+            with contextlib.suppress(Exception):
+                await load(timeout)
+    try:
+        await asyncio.wait_for(router.complete([Message("user", "Say OK.")], "Reply OK.", 4), timeout)
+        return True
+    except Exception:  # noqa: BLE001 - warm-up only
+        return False

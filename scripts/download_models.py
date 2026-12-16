@@ -56,27 +56,35 @@ def main() -> None:
     args = ap.parse_args()
     s = load_settings()
 
-    voices = s.path(s.tts.voices_dir)
-    for v in {s.tts.piper_voice_en, s.tts.piper_voice_hi}:
-        piper_voice(v, voices)
+    # Only what the active configuration uses (mock backends need nothing), unless --candidates.
+    if s.tts.backend == "piper" or args.candidates:
+        voices = s.path(s.tts.voices_dir)
+        for v in {s.tts.piper_voice_en, s.tts.piper_voice_hi}:
+            piper_voice(v, voices)
 
-    from faster_whisper.utils import download_model
+    if s.asr.backend == "faster_whisper" or args.asr:
+        from faster_whisper.utils import download_model
 
-    for size in args.asr or [s.asr.model_size]:
-        print(f"asr  faster-whisper {size}: {download_model(size)}")
-
-    from sentence_transformers import CrossEncoder, SentenceTransformer
+        for size in args.asr or [s.asr.model_size]:
+            print(f"asr  faster-whisper {size}: {download_model(size)}")
 
     embedders = EMBEDDER_CANDIDATES if args.candidates else [s.rag.embedder]
-    rerankers = RERANKER_CANDIDATES if args.candidates else [s.rag.reranker]
-    for name in embedders:
-        SentenceTransformer(name, device="cpu")
-        print(f"emb  {name}")
-    for name in rerankers:
-        CrossEncoder(name, device="cpu")
-        print(f"rr   {name}")
+    rerankers = RERANKER_CANDIDATES if args.candidates else []
+    if not args.candidates and s.rag.mode == "hybrid_rerank":
+        rerankers = [s.rag.reranker]
+    embedders = [e for e in embedders if "/" in e]  # "hash" and other built-ins need no download
+    rerankers = [r for r in rerankers if "/" in r]
+    if embedders or rerankers:
+        from sentence_transformers import CrossEncoder, SentenceTransformer
 
-    if args.kokoro:
+        for name in embedders:
+            SentenceTransformer(name, device="cpu")
+            print(f"emb  {name}")
+        for name in rerankers:
+            CrossEncoder(name, device="cpu")
+            print(f"rr   {name}")
+
+    if args.kokoro or s.tts.backend == "kokoro":
         kdir = s.path(s.tts.kokoro_model).parent
         fetch(f"{KOKORO_BASE}/kokoro-v1.0.onnx", kdir / "kokoro-v1.0.onnx")
         fetch(f"{KOKORO_BASE}/voices-v1.0.bin", kdir / "voices-v1.0.bin")

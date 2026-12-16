@@ -11,6 +11,7 @@ logic is deterministic in tests. Rules:
 from __future__ import annotations
 
 from collections import deque
+from collections.abc import Callable
 from dataclasses import dataclass, field
 
 import numpy as np
@@ -69,12 +70,18 @@ class Endpointer:
         """Audio of the utterance so far (used for partial transcripts)."""
         return np.concatenate(self._utt) if self._utt else np.zeros(0, dtype=np.float32)
 
-    def push(self, samples: np.ndarray) -> list[EndpointEvent]:
+    def push(
+        self, samples: np.ndarray, on_window: Callable[[float, float], None] | None = None
+    ) -> list[EndpointEvent]:
+        """Feed audio; returns endpoint events. `on_window(prob, start_time)` is called for every window."""
         self._buf = np.concatenate([self._buf, samples.astype(np.float32, copy=False)])
         events: list[EndpointEvent] = []
         while len(self._buf) >= WINDOW:
             w, self._buf = self._buf[:WINDOW], self._buf[WINDOW:]
+            t0 = self.now
             ev = self._window(w)
+            if on_window is not None:
+                on_window(self.last_prob, t0)
             if ev is not None:
                 events.append(ev)
         return events

@@ -36,7 +36,11 @@ class FasterWhisperASR(ASR):
         self.language = language
         self.languages = languages
         self.whisper = WhisperModel(
-            model_size, device=device, compute_type=compute_type, cpu_threads=cpu_threads, num_workers=num_workers
+            model_size,
+            device=device,
+            compute_type=compute_type,
+            cpu_threads=cpu_threads,
+            num_workers=num_workers,
         )
 
     def _decode(self, audio: np.ndarray, language: str | None, beam: int):
@@ -82,7 +86,12 @@ def make_asr(cfg) -> ASR:
         return MockASR(delay_s=cfg.mock_delay_ms / 1000)
     if cfg.backend == "faster_whisper":
         return FasterWhisperASR(
-            cfg.model_size, cfg.device, cfg.compute_type, cfg.cpu_threads, cfg.beam_size, cfg.language,
+            cfg.model_size,
+            cfg.device,
+            cfg.compute_type,
+            cfg.cpu_threads,
+            cfg.beam_size,
+            cfg.language,
             tuple(cfg.languages),
         )
     raise ValueError(f"unknown ASR backend {cfg.backend!r}")

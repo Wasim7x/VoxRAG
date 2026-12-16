@@ -1,0 +1,19 @@
+# Keep the build context small: code, configs, KB and web client only.
+.git
+.venv
+**/__pycache__
+.ruff_cache
+.pytest_cache
+.env
+models
+results
+data/*
+!data/kb
+tests
+loadtest
+docs
+*.wav
+*.onnx
+*.bin
+*.npy
+*.db

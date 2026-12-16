@@ -15,7 +15,9 @@ DEVANAGARI = range(0x0900, 0x0980)
 class PiperTTS(TTS):
     name = "piper"
 
-    def __init__(self, voices_dir: str | Path, voice_en: str, voice_hi: str | None = None, hinglish_voice: str = "en"):
+    def __init__(
+        self, voices_dir: str | Path, voice_en: str, voice_hi: str | None = None, hinglish_voice: str = "en"
+    ):
         from piper_tts import PiperVoice
 
         self.voices_dir = Path(voices_dir)

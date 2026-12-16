@@ -9,7 +9,8 @@ from typing import Any
 import yaml
 from pydantic import BaseModel, Field
 
-ROOT = Path(__file__).resolve().parents[2]
+# Repo root (configs/, data/, models/). VOICEAGENT_ROOT overrides it for a non-editable install (Docker).
+ROOT = Path(os.environ.get("VOICEAGENT_ROOT") or Path(__file__).resolve().parents[2])
 DEFAULT_CONFIG = ROOT / "configs" / "default.yaml"
 DEFAULT_REPLIES = ROOT / "configs" / "replies.yaml"
 
@@ -28,7 +29,6 @@ class ServerConfig(BaseModel):
     inbound_queue_frames: int = 250
     asr_workers: int = 4
     tts_workers: int = 4
-    log_dir: str = "data/logs"
 
 
 class AudioConfig(BaseModel):
@@ -91,6 +91,7 @@ class TTSConfig(BaseModel):
     chunk_ms: int = 100
     lead_ms: int = 300
     mock_delay_ms: int = 0
+    mock_ms_per_char: float = 60.0
 
 
 class ChunkerConfig(BaseModel):
@@ -147,6 +148,8 @@ class RoutingConfig(BaseModel):
     t_low: float = 0.1
     t_domain: float = 0.82
     followup_max_words: int = 7
+    rewrite: str = "rule"  # rule | llm | off
+    rewrite_timeout_s: float = 3.0
 
 
 class MemoryConfig(BaseModel):
@@ -239,6 +242,7 @@ ENV_OVERRIDES: dict[str, tuple[str, type]] = {
     "TTS_BACKEND": ("tts.backend", str),
     "VAD_BACKEND": ("vad.backend", str),
     "QDRANT_URL": ("rag.qdrant_url", str),
+    "QUARANTINE_REPORT": ("rag.quarantine_report", str),
     "EMBEDDER": ("rag.embedder", str),
     "RERANKER": ("rag.reranker", str),
     "RAG_MODE": ("rag.mode", str),
@@ -285,6 +289,11 @@ def load_settings(
         raw = environ.get(var)
         if raw is not None and raw != "":
             _set_dotted(data, dotted, _convert(raw, typ))
+    # VA_OVERRIDES="tts.mock_delay_ms=150;rag.rerank_top_n=10" sets any value (benchmarks, load tests).
+    for item in (environ.get("VA_OVERRIDES") or "").split(";"):
+        if "=" in item:
+            dotted, raw = item.split("=", 1)
+            _set_dotted(data, dotted.strip(), yaml.safe_load(raw))
     for dotted, value in (overrides or {}).items():
         _set_dotted(data, dotted, value)
     return Settings.model_validate(data)

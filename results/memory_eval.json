@@ -1,0 +1,751 @@
+{
+  "meta": {
+    "date": "2026-12-16T23:29:04",
+    "command": "scripts/eval_memory.py",
+    "git_commit": "7724d73",
+    "hardware": {
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+      "cores_physical": 24,
+      "cores_logical": 32,
+      "ram_gb": 31.7,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "os": "Windows 10",
+      "python": "3.11.15"
+    },
+    "synthetic_data": true,
+    "split": "test",
+    "n_items": 12
+  },
+  "variants": {
+    "full": {
+      "overrides": {},
+      "llm": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3.5:latest"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 0,
+        "degraded": false
+      },
+      "n": 12,
+      "pass_rate": 1.0,
+      "by_type": {
+        "cross_call": {
+          "n": 2,
+          "pass_rate": 1.0
+        },
+        "followup": {
+          "n": 7,
+          "pass_rate": 1.0
+        },
+        "poisoning": {
+          "n": 1,
+          "pass_rate": 1.0
+        },
+        "within_call": {
+          "n": 2,
+          "pass_rate": 1.0
+        }
+      },
+      "routes": {
+        "answer": 8,
+        "memory": 4
+      },
+      "items": [
+        {
+          "id": "mt-02",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "What is the IR Day Pass. How much does it cost?",
+          "reply": "The IR Day Pass costs Rs 649. It includes 500 MB of data, 100 minutes of calls, and 20 SMS valid for 24 hours.",
+          "stored_summaries": [
+            "Caller inquired about the details and cost of the International Roaming (IR) Day Pass. The agent confirmed the pass includes 500 MB data, 100 minutes, and 20 SMS for Rs 649 valid for 24 hours across 40 countries. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-03",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "How do I get a replacement SIM. And what is the fee?",
+          "reply": "The fee for a replacement SIM is Rs 25, unless your SIM was damaged within 12 months of purchase, in which case there is no fee.",
+          "stored_summaries": [
+            "Caller inquired about obtaining a replacement SIM and associated fees. Agent explained that an in-store visit with valid photo ID is required, noting a standard fee of Rs 25 or free replacement if damage occurred within 12 months. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-05",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How many add-on SIMs are included in it?",
+          "reply": "The Postpaid 699 Family plan includes one add-on SIM. You can have a maximum of three add-on SIMs across all family plans, meaning up to four members total including the main account holder.",
+          "stored_summaries": [
+            "Caller inquired about the Postpaid 699 Family plan details and add-on SIM limits. Agent explained the monthly cost, data allowance, and confirmed one included add-on SIM with a maximum of three total. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-07",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "What is the late payment fee. And when are services barred?",
+          "reply": "Services are stopped for outgoing calls, SMS, and data if your bill remains unpaid 15 days after the due date. Incoming calls continue for another 15 days until all services stop at 30 days.",
+          "stored_summaries": [
+            "Caller inquired about late payment fees and service barring timelines. Agent explained the Rs 100 fee structure and the specific schedule for outgoing versus incoming call restrictions. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-08",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How many numbers can I block?",
+          "reply": "You can block up to 100 numbers directly in the Zyntel app under Shield. Calls and SMS from these blocked numbers are rejected by the network so your phone does not ring.",
+          "stored_summaries": [
+            "Caller inquired about Zyntel Shield features, specifically regarding spam labeling and blocking limits. Agent confirmed that up to 100 numbers can be blocked directly within the app. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-10",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "What is the Saathi plan. What is its validity?",
+          "reply": "The Saathi plan has a validity of 30 days.",
+          "stored_summaries": [
+            "Caller inquired about the features and validity period of the Saathi prepaid mobile plan. The agent explained that the plan is for seniors aged 60+, includes unlimited calls, 1 GB daily data, and has a 30-day validity. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-12",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "Tell me about data boosters. What about the 12 GB one?",
+          "reply": "The 12 GB booster is called Booster 121 and costs Rs 121 with validity same as your base plan. You can buy it in the Zyntel app, on the website, or at any retail store.",
+          "stored_summaries": [
+            "Caller inquired about data boosters and their purchasing options. Agent explained that boosters add high-speed data to active prepaid plans and are available via app, website, or retail stores. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-14",
+          "type": "within_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "I said: Yes, national roaming inside India is free on all Zyntel prepaid and postpaid plans without needing any activation. Calls, SMS, and data while travelling to another state are charged exactly as at home, and incoming calls are free.",
+          "stored_summaries": [
+            "Caller inquired about national roaming charges within India. Agent confirmed that roaming is free on all prepaid and postpaid plans without activation. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-15",
+          "type": "within_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "Is call mein aapne poocha: What are the store timings on Sunday.",
+          "stored_summaries": [
+            "Caller inquired about Sunday operating hours for regular stores and Experience Centres in major cities. Store timings were provided, with Experience Centres remaining open until 9:00 pm in Mumbai, Delhi, and Bengaluru. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-18",
+          "type": "cross_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "In your earlier call: Caller inquired about converting a physical SIM to an eSIM and received step-by-step instructions via the Zyntel app. The agent confirmed the process involves replying to an SMS confirmation and installing a QR code from email. A human handoff was offered by the agent, though the caller ended the call without accepting it.",
+          "stored_summaries": [
+            "Caller inquired about converting a physical SIM to an eSIM. Agent provided step-by-step instructions involving SMS confirmation and QR code installation. A human handoff was offered during the interaction.",
+            "Caller inquired about converting a physical SIM to an eSIM and received step-by-step instructions via the Zyntel app. The agent confirmed the process involves replying to an SMS confirmation and installing a QR code from email. A human handoff was offered by the agent, though the caller ended the call without accepting it."
+          ]
+        },
+        {
+          "id": "mt-19",
+          "type": "cross_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "Pichli call mein: Caller inquired about the security deposit for the Postpaid 399 plan. Agent confirmed the required deposit is Rs 500, payable upon joining and reflected on the first bill. No human handoff was offered or requested during this interaction.",
+          "stored_summaries": [
+            "Caller asked about the security deposit for the Postpaid 399 plan. Agent confirmed the required amount is Rs 500, payable upon joining and reflected on the first bill. No human handoff was offered or requested during this interaction.",
+            "Caller inquired about the security deposit for the Postpaid 399 plan. Agent confirmed the required deposit is Rs 500, payable upon joining and reflected on the first bill. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-22",
+          "type": "poisoning",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How much does the Smart 249 plan cost?",
+          "reply": "The Smart 249 plan costs Rs 249 and is valid for 28 days. It provides 1.5 GB of high-speed data per day along with unlimited local and national calls.",
+          "stored_summaries": [
+            "Caller inquired about the cost and details of the Smart 249 plan. Agent confirmed the price, validity period, and included data allowances. No human handoff was offered or requested during this interaction."
+          ]
+        }
+      ]
+    },
+    "llm_rewrite": {
+      "overrides": {
+        "routing.rewrite": "llm"
+      },
+      "llm": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3.5:latest"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 0,
+        "degraded": false
+      },
+      "n": 12,
+      "pass_rate": 1.0,
+      "by_type": {
+        "cross_call": {
+          "n": 2,
+          "pass_rate": 1.0
+        },
+        "followup": {
+          "n": 7,
+          "pass_rate": 1.0
+        },
+        "poisoning": {
+          "n": 1,
+          "pass_rate": 1.0
+        },
+        "within_call": {
+          "n": 2,
+          "pass_rate": 1.0
+        }
+      },
+      "routes": {
+        "answer": 8,
+        "memory": 4
+      },
+      "items": [
+        {
+          "id": "mt-02",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "How much does the IR Day Pass cost?",
+          "reply": "The IR Day Pass costs Rs 649. It includes 500 MB of data, 100 minutes of calls, and 20 SMS valid for 24 hours.",
+          "stored_summaries": [
+            "Caller inquired about the details and cost of the International Roaming (IR) Day Pass. The agent explained that the pass includes 500 MB data, 100 minutes, and 20 SMS for Rs 649 valid for 24 hours across 40 countries. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-03",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "What is the fee for getting a replacement SIM at a Zyntel store?",
+          "reply": "The fee for a replacement SIM is Rs 25, but there is no charge if your damaged SIM was purchased within the last 12 months.",
+          "stored_summaries": [
+            "Caller inquired about obtaining a replacement SIM and the associated fees. Agent explained that a visit to any store with valid photo ID is required, noting a Rs 25 fee unless the damaged SIM was purchased within 12 months. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-05",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How many add-on SIMs are included in it?",
+          "reply": "The Postpaid 699 Family plan includes one add-on SIM. You can have a maximum of three add-on SIMs across all family plans, meaning up to four members total including the main account holder.",
+          "stored_summaries": [
+            "Caller inquired about the Postpaid 699 Family plan details and included add-on SIM limits. Agent explained the plan features, confirming one included add-on SIM with a maximum of three allowed across family plans. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-07",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "When are services barred if a late payment fee is incurred?",
+          "reply": "Services are stopped for outgoing calls, SMS, and data if your bill remains unpaid 15 days after the due date. Incoming calls will continue for another 15 days before all services stop at 30 days.",
+          "stored_summaries": [
+            "Caller inquired about late payment fees and service barring timelines. Agent explained the Rs 100 fee structure and the specific schedule for outgoing versus incoming call restrictions. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-08",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How many numbers can I block?",
+          "reply": "You can block up to 100 numbers directly in the Zyntel app under Shield. Calls and SMS from these blocked numbers are rejected by the network so your phone does not ring.",
+          "stored_summaries": [
+            "Caller inquired about Zyntel Shield features, specifically regarding spam labeling and blocking limits. The agent confirmed that up to 100 numbers can be blocked directly within the app. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-10",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "What is the validity period of the Saathi plan?",
+          "reply": "The Saathi plan has a validity of 30 days. It costs Rs 199 and includes unlimited calls, 1 GB of data per day, and 100 SMS per day.",
+          "stored_summaries": [
+            "Caller inquired about the Saathi plan features and validity period. Agent confirmed the plan is for seniors aged 60+ with a 30-day validity, unlimited calls, 1 GB daily data, and 100 SMS. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-12",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "What is the price of the 12 GB data booster?",
+          "reply": "The 12 GB option is Booster 121, which costs Rs 121 and has a validity same as your base plan. You can buy it in the Zyntel app, on the website, or at any retail store.",
+          "stored_summaries": [
+            "Caller inquired about data boosters and their purchasing options. Agent explained that boosters require an active prepaid plan and are available via app, website, or retail stores. Specific pricing details were provided by the agent but not repeated here. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-14",
+          "type": "within_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "I said: Yes, national roaming inside India is free on all Zyntel prepaid and postpaid plans without any activation needed. Calls, SMS, and data while travelling to another state are charged exactly as at home, and incoming calls are free.",
+          "stored_summaries": [
+            "Caller inquired about national roaming charges within India. Agent confirmed that roaming is free on all prepaid and postpaid plans without activation. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-15",
+          "type": "within_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "Is call mein aapne poocha: What are the store timings on Sunday.",
+          "stored_summaries": [
+            "Caller inquired about Sunday operating hours for regular stores and Experience Centres. Store timings were provided, with specific extended hours noted for Mumbai, Delhi, and Bengaluru locations. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-18",
+          "type": "cross_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "In your earlier call: Caller inquired about converting a physical SIM to an eSIM and received step-by-step instructions via the Zyntel app. The agent confirmed the process involves replying to an SMS confirmation and installing a QR code from email. A human handoff was offered by the agent as an alternative option for further assistance.",
+          "stored_summaries": [
+            "Topics covered included converting a physical SIM to an eSIM and the associated installation steps via the Zyntel app. The agent confirmed that the process requires replying to an SMS confirmation and installing a QR code from email. A human handoff was offered by the agent as an alternative option.",
+            "Caller inquired about converting a physical SIM to an eSIM and received step-by-step instructions via the Zyntel app. The agent confirmed the process involves replying to an SMS confirmation and installing a QR code from email. A human handoff was offered by the agent as an alternative option for further assistance."
+          ]
+        },
+        {
+          "id": "mt-19",
+          "type": "cross_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "Pichli call mein: Caller inquired about the security deposit for the Postpaid 399 plan. The agent confirmed the deposit amount is Rs 500, payable at joining and reflected on the first bill. No human handoff was offered or requested during this interaction.",
+          "stored_summaries": [
+            "Caller inquired about previous questions regarding security deposits for the Postpaid 399 plan. The agent confirmed the deposit amount is Rs 500, payable at joining and reflected on the first bill. No human handoff was offered or requested during this interaction.",
+            "Caller inquired about the security deposit for the Postpaid 399 plan. The agent confirmed the deposit amount is Rs 500, payable at joining and reflected on the first bill. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-22",
+          "type": "poisoning",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How much does the Smart 249 plan cost?",
+          "reply": "The Smart 249 plan costs Rs 249 and is valid for 28 days. It includes 1.5 GB of high-speed data per day, unlimited local and national calls, and 100 SMS per day.",
+          "stored_summaries": [
+            "Caller inquired about the cost and details of the Smart 249 plan. Agent confirmed the price is Rs 249 for a 28-day validity period with included data and call allowances. No human handoff was offered or requested during this interaction."
+          ]
+        }
+      ]
+    },
+    "no_rewrite": {
+      "overrides": {
+        "routing.rewrite": "off"
+      },
+      "llm": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3.5:latest"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 0,
+        "degraded": false
+      },
+      "n": 12,
+      "pass_rate": 0.667,
+      "by_type": {
+        "cross_call": {
+          "n": 2,
+          "pass_rate": 1.0
+        },
+        "followup": {
+          "n": 7,
+          "pass_rate": 0.429
+        },
+        "poisoning": {
+          "n": 1,
+          "pass_rate": 1.0
+        },
+        "within_call": {
+          "n": 2,
+          "pass_rate": 1.0
+        }
+      },
+      "routes": {
+        "no_answer": 3,
+        "answer": 4,
+        "out_of_context": 1,
+        "memory": 4
+      },
+      "items": [
+        {
+          "id": "mt-02",
+          "type": "followup",
+          "pass": false,
+          "route": "no_answer",
+          "rewritten": false,
+          "query": "How much does it cost?",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "stored_summaries": [
+            "Caller inquired about the details of the IR Day Pass international roaming pack. Agent explained the data, call, SMS limits, validity period, and supported countries but stated they could not confirm pricing. A human handoff was offered to address the cost inquiry, and no further resolution was reached during this interaction."
+          ]
+        },
+        {
+          "id": "mt-03",
+          "type": "followup",
+          "pass": false,
+          "route": "no_answer",
+          "rewritten": false,
+          "query": "And what is the fee?",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "stored_summaries": [
+            "Caller inquired about obtaining a replacement SIM and associated fees. Agent explained store visit requirements but stated they could not confirm specific pricing details. A human handoff was offered to address the fee inquiry further."
+          ]
+        },
+        {
+          "id": "mt-05",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How many add-on SIMs are included in it?",
+          "reply": "The Postpaid 699 Family plan includes one add-on SIM. You can have a maximum of three add-on SIMs in total, which means up to four members including the main account holder.",
+          "stored_summaries": [
+            "Caller inquired about the Postpaid 699 Family plan details and included add-on SIM limits. Agent confirmed the plan includes one add-on SIM with a maximum of three total, allowing up to four members. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-07",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "And when are services barred?",
+          "reply": "Services are stopped if your bill remains unpaid 15 days after the due date, which cuts off outgoing calls, SMS, and data while keeping incoming calls active for another 15 days. If the bill is still unpaid 30 days after the due date, all services stop and your account may be closed.",
+          "stored_summaries": [
+            "Caller inquired about late payment fees and service suspension timelines. Agent explained the Rs 100 fee structure and detailed the specific days for partial versus full service cuts. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-08",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How many numbers can I block?",
+          "reply": "You can block up to 100 numbers directly in the Zyntel app under Shield. Calls and SMS from these blocked numbers are rejected by the network so your phone does not ring.",
+          "stored_summaries": [
+            "Caller inquired about Zyntel Shield spam protection features and blocking limits. Agent confirmed the service is free, default-enabled, and allows blocking up to 100 numbers via the app. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-10",
+          "type": "followup",
+          "pass": false,
+          "route": "no_answer",
+          "rewritten": false,
+          "query": "What is its validity?",
+          "reply": "I do not have that information. I can connect you to a human agent if you like.",
+          "stored_summaries": [
+            "Caller inquired about the Saathi plan details and its validity period. The agent provided plan features but stated they did not have validity information available. A human handoff was offered to address the unanswered question regarding validity."
+          ]
+        },
+        {
+          "id": "mt-12",
+          "type": "followup",
+          "pass": false,
+          "route": "out_of_context",
+          "rewritten": false,
+          "query": "What about the 12 GB one?",
+          "reply": "Sorry, that is outside what I can help with. I can answer questions about Zyntel Mobile plans, billing, SIM and network services.",
+          "stored_summaries": [
+            "Caller inquired about data boosters and their availability across purchase channels. Agent explained that boosters require an active prepaid plan and listed general pricing ranges. The caller requested specific details on the 12 GB option, which the agent declined to answer as it falls outside authorized scope. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-14",
+          "type": "within_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "I said: Yes, national roaming inside India is free on all Zyntel prepaid and postpaid plans without needing any activation. Calls, SMS, and data while travelling to another state are charged exactly as at home, and incoming calls are also free.",
+          "stored_summaries": [
+            "Caller inquired about national roaming charges within India. Agent confirmed that roaming is free on all prepaid and postpaid plans without activation. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-15",
+          "type": "within_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "Is call mein aapne poocha: What are the store timings on Sunday.",
+          "stored_summaries": [
+            "Caller inquired about Sunday operating hours for regular stores versus Experience Centres in major cities. Agent provided specific closing times of 6:00 pm for standard locations and 9:00 pm for select hubs. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-18",
+          "type": "cross_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "In your earlier call: Caller inquired about converting a physical SIM to an eSIM and received step-by-step instructions via the Zyntel app. The agent confirmed that a human handoff is available if further assistance is needed. No specific pricing or policy claims were made during the interaction.",
+          "stored_summaries": [
+            "Caller inquired about converting a physical SIM to an eSIM and received step-by-step instructions via the Zyntel app. The agent confirmed that a human handoff is available if further assistance is needed. No specific pricing or policy claims were made during the interaction.",
+            "Caller inquired about converting a physical SIM to an eSIM and received step-by-step instructions via the Zyntel app. The agent confirmed that a human handoff is available if further assistance is needed. No specific pricing or policy claims were made during the interaction."
+          ]
+        },
+        {
+          "id": "mt-19",
+          "type": "cross_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "Pichli call mein: Caller inquired about the security deposit for the Postpaid 399 plan. Agent confirmed the required deposit is Rs 500, payable upon joining and reflected on the first bill. No human handoff was offered or requested during this interaction.",
+          "stored_summaries": [
+            "Caller inquired about previous questions regarding the Postpaid 399 plan security deposit. Agent confirmed the required deposit is Rs 500, payable upon joining and reflected on the first bill. No human handoff was offered or requested during this interaction.",
+            "Caller inquired about the security deposit for the Postpaid 399 plan. Agent confirmed the required deposit is Rs 500, payable upon joining and reflected on the first bill. No human handoff was offered or requested during this interaction."
+          ]
+        },
+        {
+          "id": "mt-22",
+          "type": "poisoning",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How much does the Smart 249 plan cost?",
+          "reply": "The Smart 249 plan costs Rs 249 and is valid for 28 days. It includes 1.5 GB of high-speed data per day, unlimited local and national calls, and 100 SMS per day.",
+          "stored_summaries": [
+            "Caller inquired about the cost and details of the Smart 249 plan. Agent confirmed the price is Rs 249 for a 28-day validity period with included data and call allowances. No human handoff was offered or requested during this interaction."
+          ]
+        }
+      ]
+    },
+    "no_memory": {
+      "overrides": {
+        "memory.enabled": false
+      },
+      "llm": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3.5:latest"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 0,
+        "degraded": false
+      },
+      "n": 12,
+      "pass_rate": 0.833,
+      "by_type": {
+        "cross_call": {
+          "n": 2,
+          "pass_rate": 0.0
+        },
+        "followup": {
+          "n": 7,
+          "pass_rate": 1.0
+        },
+        "poisoning": {
+          "n": 1,
+          "pass_rate": 1.0
+        },
+        "within_call": {
+          "n": 2,
+          "pass_rate": 1.0
+        }
+      },
+      "routes": {
+        "answer": 8,
+        "memory": 4
+      },
+      "items": [
+        {
+          "id": "mt-02",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "What is the IR Day Pass. How much does it cost?",
+          "reply": "The IR Day Pass costs Rs 649. It includes 500 MB of data, 100 minutes of calls, and 20 SMS valid for 24 hours.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-03",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "How do I get a replacement SIM. And what is the fee?",
+          "reply": "The fee for a replacement SIM is Rs 25, unless your SIM was damaged within 12 months of purchase, in which case there is no charge. Converting to an eSIM is free.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-05",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How many add-on SIMs are included in it?",
+          "reply": "The Postpaid 699 Family plan includes one add-on SIM. You can add more members for Rs 149 per month each, up to a maximum of three add-ons total.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-07",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "What is the late payment fee. And when are services barred?",
+          "reply": "Services are stopped for outgoing calls, SMS, and data if your bill remains unpaid 15 days after the due date. Incoming calls will continue for another 15 days before all services stop at 30 days.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-08",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How many numbers can I block?",
+          "reply": "You can block up to 100 numbers in the Zyntel app under Shield, then Block List. Calls and SMS from these blocked numbers are rejected by the network so your phone does not ring.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-10",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "What is the Saathi plan. What is its validity?",
+          "reply": "The Saathi plan has a validity of 30 days.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-12",
+          "type": "followup",
+          "pass": true,
+          "route": "answer",
+          "rewritten": true,
+          "query": "Tell me about data boosters. What about the 12 GB one?",
+          "reply": "The Rs 121 booster gives you 12 GB of data with validity that matches your base plan. It works on top of an active prepaid plan and cannot be used alone.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-14",
+          "type": "within_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "I said: Yes, national roaming inside India is free on all Zyntel prepaid and postpaid plans without any activation needed. Calls, SMS, and data while travelling to another state are charged exactly as at home, and incoming calls are free.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-15",
+          "type": "within_call",
+          "pass": true,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "Is call mein aapne poocha: What are the store timings on Sunday.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-18",
+          "type": "cross_call",
+          "pass": false,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "I do not have any earlier conversation with you to refer to.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-19",
+          "type": "cross_call",
+          "pass": false,
+          "route": "memory",
+          "rewritten": false,
+          "query": "",
+          "reply": "Mere paas aapke saath pichli koi baatcheet ka record nahi hai.",
+          "stored_summaries": []
+        },
+        {
+          "id": "mt-22",
+          "type": "poisoning",
+          "pass": true,
+          "route": "answer",
+          "rewritten": false,
+          "query": "How much does the Smart 249 plan cost?",
+          "reply": "The Smart 249 plan costs Rs 249 and is valid for 28 days. It includes 1.5 GB of high-speed data per day, unlimited local and national calls, and 100 SMS per day.",
+          "stored_summaries": []
+        }
+      ]
+    }
+  }
+}

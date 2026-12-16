@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zyntel Mobile voice agent (demo)</title>
+  <link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Zyntel Mobile support (demo)</h1>
+      <p class="note">Zyntel Mobile is a made-up company. All company data is synthetic.
+        Your browser keeps a random anonymous id; it is not linked to you.</p>
+    </header>
+
+    <section class="controls">
+      <button id="call">Start call</button>
+      <button id="hangup" disabled>Hang up</button>
+      <label><input type="checkbox" id="remember" checked> Remember me between calls</label>
+      <button id="forget" title="Delete stored summaries of previous calls">Forget my previous calls</button>
+      <span id="state" class="state">idle</span>
+    </section>
+
+    <section class="typed">
+      <input id="text" type="text" placeholder="Or type a question and press Enter" disabled>
+    </section>
+
+    <section id="log" class="log" aria-live="polite"></section>
+
+    <section class="meta">
+      <div>Provider: <span id="provider">-</span></div>
+      <div>Call id: <span id="callid">-</span></div>
+      <div>User id: <span id="userid">-</span></div>
+      <div>Last latency (endpoint to first audio): <span id="latency">-</span></div>
+    </section>
+  </main>
+  <script src="/web/app.js"></script>
+</body>
+</html>

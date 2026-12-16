@@ -35,7 +35,7 @@ def make_tts(cfg, root=None) -> TTS:
 
     base = Path(root) if root else Path(".")
     if cfg.backend == "mock":
-        return MockTTS(first_chunk_ms=cfg.mock_delay_ms)
+        return MockTTS(first_chunk_ms=cfg.mock_delay_ms, ms_per_char=cfg.mock_ms_per_char)
     if cfg.backend == "piper":
         from voiceagent.tts.piper_tts import PiperTTS
 
@@ -44,7 +44,10 @@ def make_tts(cfg, root=None) -> TTS:
         from voiceagent.tts.kokoro_tts import KokoroTTS
 
         return KokoroTTS(
-            str(base / cfg.kokoro_model), str(base / cfg.kokoro_voices), cfg.kokoro_voice_en, cfg.kokoro_voice_hi,
+            str(base / cfg.kokoro_model),
+            str(base / cfg.kokoro_voices),
+            cfg.kokoro_voice_en,
+            cfg.kokoro_voice_hi,
             cfg.hinglish_voice,
         )
     raise ValueError(f"unknown TTS backend {cfg.backend!r}")

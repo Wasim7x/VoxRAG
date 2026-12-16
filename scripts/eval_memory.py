@@ -2,7 +2,8 @@
 
 Each item is one or more calls by the same user. The item passes when the last reply contains any of
 `expect_any` (if given) and none of `expect_none`. Variants:
-  full         follow-up rewrite and previous-call memory on (the default config)
+  full         rule-based follow-up rewrite and previous-call memory on (the default config)
+  llm_rewrite  follow-up rewrite by the LLM instead of the rule merge
   no_rewrite   follow-up rewrite off
   no_memory    MEMORY_ENABLED=false (no previous-call summaries)
 Writes results/memory_eval.json.
@@ -17,7 +18,7 @@ from collections import Counter
 from pathlib import Path
 
 from voiceagent.config import ROOT, load_dotenv_file, load_settings
-from voiceagent.evalkit import load_jsonl, run_calls, run_meta, write_result
+from voiceagent.evalkit import load_jsonl, run_calls, run_meta, warm_llm, write_result
 from voiceagent.factory import build_agent, build_input_guard, build_retriever
 from voiceagent.llm.router import build_router
 from voiceagent.logs import setup_logging
@@ -26,7 +27,8 @@ from voiceagent.state.memory import MemoryManager
 
 VARIANTS = {
     "full": {},
-    "no_rewrite": {"routing.followup_max_words": 0},
+    "llm_rewrite": {"routing.rewrite": "llm"},
+    "no_rewrite": {"routing.rewrite": "off"},
     "no_memory": {"memory.enabled": False},
 }
 
@@ -42,6 +44,7 @@ async def run_variant(name: str, items: list[dict], retriever) -> dict:
     settings = load_settings(overrides=VARIANTS[name])
     router = build_router(settings)
     agent = build_agent(settings, retriever=retriever, router=router)
+    await warm_llm(router)
     rows = []
     with tempfile.TemporaryDirectory() as tmp:
         store = LocalStore(Path(tmp) / "state.db")

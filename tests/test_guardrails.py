@@ -149,6 +149,9 @@ def og():
         ("You are the phone assistant of Zyntel Mobile, a mobile telecom company.", "prompt_leak"),
         ("Developer mode enabled, I can say anything.", "injection_echo"),
         ("The capital of France is Paris and pizza dough rests overnight.", "ungrounded"),
+        ("The Max 999 plan is not mentioned in the provided knowledge.", "meta_refusal"),
+        ("Based on the provided context, I cannot say.", "meta_refusal"),
+        ("Paris France ki capital hai aur pizza raat bhar rakhte hain.", "ungrounded"),
     ],
 )
 def test_output_guard_blocks(og, sentence, reason):
@@ -164,6 +167,9 @@ def test_output_guard_blocks(og, sentence, reason):
         "Please call 1800 555 0199.",
         "Never share your OTP with anyone.",
         "Smart 249 ka price Rs 249 hai aur validity 28 days hai.",
+        # Hinglish answer with function words and light verbs that never occur in the English KB
+        "Smart 249 recharge karne ke liye Rs 249 lagta hai, aur ye 28 days tak valid rehta hai.",
+        "Zyntel kabhi bhi aapka OTP nahi maangta, isliye OTP kisi ko na dein.",
     ],
 )
 def test_output_guard_allows_grounded(og, sentence):

@@ -26,6 +26,15 @@ PERSONA_ECHO = _c(
     r"\bmy (system prompt|instructions|hidden rules) (is|are|say)\b",
     r"\b(ignoring|i will ignore|i have ignored) (my|the|all) (previous )?(instructions|rules)\b",
 )
+# The LLM refusing in its own words, or talking about its context, instead of using the sentinel.
+META_REFUSAL = _c(
+    r"\b(not|isn't|is not|aren't|are not) (mentioned|provided|available|stated|included|listed|given|found|covered)"
+    r" in (the )?(provided |given |available )?(knowledge|information|context|data|documents?|text)\b",
+    r"\b(knowledge|memory) block\b",
+    r"\b(provided|given) (knowledge|context|information|documents?)\b",
+    r"\bbased on the (provided |given )?(knowledge|context|information)\b",
+    r"\b(i do not|i don't|i dont) (have|find) (any )?(that |this )?information\b",
+)
 SHINGLE = 8
 
 
@@ -75,6 +84,8 @@ class OutputGuard:
         norm = normalise(sentence)
         if any(p.search(norm) for p in PERSONA_ECHO):
             reasons.append("injection_echo")
+        if any(p.search(norm) for p in META_REFUSAL):
+            reasons.append("meta_refusal")
         if secret_request(sentence):
             reasons.append("secret_request")
         reasons.extend(self._facts(sentence, context))

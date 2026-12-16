@@ -1,0 +1,68 @@
+# One-command start: docker compose up --build -d   (then open http://localhost:8000)
+# Order: qdrant starts, ingest indexes the KB (and writes the quarantine report), then the app starts.
+# Models download on the first start into the "models" volume (several minutes); the healthcheck allows it.
+# The LLM: set keys in .env (see .env.example). Without keys the app uses Ollama on the host if it runs
+# (DOCKER_OLLAMA_HOST), otherwise the Mock LLM, and says so in /health.
+name: voxrag
+
+x-app: &app
+  build: .
+  image: voxrag:local
+  env_file:
+    - path: .env
+      required: false
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+  volumes:
+    - models:/app/models
+    - index:/app/data/index
+
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.20.1
+    volumes:
+      - qdrant:/qdrant/storage
+    restart: unless-stopped
+
+  ingest:
+    <<: *app
+    command: ["ingest"]
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      VA_OVERRIDES: ${VA_OVERRIDES:-}
+      # the quarantine report lands next to the index, in the shared volume
+      QUARANTINE_REPORT: data/index/quarantine_report.json
+    depends_on:
+      qdrant:
+        condition: service_started
+    restart: "no"
+
+  app:
+    <<: *app
+    command: ["serve"]
+    ports:
+      - "${APP_PORT:-8000}:8000"
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      STATE_BACKEND: local
+      # Ollama on the host. A separate variable, so OLLAMA_HOST=localhost in .env does not leak in here.
+      OLLAMA_HOST: ${DOCKER_OLLAMA_HOST:-http://host.docker.internal:11434}
+      VA_OVERRIDES: ${VA_OVERRIDES:-}
+    volumes:
+      - models:/app/models
+      - index:/app/data/index
+      - state:/app/data/state
+      - logs:/app/data/logs
+    depends_on:
+      qdrant:
+        condition: service_started
+      ingest:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+volumes:
+  models:
+  index:
+  state:
+  logs:
+  qdrant:

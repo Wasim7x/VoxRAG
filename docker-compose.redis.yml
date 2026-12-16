@@ -1,0 +1,28 @@
+# Redis state backend: docker compose -f docker-compose.yml -f docker-compose.redis.yml up --build -d
+# Needs REDIS_PASSWORD (in .env or the shell). Session limits, resume data and memory then live in Redis,
+# so several app replicas can share them (see README, "Two replicas behind a load balancer").
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD}", "--appendonly", "yes"]
+    environment:
+      REDISCLI_AUTH: ${REDIS_PASSWORD}
+    volumes:
+      - redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    environment:
+      STATE_BACKEND: redis
+      REDIS_URL: redis://:${REDIS_PASSWORD}@redis:6379/0
+    depends_on:
+      redis:
+        condition: service_healthy
+
+volumes:
+  redis:

@@ -1,0 +1,22 @@
+body { font-family: system-ui, sans-serif; margin: 0; background: #f6f7f9; color: #1d232b; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.4rem; margin: 0 0 4px; }
+.note { color: #5a6472; font-size: 0.9rem; margin: 0 0 16px; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
+button { padding: 8px 14px; border: 1px solid #b9c2cf; border-radius: 6px; background: #fff; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: default; }
+#call { background: #1f6f43; color: #fff; border-color: #1f6f43; }
+#hangup { background: #9b2c2c; color: #fff; border-color: #9b2c2c; }
+.state { margin-left: auto; padding: 3px 10px; border-radius: 12px; background: #e3e7ee; font-size: 0.85rem; }
+.state.listening { background: #d8f0e1; }
+.state.thinking { background: #fdf1c9; }
+.state.speaking { background: #dbe8fb; }
+.typed input { width: 100%; padding: 9px; border: 1px solid #b9c2cf; border-radius: 6px; box-sizing: border-box; }
+.log { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.msg { padding: 8px 12px; border-radius: 8px; max-width: 85%; line-height: 1.35; }
+.user { align-self: flex-end; background: #dbe8fb; }
+.agent { align-self: flex-start; background: #fff; border: 1px solid #e1e5eb; }
+.partial { align-self: flex-end; color: #7a8492; font-style: italic; }
+.notice { align-self: center; font-size: 0.85rem; color: #5a6472; }
+.cites { font-size: 0.8rem; color: #5a6472; margin-top: 4px; }
+.meta { margin-top: 20px; font-size: 0.85rem; color: #5a6472; display: grid; gap: 2px; }

@@ -40,6 +40,7 @@ ml = ["sentence-transformers>=3.0"]
 eval = [
     "jiwer>=3.0",
     "matplotlib>=3.8",
+    "scipy>=1.11",
 ]
 webrtc = ["aiortc>=1.9"]
 dev = [
@@ -49,6 +50,7 @@ dev = [
     "ruff>=0.5",
     "fakeredis>=2.23",
     "respx>=0.21",
+    "httpx2>=2.0",  # starlette's TestClient prefers it (httpx is deprecated there)
 ]
 all = ["voiceagent[audio,ml,eval,kokoro]"]
 

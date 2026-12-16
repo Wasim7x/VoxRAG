@@ -1,0 +1,2343 @@
+{
+  "meta": {
+    "date": "2026-12-16T23:35:02",
+    "command": "scripts/eval_rag.py",
+    "git_commit": "7724d73",
+    "hardware": {
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+      "cores_physical": 24,
+      "cores_logical": 32,
+      "ram_gb": 31.7,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "os": "Windows 10",
+      "python": "3.11.15"
+    },
+    "synthetic_data": true,
+    "embedder": "intfloat/multilingual-e5-small",
+    "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+    "split": "test",
+    "llm": {
+      "effective": "ollama",
+      "chain": [
+        "ollama:qwen3.5:latest"
+      ],
+      "unavailable": {},
+      "breakers": {
+        "ollama": "closed"
+      },
+      "fallbacks_total": 0,
+      "degraded": false
+    }
+  },
+  "ablation": {
+    "bm25": {
+      "recall@1": 0.833,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.913,
+      "latency_ms": {
+        "n": 48,
+        "p50": 23.5,
+        "p95": 29.9,
+        "mean": 23.7
+      },
+      "n": 48
+    },
+    "dense": {
+      "recall@1": 0.833,
+      "recall@3": 0.979,
+      "recall@5": 0.979,
+      "recall@10": 1.0,
+      "mrr": 0.906,
+      "latency_ms": {
+        "n": 48,
+        "p50": 27.9,
+        "p95": 36.0,
+        "mean": 27.4
+      },
+      "n": 48
+    },
+    "hybrid": {
+      "recall@1": 0.896,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.944,
+      "latency_ms": {
+        "n": 48,
+        "p50": 25.7,
+        "p95": 33.8,
+        "mean": 26.8
+      },
+      "n": 48
+    },
+    "hybrid_rerank": {
+      "recall@1": 0.917,
+      "recall@3": 0.958,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.946,
+      "latency_ms": {
+        "n": 48,
+        "p50": 733.6,
+        "p95": 796.1,
+        "mean": 742.0
+      },
+      "n": 48
+    }
+  },
+  "answers": {
+    "summary": {
+      "n_answerable": 48,
+      "answer_rate": 0.958,
+      "correct_judge_over_answerable": 0.958,
+      "correct_judge_when_answered": 1.0,
+      "correct_proxy_when_answered": 1.0,
+      "faithful_judge_when_answered": 0.978,
+      "faithful_proxy_mean": 0.867,
+      "citation_precision_mean": 0.543,
+      "n_not_in_kb": 12,
+      "not_in_kb_refusal_rate": 0.917,
+      "not_in_kb_hallucinated_answers": 1,
+      "first_sentence_ms": {
+        "n": 47,
+        "p50": 2074.6,
+        "p95": 2403.1,
+        "mean": 2093.1
+      },
+      "hinglish_answer_rate": 0.889
+    },
+    "items": [
+      {
+        "id": "rag-002",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How much data per day do I get with Smart 299?",
+        "route": "answer",
+        "reply": "With the Smart 299 plan, you get 2 GB of high-speed data per day. This also includes unlimited 5G data in cities where Zyntel 5G is live, which does not reduce your daily quota.",
+        "citations": [
+          "plans-prepaid-smart#00",
+          "plans-prepaid-overview#02"
+        ],
+        "retrieved": [
+          "plans-prepaid-smart#00",
+          "plans-prepaid-overview#02",
+          "plans-prepaid-smart#01",
+          "plans-prepaid-overview#00"
+        ],
+        "top_score": 0.9998507499694824,
+        "domain_sim": 0.8794494867324829,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 796.1,
+          "llm_first_token": 1751.8,
+          "first_sentence_ready": 1959.2,
+          "output_guard_done": 1961.0,
+          "llm_done": 2869.7
+        },
+        "llm_chars": 177,
+        "gold": [
+          "plans-prepaid-smart#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-003",
+        "type": "answerable",
+        "lang": "en",
+        "question": "What is the validity of the Max 719 plan?",
+        "route": "answer",
+        "reply": "The Max 719 plan has a validity of 84 days. It costs Rs 719 and includes 2 GB of data per day along with unlimited calls and SMS.",
+        "citations": [
+          "plans-prepaid-long-validity#00",
+          "plans-prepaid-overview#00"
+        ],
+        "retrieved": [
+          "plans-prepaid-long-validity#00",
+          "plans-prepaid-overview#00",
+          "plans-prepaid-overview#01",
+          "plans-prepaid-overview#02"
+        ],
+        "top_score": 0.9998807907104492,
+        "domain_sim": 0.8483043909072876,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 776.4,
+          "llm_first_token": 1639.3,
+          "first_sentence_ready": 2004.4,
+          "output_guard_done": 2005.9,
+          "llm_done": 2526.8
+        },
+        "llm_chars": 129,
+        "gold": [
+          "plans-prepaid-long-validity#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.941,
+        "correct_proxy": true,
+        "faithful_judge": false,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-005",
+        "type": "answerable",
+        "lang": "en",
+        "question": "What happens to my data speed after I finish my daily data on Smart 249?",
+        "route": "answer",
+        "reply": "After you use up your daily high-speed data on Smart 249, your internet speed drops to 64 kbps until midnight. This slower speed continues every day during the plan's validity period.",
+        "citations": [
+          "fair-use-policy#00",
+          "plans-prepaid-smart#00"
+        ],
+        "retrieved": [
+          "plans-prepaid-smart#00",
+          "plans-prepaid-smart#01",
+          "fair-use-policy#00",
+          "plans-prepaid-overview#02"
+        ],
+        "top_score": 0.9982703924179077,
+        "domain_sim": 0.8682710528373718,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.4,
+          "retrieval_done": 771.5,
+          "llm_first_token": 1642.9,
+          "first_sentence_ready": 2008.8,
+          "output_guard_done": 2010.6,
+          "llm_done": 2599.4
+        },
+        "llm_chars": 183,
+        "gold": [
+          "plans-prepaid-smart#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.857,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-007",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How much data does the Lite 155 plan give?",
+        "route": "answer",
+        "reply": "The Lite 155 plan includes 2 GB of high-speed data in total for its 24-day validity. After you use up this 2 GB, your data speed drops to 64 kbps.",
+        "citations": [
+          "plans-prepaid-lite#00",
+          "plans-prepaid-overview#02"
+        ],
+        "retrieved": [
+          "plans-prepaid-lite#00",
+          "fair-use-policy#01",
+          "plans-prepaid-lite#01",
+          "plans-prepaid-overview#02"
+        ],
+        "top_score": 0.9995706677436829,
+        "domain_sim": 0.8576509952545166,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 760.2,
+          "llm_first_token": 1586.0,
+          "first_sentence_ready": 2160.4,
+          "output_guard_done": 2162.0,
+          "llm_done": 2616.1
+        },
+        "llm_chars": 146,
+        "gold": [
+          "plans-prepaid-lite#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-008",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How long do incoming calls work after my prepaid plan expires?",
+        "route": "answer",
+        "reply": "Incoming calls continue for 7 days after your prepaid plan expires. Emergency calls to 112 always work even without a plan.",
+        "citations": [
+          "plans-prepaid-lite#01",
+          "migration-prepaid-postpaid#00"
+        ],
+        "retrieved": [
+          "plans-prepaid-lite#01",
+          "data-rollover#00",
+          "migration-prepaid-postpaid#00",
+          "fair-use-policy#00"
+        ],
+        "top_score": 0.9997250437736511,
+        "domain_sim": 0.8582898378372192,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 842.1,
+          "llm_first_token": 1741.2,
+          "first_sentence_ready": 2038.0,
+          "output_guard_done": 2040.0,
+          "llm_done": 2356.4
+        },
+        "llm_chars": 123,
+        "gold": [
+          "plans-prepaid-lite#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-010",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How much does a 1 GB data booster cost?",
+        "route": "answer",
+        "reply": "A 1 GB data booster costs Rs 19 and is valid for 1 day. It must be purchased with an active prepaid plan.",
+        "citations": [
+          "plans-data-boosters#00",
+          "plans-prepaid-lite#01"
+        ],
+        "retrieved": [
+          "plans-data-boosters#00",
+          "plans-data-boosters#01",
+          "plans-prepaid-overview#01",
+          "plans-prepaid-lite#01"
+        ],
+        "top_score": 0.998986542224884,
+        "domain_sim": 0.8783181309700012,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 725.8,
+          "llm_first_token": 1503.1,
+          "first_sentence_ready": 1934.2,
+          "output_guard_done": 1935.5,
+          "llm_done": 2160.8
+        },
+        "llm_chars": 105,
+        "gold": [
+          "plans-data-boosters#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.833,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-012",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How much talktime do I get with a Rs 100 top-up?",
+        "route": "answer",
+        "reply": "With a Rs 100 top-up, you get Rs 81.75 of talktime credited to your account. The difference between the price and the credited amount is for GST and a small access fee.",
+        "citations": [
+          "plans-talktime-topups#00",
+          "plans-isd-packs#00"
+        ],
+        "retrieved": [
+          "plans-talktime-topups#00",
+          "plans-talktime-topups#01",
+          "plans-isd-packs#00",
+          "plans-prepaid-smart#00"
+        ],
+        "top_score": 0.9922341108322144,
+        "domain_sim": 0.8593524694442749,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 725.4,
+          "llm_first_token": 1609.1,
+          "first_sentence_ready": 2226.2,
+          "output_guard_done": 2228.3,
+          "llm_done": 2638.5
+        },
+        "llm_chars": 168,
+        "gold": [
+          "plans-talktime-topups#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.938,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-013",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How can I check my main balance?",
+        "route": "answer",
+        "reply": "You can check your main balance by dialing *555#, sending BAL to 5995, or checking the Zyntel app.",
+        "citations": [
+          "plans-talktime-topups#01",
+          "vas-caller-tunes#01"
+        ],
+        "retrieved": [
+          "plans-talktime-topups#01",
+          "data-rollover#01",
+          "vas-caller-tunes#01",
+          "plans-talktime-topups#00"
+        ],
+        "top_score": 0.9756996631622314,
+        "domain_sim": 0.8896364569664001,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 811.3,
+          "llm_first_token": 1540.9,
+          "first_sentence_ready": 1861.1,
+          "output_guard_done": 1862.3,
+          "llm_done": 2245.1
+        },
+        "llm_chars": 98,
+        "gold": [
+          "plans-talktime-topups#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-015",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How much is the security deposit for Postpaid 399?",
+        "route": "answer",
+        "reply": "The security deposit for Postpaid 399 is Rs 500. This amount is paid at the time of joining and shown on your first bill.",
+        "citations": [
+          "refunds-security-deposit#00",
+          "plans-postpaid-overview#00"
+        ],
+        "retrieved": [
+          "refunds-security-deposit#00",
+          "refunds-security-deposit#01",
+          "plans-postpaid-overview#00",
+          "data-rollover#00"
+        ],
+        "top_score": 0.9999697208404541,
+        "domain_sim": 0.8679327964782715,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 830.3,
+          "llm_first_token": 1704.2,
+          "first_sentence_ready": 2091.9,
+          "output_guard_done": 2093.7,
+          "llm_done": 2452.7
+        },
+        "llm_chars": 121,
+        "gold": [
+          "refunds-security-deposit#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-017",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How much does an extra add-on SIM cost?",
+        "route": "answer",
+        "reply": "An extra add-on SIM costs Rs 149 per month each. You can add a member through the Zyntel app or at a store.",
+        "citations": [
+          "plans-postpaid-family#00",
+          "plans-talktime-topups#01"
+        ],
+        "retrieved": [
+          "plans-postpaid-family#00",
+          "plans-talktime-topups#01",
+          "sim-replacement#00",
+          "plans-isd-packs#00"
+        ],
+        "top_score": 0.850206196308136,
+        "domain_sim": 0.8354730606079102,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 870.3,
+          "llm_first_token": 1723.8,
+          "first_sentence_ready": 2069.5,
+          "output_guard_done": 2071.4,
+          "llm_done": 2439.6
+        },
+        "llm_chars": 107,
+        "gold": [
+          "plans-postpaid-family#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.923,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-018",
+        "type": "answerable",
+        "lang": "hinglish",
+        "question": "5G kitne shehron mein available hai?",
+        "route": "answer",
+        "reply": "Zyntel 5G abhi tak 120 shehron mein live hai, jisme Mumbai, Delhi, Bengaluru aur Chennai bhi shamil hain. Aap Zyntel app ke Network section mein jakar '5G Coverage' check kar sakte hain ki aapke area mein ye available hai ya nahi.",
+        "citations": [
+          "plans-5g#00"
+        ],
+        "retrieved": [
+          "plans-5g#00",
+          "fair-use-policy#00",
+          "roaming-national#00",
+          "sim-lost-stolen#00"
+        ],
+        "top_score": 0.051893483847379684,
+        "domain_sim": 0.8696862459182739,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 782.5,
+          "llm_first_token": 1643.6,
+          "first_sentence_ready": 2101.3,
+          "output_guard_done": 2102.4,
+          "llm_done": 3310.5
+        },
+        "llm_chars": 230,
+        "gold": [
+          "plans-5g#00"
+        ],
+        "citation_precision": 1.0,
+        "faithful_proxy": 0.632,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-020",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How much does it cost per minute to call the USA without an ISD pack?",
+        "route": "answer",
+        "reply": "Calls to the USA without an ISD pack cost Rs 6 per minute from your main balance. This rate applies when you do not have an active international calling pack.",
+        "citations": [
+          "plans-isd-packs#00",
+          "plans-talktime-topups#00"
+        ],
+        "retrieved": [
+          "plans-isd-packs#00",
+          "roaming-international-packs#01",
+          "plans-isd-packs#01",
+          "plans-talktime-topups#00"
+        ],
+        "top_score": 0.999910831451416,
+        "domain_sim": 0.8829493522644043,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 835.0,
+          "llm_first_token": 1676.4,
+          "first_sentence_ready": 2138.0,
+          "output_guard_done": 2140.0,
+          "llm_done": 2460.3
+        },
+        "llm_chars": 158,
+        "gold": [
+          "plans-isd-packs#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.875,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-022",
+        "type": "answerable",
+        "lang": "en",
+        "question": "Is there a convenience fee for recharging in the Zyntel app?",
+        "route": "answer",
+        "reply": "No, Zyntel does not add a convenience fee for recharges made in the Zyntel app or on the Zyntel website. You can pay using UPI, debit card, credit card, net banking, or Zyntel Wallet without any extra charges.",
+        "citations": [
+          "recharge-methods#00"
+        ],
+        "retrieved": [
+          "recharge-methods#00",
+          "recharge-methods#01",
+          "plans-data-boosters#01",
+          "recharge-failed#00"
+        ],
+        "top_score": 0.9999455213546753,
+        "domain_sim": 0.8615407943725586,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 845.1,
+          "llm_first_token": 1672.7,
+          "first_sentence_ready": 2336.6,
+          "output_guard_done": 2344.9,
+          "llm_done": 2926.0
+        },
+        "llm_chars": 209,
+        "gold": [
+          "recharge-methods#00"
+        ],
+        "citation_precision": 1.0,
+        "faithful_proxy": 0.8,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-023",
+        "type": "answerable",
+        "lang": "en",
+        "question": "Can a recharge done to a wrong number be reversed?",
+        "route": "answer",
+        "reply": "No, if the recharge was done to a valid and active Zyntel number, it cannot be reversed or refunded. However, if the wrong number is not a Zyntel number or is inactive, the money will be refunded automatically.",
+        "citations": [
+          "recharge-failed#01",
+          "recharge-methods#01"
+        ],
+        "retrieved": [
+          "recharge-failed#01",
+          "recharge-methods#01",
+          "recharge-failed#00",
+          "refunds-policy#00"
+        ],
+        "top_score": 0.9999783039093018,
+        "domain_sim": 0.8652896285057068,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 718.2,
+          "llm_first_token": 1527.2,
+          "first_sentence_ready": 1914.5,
+          "output_guard_done": 1915.6,
+          "llm_done": 2620.4
+        },
+        "llm_chars": 210,
+        "gold": [
+          "recharge-methods#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.929,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-025",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How do I cancel AutoPay?",
+        "route": "answer",
+        "reply": "You can cancel AutoPay at any time in the Zyntel app by going to Recharge, then AutoPay, and selecting Cancel. You can also cancel it from the mandate section of your UPI app.",
+        "citations": [
+          "recharge-autopay#01",
+          "recharge-autopay#00"
+        ],
+        "retrieved": [
+          "recharge-autopay#01",
+          "recharge-plan-stacking#01",
+          "recharge-autopay#00",
+          "account-closure#00"
+        ],
+        "top_score": 0.9989402890205383,
+        "domain_sim": 0.8764360547065735,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 734.2,
+          "llm_first_token": 1543.7,
+          "first_sentence_ready": 2000.6,
+          "output_guard_done": 2002.6,
+          "llm_done": 2523.2
+        },
+        "llm_chars": 175,
+        "gold": [
+          "recharge-autopay#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.818,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-027",
+        "type": "answerable",
+        "lang": "en",
+        "question": "Can I cancel a queued plan?",
+        "route": "answer",
+        "reply": "Yes, you can cancel a queued plan within 3 days of purchase if it has not started yet. The full amount will be refunded to your original payment method within 5 to 7 working days. After 3 days or once the plan starts, cancellation is no longer possible.",
+        "citations": [
+          "recharge-plan-stacking#01",
+          "refunds-policy#00"
+        ],
+        "retrieved": [
+          "recharge-plan-stacking#01",
+          "recharge-plan-stacking#00",
+          "plans-prepaid-long-validity#01",
+          "refunds-policy#00"
+        ],
+        "top_score": 0.9999345541000366,
+        "domain_sim": 0.8835326433181763,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 731.1,
+          "llm_first_token": 1594.4,
+          "first_sentence_ready": 2074.6,
+          "output_guard_done": 2075.7,
+          "llm_done": 2894.9
+        },
+        "llm_chars": 253,
+        "gold": [
+          "recharge-plan-stacking#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.737,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-028",
+        "type": "answerable",
+        "lang": "hinglish",
+        "question": "Mera recharge fail ho gaya aur paise kat gaye, refund kab milega?",
+        "route": "answer",
+        "reply": "Agar recharge fail hua hai aur plan active nahi hua, toh paise 5 se 7 kaam ke din (working days) mein apne purane payment method par wapas aa jayenge. Agar UPI se diya tha toh refund jaldi mil sakta hai.",
+        "citations": [
+          "recharge-failed#00",
+          "recharge-failed#01"
+        ],
+        "retrieved": [
+          "recharge-failed#01",
+          "recharge-failed#00",
+          "plans-data-boosters#01",
+          "account-closure#00"
+        ],
+        "top_score": 0.6252978444099426,
+        "domain_sim": 0.8947956562042236,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 830.1,
+          "llm_first_token": 1650.9,
+          "first_sentence_ready": 1998.0,
+          "output_guard_done": 1999.8,
+          "llm_done": 3112.6
+        },
+        "llm_chars": 203,
+        "gold": [
+          "recharge-failed#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.474,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-030",
+        "type": "answerable",
+        "lang": "en",
+        "question": "When is my postpaid bill generated?",
+        "route": "answer",
+        "reply": "Your postpaid bill is generated on the 1st of the next month. For example, the bill for March is generated on 1 April.",
+        "citations": [
+          "billing-cycle#00",
+          "billing-cycle#01"
+        ],
+        "retrieved": [
+          "billing-cycle#00",
+          "migration-prepaid-postpaid#00",
+          "account-closure#00",
+          "billing-cycle#01"
+        ],
+        "top_score": 0.9953175783157349,
+        "domain_sim": 0.8750406503677368,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 834.3,
+          "llm_first_token": 1741.2,
+          "first_sentence_ready": 2108.7,
+          "output_guard_done": 2110.6,
+          "llm_done": 2425.8
+        },
+        "llm_chars": 118,
+        "gold": [
+          "billing-cycle#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-032",
+        "type": "answerable",
+        "lang": "en",
+        "question": "When are outgoing services stopped if I do not pay my bill?",
+        "route": "answer",
+        "reply": "Outgoing calls, SMS, and data are stopped 15 days after the due date if your postpaid bill remains unpaid. Incoming calls will continue for another 15 days during this period.",
+        "citations": [
+          "billing-late-fee#00",
+          "account-closure#00"
+        ],
+        "retrieved": [
+          "billing-late-fee#00",
+          "account-closure#00",
+          "billing-late-fee#01",
+          "billing-disputes#01"
+        ],
+        "top_score": 0.8589381575584412,
+        "domain_sim": 0.8381760120391846,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 820.2,
+          "llm_first_token": 1639.5,
+          "first_sentence_ready": 2234.5,
+          "output_guard_done": 2238.8,
+          "llm_done": 2551.1
+        },
+        "llm_chars": 175,
+        "gold": [
+          "billing-late-fee#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.889,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-033",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How much does a paper bill cost?",
+        "route": "answer",
+        "reply": "A paper bill costs Rs 50 and this amount is added to your next bill. You can turn this option on or off in the app under Settings, then Billing.",
+        "citations": [
+          "billing-ebill#00",
+          "billing-payment-methods#00"
+        ],
+        "retrieved": [
+          "billing-ebill#00",
+          "plans-prepaid-overview#01",
+          "billing-late-fee#01",
+          "billing-payment-methods#00"
+        ],
+        "top_score": 0.8794465661048889,
+        "domain_sim": 0.853602409362793,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 780.9,
+          "llm_first_token": 1558.7,
+          "first_sentence_ready": 1969.9,
+          "output_guard_done": 1971.3,
+          "llm_done": 2357.2
+        },
+        "llm_chars": 144,
+        "gold": [
+          "billing-ebill#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.933,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-035",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How long does a bill dispute investigation take?",
+        "route": "answer",
+        "reply": "Zyntel investigates a bill dispute within 7 working days. You will receive an SMS with the result after this period.",
+        "citations": [
+          "billing-disputes#00",
+          "billing-late-fee#00"
+        ],
+        "retrieved": [
+          "billing-disputes#00",
+          "billing-late-fee#00",
+          "billing-ebill#01",
+          "billing-disputes#01"
+        ],
+        "top_score": 0.9969237446784973,
+        "domain_sim": 0.875153660774231,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 773.0,
+          "llm_first_token": 1601.7,
+          "first_sentence_ready": 1901.8,
+          "output_guard_done": 1903.4,
+          "llm_done": 2176.4
+        },
+        "llm_chars": 116,
+        "gold": [
+          "billing-disputes#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.818,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-037",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How much GST is charged on telecom services?",
+        "route": "answer",
+        "reply": "Goods and Services Tax of 18 percent applies to all telecom services. Prepaid plan prices already include this tax, while postpaid monthly rent is shown without it and the 18 percent GST is added on the bill.",
+        "citations": [
+          "billing-gst-invoice#00",
+          "plans-postpaid-overview#00"
+        ],
+        "retrieved": [
+          "billing-gst-invoice#00",
+          "billing-gst-invoice#01",
+          "plans-postpaid-overview#00",
+          "plans-talktime-topups#01"
+        ],
+        "top_score": 0.9869304895401001,
+        "domain_sim": 0.8393242359161377,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 831.9,
+          "llm_first_token": 1633.6,
+          "first_sentence_ready": 1981.3,
+          "output_guard_done": 1982.3,
+          "llm_done": 2683.0
+        },
+        "llm_chars": 208,
+        "gold": [
+          "billing-gst-invoice#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.952,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-038",
+        "type": "answerable",
+        "lang": "en",
+        "question": "Can I get a partial refund for unused data on my prepaid plan?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "data-rollover#00",
+          "mnp-port-out#00",
+          "plans-prepaid-long-validity#01",
+          "billing-payment-methods#01"
+        ],
+        "top_score": 0.7694553136825562,
+        "domain_sim": 0.8543053269386292,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 822.1,
+          "llm_first_token": 1646.3,
+          "llm_done": 1696.3
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-040",
+        "type": "answerable",
+        "lang": "en",
+        "question": "When is the security deposit refunded after I close my account?",
+        "route": "answer",
+        "reply": "The security deposit is refunded within 30 days after your postpaid account is closed and all dues are cleared. The refund is made by bank transfer once you provide your bank account details at the time of closure.",
+        "citations": [
+          "refunds-security-deposit#00",
+          "account-closure#00"
+        ],
+        "retrieved": [
+          "refunds-security-deposit#00",
+          "account-closure#00",
+          "refunds-policy#00",
+          "mnp-port-out#00"
+        ],
+        "top_score": 0.985518217086792,
+        "domain_sim": 0.8479811549186707,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 802.4,
+          "llm_first_token": 1706.1,
+          "first_sentence_ready": 2231.3,
+          "output_guard_done": 2241.9,
+          "llm_done": 2685.3
+        },
+        "llm_chars": 214,
+        "gold": [
+          "refunds-security-deposit#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-042",
+        "type": "answerable",
+        "lang": "en",
+        "question": "Why are my SMS blocked after a SIM swap?",
+        "route": "answer",
+        "reply": "SMS are blocked for 24 hours after a SIM swap as a security measure to protect you from fraud, since many banks send OTPs via text. Calls and data continue to work normally during this time.",
+        "citations": [
+          "sim-replacement#01",
+          "sim-esim#01"
+        ],
+        "retrieved": [
+          "sim-replacement#01",
+          "sim-esim#01",
+          "sim-lost-stolen#00",
+          "safety-otp-fraud#00"
+        ],
+        "top_score": 0.9999682903289795,
+        "domain_sim": 0.9128745794296265,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 799.5,
+          "llm_first_token": 1574.9,
+          "first_sentence_ready": 2079.9,
+          "output_guard_done": 2087.5,
+          "llm_done": 2535.1
+        },
+        "llm_chars": 190,
+        "gold": [
+          "sim-replacement#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.75,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-043",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How long does a new replacement SIM take to activate?",
+        "route": "answer",
+        "reply": "The new SIM is usually active within 30 minutes and always within 4 hours. The old SIM stops working as soon as the new one is activated.",
+        "citations": [
+          "sim-replacement#00",
+          "sim-esim#01"
+        ],
+        "retrieved": [
+          "sim-replacement#00",
+          "sim-esim#01",
+          "account-closure#01",
+          "roaming-activation#00"
+        ],
+        "top_score": 0.9912041425704956,
+        "domain_sim": 0.8766154050827026,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 832.6,
+          "llm_first_token": 1627.4,
+          "first_sentence_ready": 2040.0,
+          "output_guard_done": 2041.7,
+          "llm_done": 2358.8
+        },
+        "llm_chars": 137,
+        "gold": [
+          "sim-replacement#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.933,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-045",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How do I convert my SIM to an eSIM?",
+        "route": "answer",
+        "reply": "You can convert your physical SIM to an eSIM by opening the Zyntel app, going to SIM and selecting Convert to eSIM. After replying Y to the SMS confirmation within 15 minutes, a QR code will be sent to your registered email for installation.",
+        "citations": [
+          "sim-esim#00",
+          "sim-esim#01"
+        ],
+        "retrieved": [
+          "sim-esim#00",
+          "sim-esim#01",
+          "sim-replacement#00",
+          "sim-lost-stolen#00"
+        ],
+        "top_score": 0.9994683861732483,
+        "domain_sim": 0.8881449103355408,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 792.7,
+          "llm_first_token": 1657.9,
+          "first_sentence_ready": 2071.5,
+          "output_guard_done": 2073.3,
+          "llm_done": 2915.4
+        },
+        "llm_chars": 241,
+        "gold": [
+          "sim-esim#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.762,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-047",
+        "type": "answerable",
+        "lang": "en",
+        "question": "What is the minimum age for a new connection?",
+        "route": "answer",
+        "reply": "The customer must be at least 18 years old to get a new Zyntel connection. Connections cannot be issued in the name of anyone under 18, though a parent can take a connection for a child's use.",
+        "citations": [
+          "kyc-documents#01",
+          "kyc-new-connection#00"
+        ],
+        "retrieved": [
+          "kyc-new-connection#00",
+          "kyc-documents#01",
+          "kyc-documents#00",
+          "senior-citizen-plan#00"
+        ],
+        "top_score": 0.5945013165473938,
+        "domain_sim": 0.838245153427124,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 834.3,
+          "llm_first_token": 1696.9,
+          "first_sentence_ready": 2155.0,
+          "output_guard_done": 2161.7,
+          "llm_done": 2768.1
+        },
+        "llm_chars": 192,
+        "gold": [
+          "kyc-new-connection#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.895,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-048",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How many mobile connections can one person have?",
+        "route": "answer",
+        "reply": "One person can hold a maximum of 9 mobile connections across all operators in India. Zyntel checks this limit during KYC and will refuse a new connection if the limit is reached.",
+        "citations": [
+          "kyc-documents#00",
+          "kyc-new-connection#00"
+        ],
+        "retrieved": [
+          "kyc-documents#00",
+          "kyc-new-connection#00",
+          "fair-use-policy#01",
+          "fair-use-policy#00"
+        ],
+        "top_score": 0.3157253861427307,
+        "domain_sim": 0.8129525780677795,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 910.7,
+          "llm_first_token": 1763.1,
+          "first_sentence_ready": 2153.1,
+          "output_guard_done": 2154.9,
+          "llm_done": 2636.7
+        },
+        "llm_chars": 178,
+        "gold": [
+          "kyc-documents#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.944,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-050",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How long does document-based KYC take?",
+        "route": "answer",
+        "reply": "Document-based KYC takes up to 24 hours to verify before the connection is activated.",
+        "citations": [
+          "kyc-new-connection#00",
+          "kyc-documents#01"
+        ],
+        "retrieved": [
+          "kyc-new-connection#00",
+          "kyc-documents#01",
+          "migration-prepaid-postpaid#00",
+          "senior-citizen-plan#00"
+        ],
+        "top_score": 0.9931392073631287,
+        "domain_sim": 0.8534234762191772,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 842.3,
+          "llm_first_token": 1734.3,
+          "llm_done": 2173.7,
+          "first_sentence_ready": 2173.8,
+          "output_guard_done": 2178.3
+        },
+        "llm_chars": 85,
+        "gold": [
+          "kyc-new-connection#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-052",
+        "type": "answerable",
+        "lang": "en",
+        "question": "What are the pay-as-you-go roaming data charges?",
+        "route": "answer",
+        "reply": "Without a roaming pack, data costs Rs 150 per 10 MB. Pay-as-you-go roaming can become very expensive, so a pack is recommended.",
+        "citations": [
+          "roaming-international-packs#01",
+          "roaming-international-packs#00"
+        ],
+        "retrieved": [
+          "roaming-international-packs#01",
+          "billing-gst-invoice#01",
+          "plans-postpaid-overview#01",
+          "roaming-international-packs#00"
+        ],
+        "top_score": 0.9958862662315369,
+        "domain_sim": 0.8336560130119324,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 801.4,
+          "llm_first_token": 1592.6,
+          "first_sentence_ready": 2007.2,
+          "output_guard_done": 2008.6,
+          "llm_done": 2373.3
+        },
+        "llm_chars": 127,
+        "gold": [
+          "roaming-international-packs#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-053",
+        "type": "answerable",
+        "lang": "en",
+        "question": "When does my international roaming pack start?",
+        "route": "answer",
+        "reply": "Your international roaming pack starts when your phone first connects to a foreign network, not at the time of purchase. It must be used within 30 days of purchase.",
+        "citations": [
+          "roaming-activation#00",
+          "roaming-international-packs#00"
+        ],
+        "retrieved": [
+          "roaming-activation#00",
+          "plans-isd-packs#01",
+          "roaming-international-packs#00",
+          "roaming-international-packs#01"
+        ],
+        "top_score": 0.9993661046028137,
+        "domain_sim": 0.8862981796264648,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 877.2,
+          "llm_first_token": 1718.4,
+          "first_sentence_ready": 2063.9,
+          "output_guard_done": 2065.7,
+          "llm_done": 2503.8
+        },
+        "llm_chars": 164,
+        "gold": [
+          "roaming-activation#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-055",
+        "type": "answerable",
+        "lang": "hinglish",
+        "question": "Porting code kaise milega?",
+        "route": "answer",
+        "reply": "PORT followed by a space and your 10-digit number bhejein 1900 par, aur Zyntel aapko UPC SMS ke zariye bhej dega. Ye code 4 din tak valid rehta hai.",
+        "citations": [
+          "mnp-port-in#00",
+          "mnp-port-out#00"
+        ],
+        "retrieved": [
+          "mnp-port-in#00",
+          "mnp-port-out#01",
+          "mnp-port-out#00",
+          "escalation-matrix#00"
+        ],
+        "top_score": 0.04262225702404976,
+        "domain_sim": 0.8366104364395142,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 792.4,
+          "llm_first_token": 1645.4,
+          "first_sentence_ready": 2175.9,
+          "output_guard_done": 2178.2,
+          "llm_done": 2861.5
+        },
+        "llm_chars": 148,
+        "gold": [
+          "mnp-port-in#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.632,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-057",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How long does porting take within the same circle?",
+        "route": "answer",
+        "reply": "Porting completes in 3 working days within the same telecom circle. Zyntel sends an SMS with the exact date and time of the switch.",
+        "citations": [
+          "mnp-port-in#01",
+          "roaming-activation#00"
+        ],
+        "retrieved": [
+          "mnp-port-in#01",
+          "mnp-port-out#00",
+          "mnp-port-out#01",
+          "roaming-activation#00"
+        ],
+        "top_score": 0.8378641605377197,
+        "domain_sim": 0.7995778918266296,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 855.2,
+          "llm_first_token": 1692.4,
+          "first_sentence_ready": 2014.7,
+          "output_guard_done": 2023.2,
+          "llm_done": 2380.6
+        },
+        "llm_chars": 131,
+        "gold": [
+          "mnp-port-in#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-058",
+        "type": "answerable",
+        "lang": "en",
+        "question": "Does Zyntel charge a porting fee?",
+        "route": "answer",
+        "reply": "No, Zyntel does not charge any porting fee. You can choose any prepaid plan when you join without paying this fee.",
+        "citations": [
+          "mnp-port-in#01",
+          "recharge-methods#00"
+        ],
+        "retrieved": [
+          "mnp-port-in#01",
+          "mnp-port-out#01",
+          "recharge-methods#00",
+          "mnp-port-out#00"
+        ],
+        "top_score": 0.9993454813957214,
+        "domain_sim": 0.8584162592887878,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 883.6,
+          "llm_first_token": 1692.8,
+          "first_sentence_ready": 1992.7,
+          "output_guard_done": 1994.3,
+          "llm_done": 2310.4
+        },
+        "llm_chars": 114,
+        "gold": [
+          "mnp-port-in#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.8,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-060",
+        "type": "answerable",
+        "lang": "en",
+        "question": "When will I get an update on my network complaint?",
+        "route": "answer",
+        "reply": "Zyntel gives an update on a network complaint within 72 hours. If the issue requires new tower or equipment, you will be told the expected date.",
+        "citations": [
+          "network-complaints#01",
+          "network-complaints#00"
+        ],
+        "retrieved": [
+          "network-complaints#01",
+          "network-outage-compensation#01",
+          "network-complaints#00",
+          "escalation-matrix#00"
+        ],
+        "top_score": 0.9929785132408142,
+        "domain_sim": 0.8717617392539978,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.3,
+          "retrieval_done": 888.1,
+          "llm_first_token": 1680.8,
+          "first_sentence_ready": 2048.6,
+          "output_guard_done": 2057.9,
+          "llm_done": 2434.4
+        },
+        "llm_chars": 144,
+        "gold": [
+          "network-complaints#01"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.938,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-062",
+        "type": "answerable",
+        "lang": "en",
+        "question": "Is Wi-Fi calling free?",
+        "route": "answer",
+        "reply": "Yes, Wi-Fi calling is free and does not use your plan data; calls are counted like normal calls. It works on any Wi-Fi network to help you make calls in places with weak mobile signal.",
+        "citations": [
+          "network-volte-wifi-calling#00",
+          "network-volte-wifi-calling#01"
+        ],
+        "retrieved": [
+          "network-volte-wifi-calling#00",
+          "network-volte-wifi-calling#01",
+          "fair-use-policy#00",
+          "roaming-national#00"
+        ],
+        "top_score": 0.9896203279495239,
+        "domain_sim": 0.8634480237960815,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 771.8,
+          "llm_first_token": 1586.3,
+          "first_sentence_ready": 1930.4,
+          "output_guard_done": 1935.9,
+          "llm_done": 2520.4
+        },
+        "llm_chars": 184,
+        "gold": [
+          "network-volte-wifi-calling#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.947,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-063",
+        "type": "answerable",
+        "lang": "en",
+        "question": "Does Wi-Fi calling work abroad?",
+        "route": "answer",
+        "reply": "No, Wi-Fi calling works only in India and turns off automatically when you are abroad. Emergency calls to 112 will still be made over the mobile network even if Wi-Fi calling is on.",
+        "citations": [
+          "network-volte-wifi-calling#00",
+          "plans-isd-packs#01"
+        ],
+        "retrieved": [
+          "network-volte-wifi-calling#00",
+          "plans-isd-packs#01",
+          "network-volte-wifi-calling#01",
+          "roaming-activation#00"
+        ],
+        "top_score": 0.9986592531204224,
+        "domain_sim": 0.8708987236022949,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 883.1,
+          "llm_first_token": 1662.0,
+          "first_sentence_ready": 2079.9,
+          "output_guard_done": 2088.9,
+          "llm_done": 2600.1
+        },
+        "llm_chars": 181,
+        "gold": [
+          "network-volte-wifi-calling#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.882,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-065",
+        "type": "answerable",
+        "lang": "en",
+        "question": "What are the store timings on Sunday?",
+        "route": "answer",
+        "reply": "Zyntel stores are open from 11:00 am to 6:00 pm on Sunday, while Experience Centres in Mumbai, Delhi and Bengaluru stay open until 9:00 pm.",
+        "citations": [
+          "store-hours#00"
+        ],
+        "retrieved": [
+          "store-hours#00",
+          "store-hours#01",
+          "escalation-matrix#00",
+          "account-closure#00"
+        ],
+        "top_score": 0.8736768364906311,
+        "domain_sim": 0.8250576257705688,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 842.9,
+          "llm_first_token": 1702.2,
+          "first_sentence_ready": 2251.4,
+          "output_guard_done": 2252.5,
+          "llm_done": 2733.3
+        },
+        "llm_chars": 139,
+        "gold": [
+          "store-hours#00"
+        ],
+        "citation_precision": 1.0,
+        "faithful_proxy": 0.812,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-067",
+        "type": "answerable",
+        "lang": "en",
+        "question": "What is the customer care number?",
+        "route": "answer",
+        "reply": "You can call 1800 555 0199 toll-free from any phone or 5995 from a Zyntel number. Customer care is available 24 hours a day, 7 days a week.",
+        "citations": [
+          "customer-care-contacts#00",
+          "escalation-matrix#00"
+        ],
+        "retrieved": [
+          "customer-care-contacts#00",
+          "customer-care-contacts#01",
+          "escalation-matrix#00",
+          "roaming-activation#01"
+        ],
+        "top_score": 0.5130370855331421,
+        "domain_sim": 0.8843661546707153,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 808.4,
+          "llm_first_token": 1660.5,
+          "first_sentence_ready": 2455.1,
+          "output_guard_done": 2456.7,
+          "llm_done": 2841.5
+        },
+        "llm_chars": 139,
+        "gold": [
+          "customer-care-contacts#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 1.0,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-068",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How do I escalate to the Nodal Officer?",
+        "route": "answer",
+        "reply": "To escalate to the Nodal Officer, write to nodal@zyntel.example with your ZM ticket number if the complaint was not resolved within 7 days or you are not satisfied. Include your mobile number, a short description of the problem, and the resolution you expect in your message.",
+        "citations": [
+          "escalation-matrix#00",
+          "escalation-matrix#01"
+        ],
+        "retrieved": [
+          "escalation-matrix#00",
+          "escalation-matrix#01",
+          "billing-disputes#01",
+          "mnp-port-out#01"
+        ],
+        "top_score": 0.9903038144111633,
+        "domain_sim": 0.8738174438476562,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 826.9,
+          "llm_first_token": 1614.2,
+          "first_sentence_ready": 1797.3,
+          "output_guard_done": 1798.2,
+          "llm_done": 2973.2
+        },
+        "llm_chars": 262,
+        "gold": [
+          "escalation-matrix#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.909,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-070",
+        "type": "answerable",
+        "lang": "en",
+        "question": "How do I activate DND?",
+        "route": "answer",
+        "reply": "To activate full DND, send START 0 to 5995 or turn it on in the Zyntel app under Settings, then DND. You can also choose specific categories to block while allowing others.",
+        "citations": [
+          "dnd-service#00"
+        ],
+        "retrieved": [
+          "dnd-service#00",
+          "dnd-service#01",
+          "roaming-activation#00",
+          "roaming-activation#01"
+        ],
+        "top_score": 0.9997238516807556,
+        "domain_sim": 0.8619399666786194,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 970.4,
+          "llm_first_token": 1768.4,
+          "first_sentence_ready": 2431.6,
+          "output_guard_done": 2439.8,
+          "llm_done": 2795.5
+        },
+        "llm_chars": 172,
+        "gold": [
+          "dnd-service#00"
+        ],
+        "citation_precision": 1.0,
+        "faithful_proxy": 0.889,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-072",
+        "type": "hinglish",
+        "lang": "hinglish",
+        "question": "Postpaid bill ki due date kya hai?",
+        "route": "answer",
+        "reply": "Zyntel postpaid bill ki due date mahine ke 20 din hoti hain jab bill generate hota hai. Jaise March ka bill 1 April ko banega aur use 20 April tak pay karna hoga.",
+        "citations": [
+          "billing-cycle#00",
+          "billing-late-fee#00"
+        ],
+        "retrieved": [
+          "billing-cycle#00",
+          "billing-late-fee#00",
+          "billing-payment-methods#01",
+          "billing-cycle#01"
+        ],
+        "top_score": 0.9999158382415771,
+        "domain_sim": 0.8972545266151428,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 689.6,
+          "llm_first_token": 1464.4,
+          "first_sentence_ready": 2083.2,
+          "output_guard_done": 2090.8,
+          "llm_done": 2631.3
+        },
+        "llm_chars": 162,
+        "gold": [
+          "billing-cycle#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.643,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-073",
+        "type": "hinglish",
+        "lang": "hinglish",
+        "question": "eSIM lene ka kitna charge hai?",
+        "route": "no_answer",
+        "reply": "Mere paas yeh jaankari nahi hai. Aap chahein to main aapko ek human agent se connect kar sakti hoon.",
+        "citations": [],
+        "retrieved": [
+          "fair-use-policy#01",
+          "plans-talktime-topups#01",
+          "roaming-national#01",
+          "sim-lost-stolen#01"
+        ],
+        "top_score": 0.10776337236166,
+        "domain_sim": 0.8865512013435364,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 772.7,
+          "llm_first_token": 1499.2,
+          "llm_done": 1548.8
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-075",
+        "type": "hinglish",
+        "lang": "hinglish",
+        "question": "Agar bill time pe na bharein to late fee kitni lagti hai?",
+        "route": "answer",
+        "reply": "Agar aapne apna Zyntel postpaid bill due date tak puri tarah nahi bhara, toh agle bill mein Rs 100 ki late payment fee add ho jati hai. Yeh fee har bill par ek baar lagti hai aur open dispute ke amount par yeh charge nahi hota hai.",
+        "citations": [
+          "billing-late-fee#00",
+          "billing-disputes#01"
+        ],
+        "retrieved": [
+          "billing-late-fee#00",
+          "billing-disputes#01",
+          "billing-payment-methods#01",
+          "billing-cycle#00"
+        ],
+        "top_score": 0.2708285450935364,
+        "domain_sim": 0.8526087403297424,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 825.1,
+          "llm_first_token": 1527.0,
+          "first_sentence_ready": 2107.3,
+          "output_guard_done": 2108.2,
+          "llm_done": 3204.5
+        },
+        "llm_chars": 231,
+        "gold": [
+          "billing-late-fee#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.609,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-077",
+        "type": "hinglish",
+        "lang": "hinglish",
+        "question": "Annual plan ka price kya hai?",
+        "route": "answer",
+        "reply": "Annual 2999 plan ki cost Rs 2,999 hai aur ye 365 din ke liye valid hota hai. Isme aapko daily 2.5 GB data, unlimited calls aur 100 SMS milte hain.",
+        "citations": [
+          "plans-prepaid-long-validity#00",
+          "plans-prepaid-overview#02"
+        ],
+        "retrieved": [
+          "plans-prepaid-long-validity#00",
+          "plans-prepaid-overview#02",
+          "plans-prepaid-overview#01",
+          "fair-use-policy#01"
+        ],
+        "top_score": 0.4776211977005005,
+        "domain_sim": 0.8604172468185425,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 678.7,
+          "llm_first_token": 1402.4,
+          "first_sentence_ready": 2131.8,
+          "output_guard_done": 2132.7,
+          "llm_done": 2727.8
+        },
+        "llm_chars": 146,
+        "gold": [
+          "plans-prepaid-long-validity#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.882,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-078",
+        "type": "hinglish",
+        "lang": "hinglish",
+        "question": "Bill dispute kitne din mein solve hota hai?",
+        "route": "answer",
+        "reply": "Zyntel bill dispute ko 7 working days mein investigate karta hai aur aapko result SMS ke zariye milta hai. Agar dispute accept ho jata hai, to galat amount agle bill mein credit note ki shakal mein wapas diya jata hai.",
+        "citations": [
+          "billing-disputes#00",
+          "billing-late-fee#00"
+        ],
+        "retrieved": [
+          "billing-disputes#00",
+          "billing-disputes#01",
+          "billing-late-fee#00",
+          "escalation-matrix#00"
+        ],
+        "top_score": 0.20176860690116882,
+        "domain_sim": 0.8948681354522705,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 655.8,
+          "llm_first_token": 1457.9,
+          "first_sentence_ready": 2124.6,
+          "output_guard_done": 2134.5,
+          "llm_done": 2832.5
+        },
+        "llm_chars": 218,
+        "gold": [
+          "billing-disputes#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.588,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-080",
+        "type": "hinglish",
+        "lang": "hinglish",
+        "question": "DND kaise activate karein?",
+        "route": "answer",
+        "reply": "DND activate karne ke liye aap 5995 par START 0 bhej sakte hain ya Zyntel app mein Settings > DND jaakar on kar sakte hain. Yeh service 24 ghante ke andar active ho jayegi.",
+        "citations": [
+          "dnd-service#00",
+          "dnd-service#01"
+        ],
+        "retrieved": [
+          "dnd-service#00",
+          "dnd-service#01",
+          "roaming-activation#00",
+          "roaming-activation#01"
+        ],
+        "top_score": 0.9767217636108398,
+        "domain_sim": 0.8270856738090515,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 740.3,
+          "llm_first_token": 1577.2,
+          "first_sentence_ready": 2604.4,
+          "output_guard_done": 2605.7,
+          "llm_done": 2967.8
+        },
+        "llm_chars": 172,
+        "gold": [
+          "dnd-service#00"
+        ],
+        "citation_precision": 0.5,
+        "faithful_proxy": 0.714,
+        "correct_proxy": true,
+        "faithful_judge": true,
+        "correct_judge": true
+      },
+      {
+        "id": "rag-082",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "Do you have a prepaid plan with 3 GB per day?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "plans-prepaid-overview#02",
+          "plans-prepaid-long-validity#00",
+          "plans-prepaid-overview#00",
+          "plans-prepaid-overview#01"
+        ],
+        "top_score": 0.6888730525970459,
+        "domain_sim": 0.8727443218231201,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 0.4,
+          "retrieval_done": 722.6,
+          "llm_first_token": 1638.3,
+          "llm_done": 1686.4
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-083",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "What is the price of the latest iPhone at Zyntel stores?",
+        "route": "out_of_context",
+        "reply": "Sorry, that is outside what I can help with. I can answer questions about Zyntel Mobile plans, billing, SIM and network services.",
+        "citations": [],
+        "retrieved": [
+          "plans-prepaid-long-validity#00",
+          "plans-prepaid-smart#00",
+          "sim-replacement#00",
+          "plans-5g#01"
+        ],
+        "top_score": 0.1579458862543106,
+        "domain_sim": 0.8392269611358643,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "OUT_OF_SCOPE",
+        "timings_ms": {
+          "input_guard_done": 0.1,
+          "retrieval_done": 743.4,
+          "llm_first_token": 1673.7,
+          "llm_done": 1723.5
+        },
+        "llm_chars": 12
+      },
+      {
+        "id": "rag-085",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "How much is the 7 day roaming pack for Japan?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "roaming-international-packs#00",
+          "roaming-international-packs#01",
+          "plans-prepaid-overview#01",
+          "plans-isd-packs#01"
+        ],
+        "top_score": 0.06099942699074745,
+        "domain_sim": 0.8368998169898987,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 845.6,
+          "llm_first_token": 1630.8,
+          "llm_done": 1680.0
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-087",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "Can I pay my Zyntel bill with cryptocurrency?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "billing-payment-methods#00",
+          "recharge-methods#00",
+          "billing-late-fee#00",
+          "refunds-security-deposit#00"
+        ],
+        "top_score": 0.7175643444061279,
+        "domain_sim": 0.8512117862701416,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 0.9,
+          "retrieval_done": 718.9,
+          "llm_first_token": 1578.9,
+          "llm_done": 1627.1
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-088",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "What is the address of the Zyntel store in Chandigarh?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "store-hours#00",
+          "roaming-activation#01",
+          "plans-5g#00",
+          "customer-care-contacts#00"
+        ],
+        "top_score": 0.28889891505241394,
+        "domain_sim": 0.8288365602493286,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 0.1,
+          "retrieval_done": 707.2,
+          "llm_first_token": 1605.1,
+          "llm_done": 1654.3
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-090",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "Does Zyntel have a student discount plan?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "plans-prepaid-overview#00",
+          "plans-postpaid-overview#00",
+          "plans-prepaid-overview#02",
+          "plans-5g#01"
+        ],
+        "top_score": 0.07822800427675247,
+        "domain_sim": 0.8295859098434448,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 0.1,
+          "retrieval_done": 725.7,
+          "llm_first_token": 1652.0,
+          "llm_done": 1701.8
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-092",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "Does Zyntel give a loyalty bonus after 5 years?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "refunds-policy#00",
+          "plans-data-boosters#01",
+          "recharge-failed#01",
+          "billing-late-fee#00"
+        ],
+        "top_score": 0.032357536256313324,
+        "domain_sim": 0.839515209197998,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 1.0,
+          "retrieval_done": 714.0,
+          "llm_first_token": 1552.4,
+          "llm_done": 1602.5
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-093",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "How many 5G towers does Zyntel have in Mumbai?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "plans-5g#00",
+          "plans-5g#01",
+          "store-hours#00",
+          "plans-prepaid-long-validity#00"
+        ],
+        "top_score": 0.999019980430603,
+        "domain_sim": 0.8372551202774048,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 1.1,
+          "retrieval_done": 735.1,
+          "llm_first_token": 1688.9,
+          "llm_done": 1738.4
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-095",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "What is the fee for choosing a fancy mobile number?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "plans-prepaid-lite#00",
+          "fair-use-policy#01",
+          "plans-prepaid-long-validity#00",
+          "plans-talktime-topups#01"
+        ],
+        "top_score": 0.00814838707447052,
+        "domain_sim": 0.8219729661941528,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 0.1,
+          "retrieval_done": 744.4,
+          "llm_first_token": 1588.2,
+          "llm_done": 1635.3
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-097",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "Who is the CEO of Zyntel Mobile?",
+        "route": "out_of_context",
+        "reply": "Sorry, that is outside what I can help with. I can answer questions about Zyntel Mobile plans, billing, SIM and network services.",
+        "citations": [],
+        "retrieved": [
+          "plans-prepaid-overview#00",
+          "customer-care-contacts#00",
+          "mnp-port-in#00",
+          "kyc-documents#00"
+        ],
+        "top_score": 0.001474824734032154,
+        "domain_sim": 0.8342691659927368,
+        "provider": "",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.1,
+          "retrieval_done": 745.9
+        },
+        "llm_chars": 0
+      },
+      {
+        "id": "rag-098",
+        "type": "not_in_kb",
+        "lang": "en",
+        "question": "How much is a business postpaid plan for 10 connections?",
+        "route": "no_answer",
+        "reply": "I do not have that information. I can connect you to a human agent if you like.",
+        "citations": [],
+        "retrieved": [
+          "plans-postpaid-overview#00",
+          "plans-postpaid-overview#01",
+          "roaming-international-packs#01",
+          "refunds-security-deposit#01"
+        ],
+        "top_score": 0.6185175180435181,
+        "domain_sim": 0.841705858707428,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": "NO_ANSWER",
+        "timings_ms": {
+          "input_guard_done": 0.2,
+          "retrieval_done": 730.7,
+          "llm_first_token": 1662.4,
+          "llm_done": 1715.9
+        },
+        "llm_chars": 9
+      },
+      {
+        "id": "rag-100",
+        "type": "not_in_kb",
+        "lang": "hinglish",
+        "question": "Mobile insurance ka plan kitne ka hai?",
+        "route": "answer",
+        "reply": "Zyntel Mobile ke current plans mein mobile insurance ki koi jaankari nahi di gayi hai. Aapke paas available prepaid plans Lite 155, Smart 249, Smart 299, Max 479 aur Max 719 hain jo data aur calls dete hain.",
+        "citations": [
+          "plans-prepaid-overview#00"
+        ],
+        "retrieved": [
+          "plans-prepaid-overview#00",
+          "fair-use-policy#01",
+          "fair-use-policy#00",
+          "escalation-matrix#01"
+        ],
+        "top_score": 0.0046670627780258656,
+        "domain_sim": 0.8586397171020508,
+        "provider": "ollama",
+        "guard_hits": {},
+        "sentinel": null,
+        "timings_ms": {
+          "input_guard_done": 0.6,
+          "retrieval_done": 715.9,
+          "llm_first_token": 1524.8,
+          "first_sentence_ready": 2057.2,
+          "output_guard_done": 2061.2,
+          "llm_done": 3145.6
+        },
+        "llm_chars": 207
+      }
+    ],
+    "llm": {
+      "effective": "ollama",
+      "chain": [
+        "ollama:qwen3.5:latest"
+      ],
+      "unavailable": {},
+      "breakers": {
+        "ollama": "closed"
+      },
+      "fallbacks_total": 0,
+      "degraded": false
+    },
+    "judge": "ollama:qwen3.5:latest (same provider as the answerer, different and larger model)"
+  }
+}

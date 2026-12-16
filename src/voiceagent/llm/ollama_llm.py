@@ -27,6 +27,16 @@ class OllamaProvider(HTTPProvider):
             return False, f"model {self.model} not pulled"
         return True, "ok"
 
+    async def load(self, timeout: float = 120.0) -> None:
+        """Load the model into memory (an empty messages list only loads it). A cold load of a larger model
+        can take longer than the first-token timeout, so servers and benchmarks call this once first."""
+        async with httpx.AsyncClient(timeout=timeout) as c:
+            r = await c.post(
+                f"{self.base_url}/api/chat",
+                json={"model": self.model, "messages": [], "keep_alive": self.cfg.keep_alive},
+            )
+            r.raise_for_status()
+
     def build_payload(
         self, messages: list[Message], system: str, max_tokens: int, temperature: float
     ) -> dict:
