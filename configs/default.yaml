@@ -1,0 +1,181 @@
+# Default configuration. Environment variables override selected keys (see config.py ENV_OVERRIDES).
+# Every default here is either measured (see docs/DECISIONS.md) or marked as a starting value.
+
+company:
+  name: Zyntel Mobile          # fictional company, all data synthetic
+  domain: zyntel.example        # reserved .example TLD, never resolves
+  topics: plans, billing, recharge, SIM and KYC, roaming, number portability and network services
+
+server:
+  host: 0.0.0.0
+  port: 8000
+  max_sessions: 20             # per deployment (global when STATE_BACKEND=redis)
+  session_stale_s: 30          # heartbeat older than this does not count as active
+  inbound_queue_frames: 250    # 5 s of 20 ms frames per session
+  asr_workers: 4
+  tts_workers: 4
+  log_dir: data/logs
+
+audio:
+  sample_rate: 16000
+  frame_ms: 20
+
+vad:
+  backend: silero              # silero | energy (energy is for tests only)
+  model_path: models/silero_vad.onnx
+  threshold: 0.5
+  neg_threshold: 0.35          # hysteresis: speech continues until prob drops below this
+
+endpointing:
+  hangover_ms: 400             # silence after speech before the turn ends
+  min_speech_ms: 200           # shorter bursts are treated as clicks or blips
+  max_utterance_s: 15
+  preroll_ms: 200              # audio kept before speech start
+
+barge_in:
+  enabled: true
+  min_speech_ms: 160           # speech while SPEAKING must last this long to interrupt
+  threshold: 0.6
+
+silence:
+  still_there_s: 8             # ask "are you still there?" after this much silence
+  hangup_s: 8                  # then end the call after this much more silence
+
+asr:
+  backend: faster_whisper      # faster_whisper | mock
+  model_size: base             # tiny | base | small (chosen from WER vs latency, see D-entries)
+  device: cpu
+  compute_type: int8           # int8 on CPU, float16 on GPU
+  cpu_threads: 4
+  beam_size: 1
+  language: null               # null = auto detect (multilingual)
+  partials: true
+  partial_interval_ms: 400
+  min_avg_logprob: -1.0        # below this the turn is treated as unclear
+  max_no_speech_prob: 0.6
+  max_reasks: 2                # after this many unclear turns, offer a human handoff
+
+tts:
+  backend: piper               # piper | kokoro | mock
+  voices_dir: models/piper
+  piper_voice_en: en_US-lessac-medium
+  piper_voice_hi: hi_IN-pratham-medium
+  hinglish_voice: en           # Roman-script Hinglish goes to the English voice (see DECISIONS)
+  kokoro_model: models/kokoro/kokoro-v1.0.onnx
+  kokoro_voices: models/kokoro/voices-v1.0.bin
+  kokoro_voice_en: af_heart
+  kokoro_voice_hi: hf_alpha
+  chunk_ms: 100                # downstream audio chunk size
+  lead_ms: 300                 # how far ahead of real-time playback the server may send
+  mock_delay_ms: 0
+
+chunker:
+  first_min_chars: 24          # first spoken chunk can be short (clause) to cut latency
+  min_chars: 60
+  max_chars: 240
+
+llm:
+  provider: ollama             # openai | gemini | grok | anthropic | ollama | mock
+  fallbacks: []                # e.g. [gemini, openai]
+  max_tokens: 160
+  temperature: 0.1
+  first_token_timeout_s: 10
+  total_timeout_s: 30
+  breaker_failures: 3
+  breaker_cooldown_s: 60
+  providers:
+    openai:
+      base_url: https://api.openai.com/v1
+      key_env: OPENAI_API_KEY
+      model_env: OPENAI_MODEL
+      max_tokens_param: max_completion_tokens
+      send_temperature: true
+      extra_body: {}
+    grok:
+      base_url: https://api.x.ai/v1
+      key_env: XAI_API_KEY
+      model_env: XAI_MODEL
+      max_tokens_param: max_tokens
+      send_temperature: true
+      extra_body: {}
+    gemini:
+      base_url: https://generativelanguage.googleapis.com/v1beta
+      key_env: GEMINI_API_KEY
+      model_env: GEMINI_MODEL
+      extra_body: {}
+    anthropic:
+      base_url: https://api.anthropic.com/v1
+      key_env: ANTHROPIC_API_KEY
+      model_env: ANTHROPIC_MODEL
+      extra_body: {}
+    ollama:
+      base_url: http://localhost:11434
+      key_env: ""
+      model_env: OLLAMA_MODEL
+      default_model: qwen3:1.7b  # only used when OLLAMA_MODEL is unset; must exist locally
+      keep_alive: 30m
+      extra_body: {}
+    mock:
+      first_token_ms: 0
+      token_ms: 0
+
+rag:
+  kb_dir: data/kb
+  index_dir: data/index
+  quarantine_report: data/quarantine_report.json
+  qdrant_url: ""               # empty = in-process Qdrant (memory); set QDRANT_URL for the docker service
+  collection: zyntel_kb
+  embedder: intfloat/multilingual-e5-small
+  reranker: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
+  chunk_tokens: 200
+  chunk_overlap_tokens: 30
+  candidates: 20               # dense and BM25 each return this many before fusion
+  rerank_top_n: 20
+  final_k: 4
+  rrf_k: 60
+  mode: hybrid_rerank          # bm25 | dense | hybrid | hybrid_rerank
+
+routing:
+  t_answer: 0.5                # top reranker score needed to answer (tuned on dev)
+  t_low: 0.1                   # above this but below t_answer = in-domain no_answer
+  t_domain: 0.82               # domain similarity above this = in-domain no_answer
+  followup_max_words: 7
+
+memory:
+  enabled: true
+  ttl_days: 30
+  max_summaries_per_user: 5
+  load_last_k: 3
+  history_turns: 6             # last N turns sent to the LLM
+  summarize_after_turns: 10    # older turns go into the rolling summary
+  context_char_budget: 6000
+  call_ttl_s: 900              # resume window after a dropped connection
+  save_queue_size: 256
+  load_timeout_s: 1.0
+
+state:
+  backend: local               # local | redis
+  sqlite_path: data/state/state.db
+  redis_url: redis://localhost:6379/0
+  key_prefix: "va:"
+  redis_timeout_s: 0.5
+  redis_retries: 3
+  cleanup_interval_s: 600
+
+guardrails:
+  input_guard: true
+  kb_guard: true
+  output_guard: true
+  model_check: false           # optional classifier; off by default (see DECISIONS)
+  model_check_name: protectai/deberta-v3-base-prompt-injection-v2
+  model_check_threshold: 0.9
+  max_flagged_turns: 3
+  max_utterance_chars: 600
+  groundedness: true
+  groundedness_min_overlap: 0.3
+  allowed_url_domains: [zyntel.example]
+  allowed_phone_numbers: ["1800 555 0199", "5995"]   # fictional support numbers used in the KB
+
+metrics:
+  turn_log: data/logs/turns.jsonl
+  call_log: data/logs/calls.jsonl
