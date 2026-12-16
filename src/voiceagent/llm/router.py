@@ -162,6 +162,10 @@ def make_provider(name: str, settings: Settings) -> LLMProvider:
         from voiceagent.llm.grok_llm import GrokProvider
 
         return GrokProvider(cfg)
+    if name == "groq":
+        from voiceagent.llm.groq_llm import GroqProvider
+
+        return GroqProvider(cfg)
     if name == "gemini":
         from voiceagent.llm.gemini_llm import GeminiProvider
 

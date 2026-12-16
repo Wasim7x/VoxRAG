@@ -1,6 +1,6 @@
 """Provider comparison: the same pipeline, prompts and test sets with each LLM provider that is available.
 
-Candidates (default): openai, gemini, grok, anthropic (each only when its API key is set), the configured
+Candidates (default): openai, gemini, grok, groq, anthropic (each only when its API key is set), the configured
 Ollama model, and the mock as a floor. Add local models with `ollama:<model>`. Every candidate runs alone
 (no fallback), so a failure shows up as a failure.
 
@@ -35,7 +35,7 @@ from voiceagent.logs import setup_logging  # noqa: E402
 from voiceagent.rag.embeddings import make_embedder  # noqa: E402
 from voiceagent.rag.rerank import make_reranker  # noqa: E402
 
-CLOUD = ["openai", "gemini", "grok", "anthropic"]
+CLOUD = ["openai", "gemini", "grok", "groq", "anthropic"]
 
 
 def make_candidate(spec: str, settings):
@@ -175,7 +175,7 @@ def main() -> None:
         )
     keys = {p: bool(os.environ.get(v)) for p, v in [
         ("openai", "OPENAI_API_KEY"), ("gemini", "GEMINI_API_KEY"), ("grok", "XAI_API_KEY"),
-        ("anthropic", "ANTHROPIC_API_KEY"),
+        ("groq", "GROQ_API_KEY"), ("anthropic", "ANTHROPIC_API_KEY"),
     ]}  # fmt: skip
     write_result(
         "providers",

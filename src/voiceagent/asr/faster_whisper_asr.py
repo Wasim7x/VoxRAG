@@ -54,13 +54,18 @@ class FasterWhisperASR(ASR):
             vad_filter=False,
         )
 
-    def transcribe(self, audio: np.ndarray, partial: bool = False, hint: str | None = None) -> ASRResult:
+    def transcribe(
+        self, audio: np.ndarray, partial: bool = False, hint: str | None = None, language: str | None = None
+    ) -> ASRResult:
         t0 = time.perf_counter()
         audio = audio.astype(np.float32, copy=False)
         beam = 1 if partial else self.beam_size
-        segments, info = self._decode(audio, self.language, beam)
-        lang = info.language
-        if self.language is None and self.languages and lang not in self.languages:
+        forced = self.language or (language if language in self.languages else None)
+        # Language detection costs a second encoder pass (about 2x decode time for short turns), so a
+        # known language is passed straight to the decoder.
+        segments, info = self._decode(audio, forced, beam)
+        lang = forced or info.language
+        if forced is None and self.languages and lang not in self.languages:
             probs = dict(info.all_language_probs or [])
             lang = max(self.languages, key=lambda code: probs.get(code, 0.0))
             segments, info = self._decode(audio, lang, beam)

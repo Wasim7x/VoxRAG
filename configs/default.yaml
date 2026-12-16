@@ -53,6 +53,7 @@ asr:
   min_avg_logprob: -1.0        # below this the turn is treated as unclear
   max_no_speech_prob: 0.6
   max_reasks: 2                # after this many unclear turns, offer a human handoff
+  sticky_language: true        # detect the language on the first turn, then reuse it (D-038)
 
 tts:
   backend: piper               # piper | kokoro | mock
@@ -74,7 +75,7 @@ chunker:
   max_chars: 240
 
 llm:
-  provider: ollama             # openai | gemini | grok | anthropic | ollama | mock
+  provider: ollama             # openai | gemini | grok | groq | anthropic | ollama | mock
   fallbacks: []                # e.g. [gemini, openai]
   max_tokens: 160
   temperature: 0.1
@@ -97,6 +98,13 @@ llm:
       max_tokens_param: max_tokens
       send_temperature: true
       extra_body: {}
+    groq:                      # GroqCloud (not xAI Grok); OpenAI-compatible (D-039)
+      base_url: https://api.groq.com/openai/v1
+      key_env: GROQ_API_KEY
+      model_env: GROQ_MODEL
+      max_tokens_param: max_completion_tokens
+      send_temperature: true
+      extra_body: {}           # e.g. reasoning_effort: low for openai/gpt-oss-* models
     gemini:
       base_url: https://generativelanguage.googleapis.com/v1beta
       key_env: GEMINI_API_KEY

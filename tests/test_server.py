@@ -297,3 +297,69 @@ def test_no_leaked_tasks_after_disconnect(tmp_path):
         while time.time() < deadline and svc.sessions:
             time.sleep(0.05)
         assert svc.sessions == {}
+
+
+def test_asr_language_is_detected_once_then_reused(tmp_path):
+    from voiceagent.asr.base import MockASR
+
+    class RecordingASR(MockASR):
+        """Reports Hindi when it has to detect, and records the language it was given on final decodes."""
+
+        def __init__(self):
+            super().__init__()
+            self.final_langs: list[str | None] = []
+
+        def transcribe(self, audio, partial=False, hint=None, language=None):
+            res = super().transcribe(audio, partial, hint, language)
+            if not partial:
+                self.final_langs.append(language)
+            res.language = language or "hi"
+            return res
+
+    app = create_app(app_settings(tmp_path))
+    with TestClient(app) as client, client.websocket_connect("/ws") as ws:
+        asr = RecordingASR()
+        app.state.svc.asr = asr
+        c = hello(ws)
+        c.ready()
+        c.say("How much does a replacement SIM cost?")
+        c.turn_done()
+        c.say("What is the price of the Smart 249 plan?")
+        c.turn_done()
+        # an unclear decode with the remembered language is retried once with detection
+        c.say("<noise>")
+        c.turn_done()
+    assert asr.final_langs == [None, "hi", "hi", None]
+
+
+def test_pause_mid_sentence_keeps_untranscribed_audio(tmp_path):
+    """The caller pauses longer than the hangover and goes on while the first part is still being
+    transcribed: the first part's audio is decoded again together with the rest, not dropped."""
+    from voiceagent.asr.base import MockASR
+
+    class SlowASR(MockASR):
+        def __init__(self):
+            super().__init__(delay_s=1.0)
+            self.final_lens: list[int] = []
+
+        def transcribe(self, audio, partial=False, hint=None, language=None):
+            if not partial:
+                self.final_lens.append(len(audio))
+            return super().transcribe(audio, partial, hint, language)
+
+    app = create_app(app_settings(tmp_path, **{"asr.partials": False}))
+    with TestClient(app) as client, client.websocket_connect("/ws") as ws:
+        asr = SlowASR()
+        app.state.svc.asr = asr
+        c = hello(ws)
+        c.ready()
+        ws.send_json({"type": "mock_transcript", "text": "How much is the Smart"})
+        for f in frames(concat(speech(900), silence(500))):
+            ws.send_bytes(f)
+        c.until_type("state", state="thinking")
+        c.say("299 plan?")
+        final = c.until_type("final_transcript")
+        c.wait_listening()
+    assert final["text"] == "299 plan?"  # MockASR returns the last script line; the audio is what matters
+    first, merged = asr.final_lens[0], asr.final_lens[-1]
+    assert len(asr.final_lens) == 2 and merged > first + 16000 * 0.8

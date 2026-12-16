@@ -8,7 +8,7 @@ You call the agent from a browser. It listens, transcribes, looks up the company
 
 - Streaming pipeline: browser microphone, WebSocket, VAD and endpointing, faster-whisper ASR, guards, hybrid retrieval with a reranker, streaming LLM, sentence chunking, Piper TTS, paced audio back to the browser.
 - Phone behaviour: barge-in (you can talk over the agent), silence prompts and hang-up, a re-ask on unclear audio, a human handoff offer, English and Hinglish, PII redaction everywhere.
-- LLM providers: OpenAI, Gemini, Grok (xAI), Anthropic, Ollama and a mock, behind one streaming interface, with a fallback chain and a circuit breaker.
+- LLM providers: OpenAI, Gemini, Grok (xAI), Groq (GroqCloud), Anthropic, Ollama and a mock, behind one streaming interface, with a fallback chain and a circuit breaker.
 - KB-only answers: a routing table decides between answer, `no_answer`, `out_of_context`, `blocked`, small talk and memory questions. Refusals come from sentinel tokens.
 - Memory: the current call and short summaries of earlier calls per caller, in SQLite or Redis, with retention, "remember me" and forget-me.
 - Guardrails in layers: an input guard, a KB scanner at ingest, an output guard on every sentence before it is spoken, and a canary.
@@ -74,7 +74,7 @@ make setup     # .venv with all extras, model download, KB index
 make run       # http://localhost:8000
 ```
 
-API keys and the provider go into `.env` (see `.env.example`): set `LLM_PROVIDER` to `openai`, `gemini`, `grok`, `anthropic`, `ollama` or `mock`, the matching key (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY`, `ANTHROPIC_API_KEY`) and model (`OPENAI_MODEL`, `GEMINI_MODEL`, `XAI_MODEL`, `ANTHROPIC_MODEL`, `OLLAMA_MODEL`), and optionally `LLM_FALLBACKS=gemini,openai`. With no usable provider the agent uses a local Ollama if it runs, otherwise the mock LLM, and says so in `/health`. The routing thresholds are tuned per model: after changing the LLM, run `python scripts/eval_scope.py --tune --tag <model>` and copy the thresholds into `configs/default.yaml` (or `VA_OVERRIDES`).
+API keys and the provider go into `.env` (see `.env.example`): set `LLM_PROVIDER` to `openai`, `gemini`, `grok`, `groq`, `anthropic`, `ollama` or `mock`, the matching key (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `XAI_API_KEY`, `GROQ_API_KEY`, `ANTHROPIC_API_KEY`) and model (`OPENAI_MODEL`, `GEMINI_MODEL`, `XAI_MODEL`, `GROQ_MODEL`, `ANTHROPIC_MODEL`, `OLLAMA_MODEL`). A cloud provider without its model id is skipped (shown in `/health`), and optionally `LLM_FALLBACKS=gemini,openai`. With no usable provider the agent uses a local Ollama if it runs, otherwise the mock LLM, and says so in `/health`. The routing thresholds are tuned per model: after changing the LLM, run `python scripts/eval_scope.py --tune --tag <model>` and copy the thresholds into `configs/default.yaml` (or `VA_OVERRIDES`).
 
 ## Deployment
 
@@ -271,7 +271,7 @@ The full log with evidence is in `docs/DECISIONS.md`. In short:
 - WebSocket transport with binary PCM16 frames (D-027); WebRTC was not built (see Limitations).
 - Silero VAD v6, 400 ms hangover, barge-in after 160 ms of speech (D-028, D-029).
 - e5-small embeddings, BM25 + dense with RRF, multilingual cross-encoder reranker (D-007, D-008, D-021).
-- All providers over plain HTTP with one streaming interface; Grok through its OpenAI-compatible API (D-010, D-011).
+- All providers over plain HTTP with one streaming interface; Grok and Groq through their OpenAI-compatible APIs (D-010, D-011, D-039).
 - Fallback only before the first token, circuit breaker after 3 failures (D-012).
 - Refusals by sentinel tokens and fixed replies; thresholds tuned on dev with a false-answer cap (D-013, D-022).
 - Default LLM: local qwen3.5 through Ollama, chosen on dev accuracy over latency (D-023).
@@ -282,7 +282,7 @@ The full log with evidence is in `docs/DECISIONS.md`. In short:
 - All data is synthetic: the company, the knowledge base, the evaluation sets and the attack sets. Results on real customer questions will differ.
 - Benchmark and end-to-end audio is synthetic speech (Kokoro voices), which is cleaner than phone audio. LibriSpeech is the only real-speech test set used.
 - Measured on one laptop (see the hardware line above) with the LLM on its GPU. CPU-only servers will be slower in the LLM stage.
-- No cloud LLM key was available: OpenAI, Gemini, Grok and Anthropic are implemented and contract-tested with mocked HTTP only. The provider comparison covers local models and the mock.
+- Cloud LLMs: no OpenAI, Gemini, xAI or Anthropic key was available; those providers are contract-tested with mocked HTTP only. A Groq key was added on 2026-12-17: Groq is checked live (model list, streaming, agent turns, one latency run), but its free tier (`x-ratelimit-limit-requests: 100`, `x-ratelimit-limit-tokens: 8000` per model) is too small for the full provider comparison (several hundred calls per candidate with the judge). The provider comparison run itself was stopped before it finished and was not re-run, so `results/providers.json` does not exist; `make eval-providers` reproduces it.
 - Load-test mode (a) uses a mock LLM and mock TTS with fixed delays; its numbers show the server's own limits, not those of a real deployment.
 - Some attacks still succeed; see the security table. Guards are rules plus word overlap, not a proof.
 - The routing thresholds fit the default model; another LLM needs re-tuning.

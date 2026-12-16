@@ -73,6 +73,7 @@ class ASRConfig(BaseModel):
     partial_interval_ms: int = 400
     min_avg_logprob: float = -1.0
     max_no_speech_prob: float = 0.6
+    sticky_language: bool = True
     max_reasks: int = 2
     languages: list[str] = Field(default_factory=lambda: ["en", "hi"])
     mock_delay_ms: int = 0

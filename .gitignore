@@ -245,3 +245,4 @@ results/tmp/
 *.db-wal
 *.db-shm
 .ruff_cache/
+.vscode/

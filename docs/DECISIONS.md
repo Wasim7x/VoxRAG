@@ -380,3 +380,51 @@ Environment facts that shape the plan:
   missing, 3 not-in-KB, 1 answerable Hinglish question).
 - Status: not adopted yet; the routing effect is measured on dev before a decision (see the latency
   entries below).
+
+### D-039 | Phase 9 | Groq (GroqCloud) provider through the OpenAI-compatible API
+- Context: on 2026-12-17 a `.env` appeared with `LLM_PROVIDER=groq` and a `GROQ_API_KEY`. `groq` was not a
+  known provider, so the server failed at start ("unknown LLM provider groq"). Groq (GroqCloud) is not
+  xAI Grok (D-011).
+- Decision: `GroqProvider` subclasses the OpenAI chat provider: base URL https://api.groq.com/openai/v1,
+  key `GROQ_API_KEY`, model `GROQ_MODEL` (no default, as for every cloud provider, D-004), token parameter
+  `max_completion_tokens`. The repository default stays local Ollama (D-023). Without `GROQ_MODEL` the
+  provider is skipped and `/health` reports `missing GROQ_MODEL`; the agent then uses local Ollama.
+- Evidence: Groq's OpenAI compatibility page and API reference (console.groq.com/docs/openai,
+  console.groq.com/docs/api-reference, checked 2026-12-17: base URL, `max_tokens` deprecated in favour of
+  `max_completion_tokens`). Live checks with the key on 2026-12-17: `GET /openai/v1/models` listed chat
+  models `openai/gpt-oss-120b`, `openai/gpt-oss-20b`, `qwen/qwen3.8-27b` and `allam-2-7b`; a streamed
+  request to each of the first three returned the answer in `delta.content` only (the gpt-oss models send
+  their reasoning in a separate `reasoning` field, which the provider ignores); three agent turns with
+  `qwen/qwen3.8-27b` gave a cited answer, an out-of-context refusal and a blocked injection. Contract
+  tests: `tests/test_llm_providers.py` (groq case).
+- Limits: the key's response headers show `x-ratelimit-limit-requests: 100` and
+  `x-ratelimit-limit-tokens: 8000` for each model. The full provider comparison needs several hundred
+  calls per candidate, so it was not run with Groq (see Status).
+- Trade-off / revisit if: the gpt-oss models are used: their default reasoning adds latency before the
+  first content token; set `llm.providers.groq.extra_body.reasoning_effort: low`.
+
+### D-038 | Phase 7 | Optimisation: detect the ASR language once per call
+- Before: faster-whisper detected the language on every final and partial decode. Detection is a
+  separate encoder pass over the padded 30 s window, so it roughly doubles the decode time of a short turn.
+- Decision: `asr.sticky_language: true`. The first clear turn of a call detects the language; later turns
+  pass it to the decoder. A decode with the remembered language that comes out low-confidence is decoded
+  again with detection (the caller may have switched language). `ASR_LANGUAGE` still forces one language.
+- Evidence: `results/latency_runs.json`, runs `baseline` and `asr_sticky_lang` (same 10 bench clips,
+  3 calls each, local qwen3.5, same machine): ASR p50 831.5 -> 521.3 ms, p95 1326.1 -> 710.5 ms; voice to
+  voice from the true end of speech p50 3375.4 -> 3090.9 ms, p95 4445.9 -> 3801.0 ms; 30/30 answered in
+  both. Transcripts were identical for 7 of 10 clips; the other 3 differ in casing, in the split clip of
+  D-040, and once in a dropped "When is" (bench-06, 1 of 3 calls). Test:
+  `tests/test_server.py::test_asr_language_is_detected_once_then_reused`.
+- Trade-off / revisit if: a caller switches language mid-call and the forced decode is wrong but
+  confident (no retry then). Not tested: there is no Hindi caller audio in the bench set.
+
+### D-040 | Phase 7 | A pause mid-sentence no longer drops the first part
+- Found in the latency runs: clip bench-04 ("How much is the Smart 299 plan?") has a pause of about
+  460 ms after "Smart", longer than the 400 ms hangover. The first part ends a turn; the continuation
+  barges in while that turn is still in ASR, and the first part was lost: in all 3 baseline calls the
+  agent heard only "299 plan." (`results/latency_runs.json`). The existing rule kept only a finished
+  transcript (`pending_prefix`).
+- Decision: when a turn is cut off before ASR finishes, its audio is kept and decoded together with the
+  next utterance (capped at `max_utterance_s`). Raising the hangover would have added latency to every turn.
+- Evidence: `tests/test_server.py::test_pause_mid_sentence_keeps_untranscribed_audio` (fails without
+  the change). Latency effect: next latency run.

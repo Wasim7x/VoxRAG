@@ -14,6 +14,7 @@ from voiceagent.llm.anthropic_llm import AnthropicProvider
 from voiceagent.llm.base import LLMError, LLMProvider, Message
 from voiceagent.llm.gemini_llm import GeminiProvider
 from voiceagent.llm.grok_llm import GrokProvider
+from voiceagent.llm.groq_llm import GroqProvider
 from voiceagent.llm.ollama_llm import OllamaProvider
 from voiceagent.llm.openai_llm import OpenAIChatProvider
 from voiceagent.llm.router import CircuitBreaker, LLMRouter, StreamInfo, build_router
@@ -68,6 +69,7 @@ OLLAMA_BODY = (
 CASES = [
     ("openai", lambda: OpenAIChatProvider(cfg()), "https://llm.test/v1/chat/completions", OPENAI_BODY),
     ("grok", lambda: GrokProvider(cfg()), "https://llm.test/v1/chat/completions", OPENAI_BODY),
+    ("groq", lambda: GroqProvider(cfg()), "https://llm.test/v1/chat/completions", OPENAI_BODY),
     (
         "gemini",
         lambda: GeminiProvider(cfg()),

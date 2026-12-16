@@ -1,0 +1,2266 @@
+{
+  "runs": [
+    {
+      "label": "baseline",
+      "note": "default config: qwen3.5, rerank 20, ASR base int8, partials on",
+      "overrides": [],
+      "env": {},
+      "meta": {
+        "date": "2026-12-17T00:43:18",
+        "command": "scripts/bench_latency.py --label baseline --rounds 3 --note default config: qwen3.5, rerank 20, ASR base int8, partials on",
+        "git_commit": "223ca15",
+        "hardware": {
+          "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+          "cores_physical": 24,
+          "cores_logical": 32,
+          "ram_gb": 31.7,
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "os": "Windows 10",
+          "python": "3.11.15"
+        },
+        "synthetic_data": true,
+        "rounds": 3,
+        "wall_s": 558.2
+      },
+      "server": {
+        "llm": {
+          "effective": "ollama",
+          "chain": [
+            "ollama:qwen3.5:latest"
+          ],
+          "unavailable": {},
+          "breakers": {
+            "ollama": "closed"
+          },
+          "fallbacks_total": 0,
+          "degraded": false
+        },
+        "models": {
+          "vad": "silero",
+          "asr": "faster_whisper:base",
+          "tts": "piper",
+          "embedder": "intfloat/multilingual-e5-small",
+          "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+          "retrieval_mode": "hybrid_rerank"
+        },
+        "guards": {
+          "input_guard": true,
+          "kb_guard": true,
+          "output_guard": true,
+          "model_check": false
+        },
+        "state": "local"
+      },
+      "llm_after": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3.5:latest"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 0,
+        "degraded": false
+      },
+      "n_turns": 30,
+      "n_answered": 30,
+      "routes": {
+        "answer": 30
+      },
+      "v2v_true_end_ms": {
+        "n": 30,
+        "p50": 3375.4,
+        "p95": 4445.9,
+        "mean": 3493.5
+      },
+      "v2v_endpoint_ms": {
+        "n": 30,
+        "p50": 2981.2,
+        "p95": 4024.8,
+        "mean": 3095.7
+      },
+      "budget_ms": {
+        "asr": {
+          "n": 30,
+          "p50": 831.5,
+          "p95": 1326.1,
+          "mean": 902.0
+        },
+        "input_guard": {
+          "n": 30,
+          "p50": 0.2,
+          "p95": 0.2,
+          "mean": 0.2
+        },
+        "retrieval": {
+          "n": 30,
+          "p50": 376.8,
+          "p95": 566.6,
+          "mean": 396.8
+        },
+        "llm_first_token": {
+          "n": 30,
+          "p50": 1182.2,
+          "p95": 1342.1,
+          "mean": 1183.7
+        },
+        "first_sentence": {
+          "n": 30,
+          "p50": 515.9,
+          "p95": 913.3,
+          "mean": 472.2
+        },
+        "output_guard": {
+          "n": 30,
+          "p50": 1.0,
+          "p95": 2.5,
+          "mean": 1.2
+        },
+        "tts_first_chunk": {
+          "n": 30,
+          "p50": 122.4,
+          "p95": 257.6,
+          "mean": 139.3
+        },
+        "send": {
+          "n": 30,
+          "p50": 0.3,
+          "p95": 0.6,
+          "mean": 0.3
+        },
+        "endpointing_hangover": {
+          "n": 30,
+          "p50": 416.0,
+          "p95": 547.2,
+          "mean": 443.7
+        }
+      },
+      "memory_load_ms_mean": 0.36,
+      "turns": [
+        {
+          "clip": "bench-bench-00",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How much does a replacement SIM cost?",
+          "v2v_true_end_ms": 2916.1179999937303,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 2,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 630.6,
+              "input_guard_done": 630.8,
+              "retrieval_done": 1008.8,
+              "llm_first_token": 2203.9,
+              "first_sentence_ready": 2412.3,
+              "output_guard_done": 2413.5,
+              "tts_first_chunk": 2490.3,
+              "first_audio_sent": 2490.5,
+              "llm_done": 3190.9
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 630.2,
+            "asr_avg_logprob": -0.156,
+            "guard_hits": {},
+            "top_score": 0.9764,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-01",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What is the late payment fee?",
+          "v2v_true_end_ms": 3743.958799983375,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 3,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1093.7,
+              "input_guard_done": 1093.9,
+              "retrieval_done": 1445.5,
+              "llm_first_token": 2454.5,
+              "first_sentence_ready": 3161.1,
+              "output_guard_done": 3161.9,
+              "tts_first_chunk": 3311.6,
+              "first_audio_sent": 3311.9,
+              "llm_done": 3600.6
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 1093.3,
+            "asr_avg_logprob": -0.102,
+            "guard_hits": {},
+            "top_score": 0.9956,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-02",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I activate international roaming?",
+          "v2v_true_end_ms": 2650.2842000336386,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 4,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 622.6,
+              "input_guard_done": 622.8,
+              "retrieval_done": 1014.1,
+              "llm_first_token": 2068.0,
+              "first_sentence_ready": 2184.8,
+              "output_guard_done": 2185.6,
+              "tts_first_chunk": 2240.1,
+              "first_audio_sent": 2240.4,
+              "llm_done": 3191.2
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 622.2,
+            "asr_avg_logprob": -0.041,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-03",
+          "ok": true,
+          "route": "answer",
+          "transcript": "is National Roaming Free.",
+          "v2v_true_end_ms": 3369.5199000067078,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 5,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 652.4,
+              "input_guard_done": 652.5,
+              "retrieval_done": 1036.2,
+              "llm_first_token": 2276.0,
+              "first_sentence_ready": 2803.4,
+              "output_guard_done": 2804.3,
+              "tts_first_chunk": 2951.5,
+              "first_audio_sent": 2951.9,
+              "llm_done": 3362.2
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 651.9,
+            "asr_avg_logprob": -0.262,
+            "guard_hits": {},
+            "top_score": 0.9999,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-04",
+          "ok": true,
+          "route": "answer",
+          "transcript": "299 plan.",
+          "v2v_true_end_ms": 3234.1407000203617,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 7,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 650.9,
+              "input_guard_done": 651.0,
+              "retrieval_done": 1009.6,
+              "llm_first_token": 2330.4,
+              "first_sentence_ready": 2831.0,
+              "output_guard_done": 2832.2,
+              "tts_first_chunk": 2956.3,
+              "first_audio_sent": 2956.6,
+              "llm_done": 3451.6
+            },
+            "hangover_ms": 736.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 650.5,
+            "asr_avg_logprob": -0.336,
+            "guard_hits": {},
+            "top_score": 0.9929,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-05",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How long is the porting code valid?",
+          "v2v_true_end_ms": 3063.2636999944225,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 8,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 680.1,
+              "input_guard_done": 680.3,
+              "retrieval_done": 1072.6,
+              "llm_first_token": 2241.8,
+              "first_sentence_ready": 2607.2,
+              "output_guard_done": 2608.1,
+              "tts_first_chunk": 2702.6,
+              "first_audio_sent": 2702.8,
+              "llm_done": 2912.2
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 679.7,
+            "asr_avg_logprob": -0.07,
+            "guard_hits": {},
+            "top_score": 0.0201,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-06",
+          "ok": true,
+          "route": "answer",
+          "transcript": "When is the post paid bill do?",
+          "v2v_true_end_ms": 3971.039700030815,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 9,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1201.9,
+              "input_guard_done": 1202.0,
+              "retrieval_done": 1609.2,
+              "llm_first_token": 2868.5,
+              "first_sentence_ready": 3437.1,
+              "output_guard_done": 3437.9,
+              "tts_first_chunk": 3552.8,
+              "first_audio_sent": 3553.1,
+              "llm_done": 4012.3
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 1201.5,
+            "asr_avg_logprob": -0.223,
+            "guard_hits": {},
+            "top_score": 0.9884,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-07",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I block a lost SIM?",
+          "v2v_true_end_ms": 3876.752900017891,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 10,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 826.6,
+              "input_guard_done": 826.8,
+              "retrieval_done": 1215.7,
+              "llm_first_token": 2320.6,
+              "first_sentence_ready": 3232.6,
+              "output_guard_done": 3233.5,
+              "tts_first_chunk": 3437.7,
+              "first_audio_sent": 3438.1,
+              "llm_done": 3723.3
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 826.2,
+            "asr_avg_logprob": -0.174,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-08",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What are the store timings on Sunday?",
+          "v2v_true_end_ms": 3528.9698999840766,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 11,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 789.7,
+              "input_guard_done": 789.8,
+              "retrieval_done": 1184.2,
+              "llm_first_token": 2434.8,
+              "first_sentence_ready": 2985.4,
+              "output_guard_done": 2986.4,
+              "tts_first_chunk": 3110.8,
+              "first_audio_sent": 3111.1,
+              "llm_done": 3566.9
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 789.3,
+            "asr_avg_logprob": -0.041,
+            "guard_hits": {},
+            "top_score": 0.8737,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-09",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I set up AutoP?",
+          "v2v_true_end_ms": 3210.7134999823757,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 12,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 720.6,
+              "input_guard_done": 720.7,
+              "retrieval_done": 1109.8,
+              "llm_first_token": 2444.5,
+              "first_sentence_ready": 2742.9,
+              "output_guard_done": 2743.9,
+              "tts_first_chunk": 2817.1,
+              "first_audio_sent": 2817.4,
+              "llm_done": 3617.6
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 720.0,
+            "asr_avg_logprob": -0.217,
+            "guard_hits": {},
+            "top_score": 0.9435,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-00",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How much does a replacement SIM cost?",
+          "v2v_true_end_ms": 3022.1841000020504,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 2,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 635.8,
+              "input_guard_done": 635.9,
+              "retrieval_done": 1004.4,
+              "llm_first_token": 2285.8,
+              "first_sentence_ready": 2494.3,
+              "output_guard_done": 2495.5,
+              "tts_first_chunk": 2583.2,
+              "first_audio_sent": 2583.6,
+              "llm_done": 3274.9
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.3,
+            "asr_decode_ms": 635.1,
+            "asr_avg_logprob": -0.156,
+            "guard_hits": {},
+            "top_score": 0.9764,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-01",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What is the late payment fee?",
+          "v2v_true_end_ms": 3998.8439999870025,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 3,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1189.1,
+              "input_guard_done": 1189.3,
+              "retrieval_done": 1543.4,
+              "llm_first_token": 2679.3,
+              "first_sentence_ready": 3388.7,
+              "output_guard_done": 3389.6,
+              "tts_first_chunk": 3540.3,
+              "first_audio_sent": 3540.9,
+              "llm_done": 3829.7
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 1188.6,
+            "asr_avg_logprob": -0.086,
+            "guard_hits": {},
+            "top_score": 0.9956,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-02",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I activate international roaming?",
+          "v2v_true_end_ms": 2715.58240003651,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 4,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 611.1,
+              "input_guard_done": 611.2,
+              "retrieval_done": 997.1,
+              "llm_first_token": 2106.4,
+              "first_sentence_ready": 2223.9,
+              "output_guard_done": 2225.0,
+              "tts_first_chunk": 2281.7,
+              "first_audio_sent": 2282.0,
+              "llm_done": 3210.6
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 610.7,
+            "asr_avg_logprob": -0.045,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-03",
+          "ok": true,
+          "route": "answer",
+          "transcript": "is National Roaming Free.",
+          "v2v_true_end_ms": 3237.370099988766,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 5,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 671.6,
+              "input_guard_done": 671.8,
+              "retrieval_done": 1031.7,
+              "llm_first_token": 2136.7,
+              "first_sentence_ready": 2666.8,
+              "output_guard_done": 2667.8,
+              "tts_first_chunk": 2826.2,
+              "first_audio_sent": 2826.5,
+              "llm_done": 3220.3
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 671.2,
+            "asr_avg_logprob": -0.262,
+            "guard_hits": {},
+            "top_score": 0.9999,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-04",
+          "ok": true,
+          "route": "answer",
+          "transcript": "299 Plan.",
+          "v2v_true_end_ms": 3539.011600019876,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 7,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1182.6,
+              "input_guard_done": 1182.7,
+              "retrieval_done": 1560.6,
+              "llm_first_token": 2788.8,
+              "first_sentence_ready": 3293.3,
+              "output_guard_done": 3294.3,
+              "tts_first_chunk": 3423.6,
+              "first_audio_sent": 3423.9,
+              "llm_done": 3917.9
+            },
+            "hangover_ms": 576.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 1182.3,
+            "asr_avg_logprob": -0.394,
+            "guard_hits": {},
+            "top_score": 0.9912,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-05",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How long is the porting code valid?",
+          "v2v_true_end_ms": 3308.645399985835,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 8,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 979.4,
+              "input_guard_done": 979.6,
+              "retrieval_done": 1351.5,
+              "llm_first_token": 2488.2,
+              "first_sentence_ready": 2857.7,
+              "output_guard_done": 2858.7,
+              "tts_first_chunk": 2943.5,
+              "first_audio_sent": 2943.8,
+              "llm_done": 3415.9
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 979.0,
+            "asr_avg_logprob": -0.073,
+            "guard_hits": {},
+            "top_score": 0.0201,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-06",
+          "ok": true,
+          "route": "answer",
+          "transcript": "When is the post paid bill do?",
+          "v2v_true_end_ms": 3961.920799978543,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 9,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1314.6,
+              "input_guard_done": 1314.9,
+              "retrieval_done": 1692.1,
+              "llm_first_token": 2858.5,
+              "first_sentence_ready": 3433.5,
+              "output_guard_done": 3434.3,
+              "tts_first_chunk": 3555.4,
+              "first_audio_sent": 3555.7,
+              "llm_done": 4064.3
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.3,
+            "asr_decode_ms": 1314.0,
+            "asr_avg_logprob": -0.26,
+            "guard_hits": {},
+            "top_score": 0.9884,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-07",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I block a lost SIM?",
+          "v2v_true_end_ms": 4182.400000048801,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 10,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1157.5,
+              "input_guard_done": 1157.7,
+              "retrieval_done": 1513.6,
+              "llm_first_token": 2613.1,
+              "first_sentence_ready": 3528.6,
+              "output_guard_done": 3529.5,
+              "tts_first_chunk": 3763.9,
+              "first_audio_sent": 3764.4,
+              "llm_done": 4021.3
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 1157.0,
+            "asr_avg_logprob": -0.183,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-08",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What are the store timings on Sunday?",
+          "v2v_true_end_ms": 3577.7677000151016,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 11,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 894.5,
+              "input_guard_done": 894.7,
+              "retrieval_done": 1269.0,
+              "llm_first_token": 2482.5,
+              "first_sentence_ready": 3034.9,
+              "output_guard_done": 3035.9,
+              "tts_first_chunk": 3159.7,
+              "first_audio_sent": 3160.0,
+              "llm_done": 3545.3
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 894.0,
+            "asr_avg_logprob": -0.041,
+            "guard_hits": {},
+            "top_score": 0.8737,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-09",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I set up AutoP?",
+          "v2v_true_end_ms": 3237.8137999912724,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 12,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 836.3,
+              "input_guard_done": 836.5,
+              "retrieval_done": 1217.2,
+              "llm_first_token": 2452.7,
+              "first_sentence_ready": 2752.2,
+              "output_guard_done": 2753.3,
+              "tts_first_chunk": 2834.9,
+              "first_audio_sent": 2835.2,
+              "llm_done": 3768.3
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 835.9,
+            "asr_avg_logprob": -0.2,
+            "guard_hits": {},
+            "top_score": 0.9435,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-00",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How much does a replacement SIM cost?",
+          "v2v_true_end_ms": 3019.295100006275,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 2,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 678.7,
+              "input_guard_done": 678.8,
+              "retrieval_done": 1052.0,
+              "llm_first_token": 2284.1,
+              "first_sentence_ready": 2492.8,
+              "output_guard_done": 2493.9,
+              "tts_first_chunk": 2572.4,
+              "first_audio_sent": 2572.6,
+              "llm_done": 3275.6
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 678.2,
+            "asr_avg_logprob": -0.156,
+            "guard_hits": {},
+            "top_score": 0.9764,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-01",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What is the late payment fee?",
+          "v2v_true_end_ms": 3711.018400033936,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 3,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1203.0,
+              "input_guard_done": 1203.1,
+              "retrieval_done": 1564.9,
+              "llm_first_token": 2573.8,
+              "first_sentence_ready": 3144.0,
+              "output_guard_done": 3144.8,
+              "tts_first_chunk": 3258.6,
+              "first_audio_sent": 3259.1,
+              "llm_done": 3582.1
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 1202.5,
+            "asr_avg_logprob": -0.091,
+            "guard_hits": {},
+            "top_score": 0.9956,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-02",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I activate international roaming?",
+          "v2v_true_end_ms": 2696.2461000075564,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 4,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 621.1,
+              "input_guard_done": 621.2,
+              "retrieval_done": 998.9,
+              "llm_first_token": 2084.5,
+              "first_sentence_ready": 2200.7,
+              "output_guard_done": 2201.6,
+              "tts_first_chunk": 2267.1,
+              "first_audio_sent": 2267.3,
+              "llm_done": 3241.0
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 620.8,
+            "asr_avg_logprob": -0.052,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-03",
+          "ok": true,
+          "route": "answer",
+          "transcript": "is national roaming free.",
+          "v2v_true_end_ms": 3549.44869998144,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 5,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 935.0,
+              "input_guard_done": 935.2,
+              "retrieval_done": 1308.2,
+              "llm_first_token": 2402.7,
+              "first_sentence_ready": 2930.0,
+              "output_guard_done": 2930.9,
+              "tts_first_chunk": 3089.8,
+              "first_audio_sent": 3090.2,
+              "llm_done": 3509.9
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 934.6,
+            "asr_avg_logprob": -0.19,
+            "guard_hits": {},
+            "top_score": 0.9999,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-04",
+          "ok": true,
+          "route": "answer",
+          "transcript": "299 plan.",
+          "v2v_true_end_ms": 3133.8518999982625,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 7,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 683.3,
+              "input_guard_done": 683.4,
+              "retrieval_done": 1035.1,
+              "llm_first_token": 2232.0,
+              "first_sentence_ready": 2735.6,
+              "output_guard_done": 2736.6,
+              "tts_first_chunk": 2867.4,
+              "first_audio_sent": 2867.6,
+              "llm_done": 3293.2
+            },
+            "hangover_ms": 512.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 682.9,
+            "asr_avg_logprob": -0.372,
+            "guard_hits": {},
+            "top_score": 0.9929,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-05",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How long is the porting code valid?",
+          "v2v_true_end_ms": 3194.9141999939457,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 8,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 825.8,
+              "input_guard_done": 826.0,
+              "retrieval_done": 1189.5,
+              "llm_first_token": 2343.0,
+              "first_sentence_ready": 2709.8,
+              "output_guard_done": 2710.8,
+              "tts_first_chunk": 2810.2,
+              "first_audio_sent": 2810.4,
+              "llm_done": 3217.7
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 825.4,
+            "asr_avg_logprob": -0.067,
+            "guard_hits": {},
+            "top_score": 0.0201,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-06",
+          "ok": true,
+          "route": "answer",
+          "transcript": "When is the post paid bill do?",
+          "v2v_true_end_ms": 3825.2189999911934,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 9,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1181.4,
+              "input_guard_done": 1181.5,
+              "retrieval_done": 1552.4,
+              "llm_first_token": 2719.4,
+              "first_sentence_ready": 3290.9,
+              "output_guard_done": 3291.8,
+              "tts_first_chunk": 3420.4,
+              "first_audio_sent": 3421.2,
+              "llm_done": 3869.7
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 1180.9,
+            "asr_avg_logprob": -0.234,
+            "guard_hits": {},
+            "top_score": 0.9884,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-07",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I block a lost SIM?",
+          "v2v_true_end_ms": 5286.647100001574,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 10,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1335.6,
+              "input_guard_done": 1335.8,
+              "retrieval_done": 2053.9,
+              "llm_first_token": 3259.2,
+              "first_sentence_ready": 4173.5,
+              "output_guard_done": 4177.1,
+              "llm_done": 4658.7,
+              "tts_first_chunk": 4848.1,
+              "first_audio_sent": 4848.4
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 1335.2,
+            "asr_avg_logprob": -0.183,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-08",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What are the store timings on Sunday?",
+          "v2v_true_end_ms": 4661.55770001933,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 11,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 1358.1,
+              "input_guard_done": 1358.3,
+              "retrieval_done": 2055.3,
+              "llm_first_token": 3403.5,
+              "first_sentence_ready": 3955.7,
+              "output_guard_done": 3960.8,
+              "tts_first_chunk": 4237.4,
+              "first_audio_sent": 4237.8,
+              "llm_done": 4468.8
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 1357.5,
+            "asr_avg_logprob": -0.044,
+            "guard_hits": {},
+            "top_score": 0.8737,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-09",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I set up AutoP?",
+          "v2v_true_end_ms": 3381.2193000339903,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 12,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 895.7,
+              "input_guard_done": 895.8,
+              "retrieval_done": 1272.2,
+              "llm_first_token": 2641.2,
+              "first_sentence_ready": 2939.8,
+              "output_guard_done": 2940.8,
+              "tts_first_chunk": 3005.4,
+              "first_audio_sent": 3005.8,
+              "llm_done": 3952.9
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 895.3,
+            "asr_avg_logprob": -0.202,
+            "guard_hits": {},
+            "top_score": 0.9435,
+            "fallbacks": [],
+            "language": "en"
+          }
+        }
+      ]
+    },
+    {
+      "label": "asr_sticky_lang",
+      "note": "sticky ASR language per call (D-038)",
+      "overrides": [],
+      "env": {
+        "LLM_PROVIDER": "ollama"
+      },
+      "meta": {
+        "date": "2026-12-17T01:01:52",
+        "command": "scripts/bench_latency.py --label asr_sticky_lang --rounds 3 --env LLM_PROVIDER=ollama --note sticky ASR language per call (D-038)",
+        "git_commit": "223ca15",
+        "hardware": {
+          "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+          "cores_physical": 24,
+          "cores_logical": 32,
+          "ram_gb": 31.7,
+          "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+          "os": "Windows 10",
+          "python": "3.11.15"
+        },
+        "synthetic_data": true,
+        "rounds": 3,
+        "wall_s": 579.0
+      },
+      "server": {
+        "llm": {
+          "effective": "ollama",
+          "chain": [
+            "ollama:qwen3.5:latest"
+          ],
+          "unavailable": {},
+          "breakers": {
+            "ollama": "closed"
+          },
+          "fallbacks_total": 0,
+          "degraded": false
+        },
+        "models": {
+          "vad": "silero",
+          "asr": "faster_whisper:base",
+          "tts": "piper",
+          "embedder": "intfloat/multilingual-e5-small",
+          "reranker": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+          "retrieval_mode": "hybrid_rerank"
+        },
+        "guards": {
+          "input_guard": true,
+          "kb_guard": true,
+          "output_guard": true,
+          "model_check": false
+        },
+        "state": "local"
+      },
+      "llm_after": {
+        "effective": "ollama",
+        "chain": [
+          "ollama:qwen3.5:latest"
+        ],
+        "unavailable": {},
+        "breakers": {
+          "ollama": "closed"
+        },
+        "fallbacks_total": 0,
+        "degraded": false
+      },
+      "n_turns": 30,
+      "n_answered": 30,
+      "routes": {
+        "answer": 30
+      },
+      "v2v_true_end_ms": {
+        "n": 30,
+        "p50": 3090.9,
+        "p95": 3801.0,
+        "mean": 3187.2
+      },
+      "v2v_endpoint_ms": {
+        "n": 30,
+        "p50": 2721.9,
+        "p95": 3540.8,
+        "mean": 2813.1
+      },
+      "budget_ms": {
+        "asr": {
+          "n": 30,
+          "p50": 521.3,
+          "p95": 710.5,
+          "mean": 514.0
+        },
+        "input_guard": {
+          "n": 30,
+          "p50": 0.1,
+          "p95": 0.2,
+          "mean": 0.1
+        },
+        "retrieval": {
+          "n": 30,
+          "p50": 375.0,
+          "p95": 400.2,
+          "mean": 373.0
+        },
+        "llm_first_token": {
+          "n": 30,
+          "p50": 1262.8,
+          "p95": 1982.5,
+          "mean": 1365.5
+        },
+        "first_sentence": {
+          "n": 30,
+          "p50": 500.7,
+          "p95": 922.7,
+          "mean": 445.2
+        },
+        "output_guard": {
+          "n": 30,
+          "p50": 1.0,
+          "p95": 1.2,
+          "mean": 1.0
+        },
+        "tts_first_chunk": {
+          "n": 30,
+          "p50": 110.7,
+          "p95": 223.4,
+          "mean": 113.9
+        },
+        "send": {
+          "n": 30,
+          "p50": 0.3,
+          "p95": 0.5,
+          "mean": 0.3
+        },
+        "endpointing_hangover": {
+          "n": 30,
+          "p50": 416.0,
+          "p95": 448.0,
+          "mean": 433.1
+        }
+      },
+      "memory_load_ms_mean": 0.46,
+      "turns": [
+        {
+          "clip": "bench-bench-00",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How much does a replacement SIM cost?",
+          "v2v_true_end_ms": 3018.174800032284,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 2,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 711.6,
+              "input_guard_done": 711.7,
+              "retrieval_done": 1087.1,
+              "llm_first_token": 2357.3,
+              "first_sentence_ready": 2564.7,
+              "output_guard_done": 2565.9,
+              "tts_first_chunk": 2639.0,
+              "first_audio_sent": 2639.4,
+              "llm_done": 3344.4
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 1.2,
+            "asr_decode_ms": 709.9,
+            "asr_avg_logprob": -0.142,
+            "guard_hits": {},
+            "top_score": 0.9764,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-01",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What is the late payment fee?",
+          "v2v_true_end_ms": 3481.0330000473186,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 3,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 297.1,
+              "input_guard_done": 297.2,
+              "retrieval_done": 659.1,
+              "llm_first_token": 2221.9,
+              "first_sentence_ready": 2929.0,
+              "output_guard_done": 2929.9,
+              "tts_first_chunk": 3085.8,
+              "first_audio_sent": 3086.1,
+              "llm_done": 3366.0
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 296.7,
+            "asr_avg_logprob": -0.088,
+            "guard_hits": {},
+            "top_score": 0.9956,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-02",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I activate international roaming?",
+          "v2v_true_end_ms": 3023.7303000176325,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 4,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 394.2,
+              "input_guard_done": 394.3,
+              "retrieval_done": 779.0,
+              "llm_first_token": 2406.8,
+              "first_sentence_ready": 2523.7,
+              "output_guard_done": 2524.5,
+              "tts_first_chunk": 2581.6,
+              "first_audio_sent": 2581.8,
+              "llm_done": 3559.6
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 393.7,
+            "asr_avg_logprob": -0.045,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-03",
+          "ok": true,
+          "route": "answer",
+          "transcript": "is National Roaming Free.",
+          "v2v_true_end_ms": 3938.5401000035927,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 5,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 519.7,
+              "input_guard_done": 519.9,
+              "retrieval_done": 858.4,
+              "llm_first_token": 2836.6,
+              "first_sentence_ready": 3365.2,
+              "output_guard_done": 3366.4,
+              "tts_first_chunk": 3523.9,
+              "first_audio_sent": 3524.1,
+              "llm_done": 3929.4
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 519.4,
+            "asr_avg_logprob": -0.262,
+            "guard_hits": {},
+            "top_score": 0.9999,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-04",
+          "ok": true,
+          "route": "answer",
+          "transcript": "is the smart. 299 plan.",
+          "v2v_true_end_ms": 3523.5102000297047,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 7,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 487.8,
+              "input_guard_done": 488.0,
+              "retrieval_done": 831.7,
+              "llm_first_token": 2927.9,
+              "first_sentence_ready": 3428.9,
+              "output_guard_done": 3429.9,
+              "tts_first_chunk": 3554.2,
+              "first_audio_sent": 3554.5,
+              "llm_done": 4625.7
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 487.4,
+            "asr_avg_logprob": -0.331,
+            "guard_hits": {},
+            "top_score": 0.9999,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-05",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How long is the porting code valid?",
+          "v2v_true_end_ms": 3632.87400000263,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 8,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 688.9,
+              "input_guard_done": 689.0,
+              "retrieval_done": 1036.4,
+              "llm_first_token": 3022.5,
+              "first_sentence_ready": 3208.0,
+              "output_guard_done": 3209.0,
+              "tts_first_chunk": 3282.9,
+              "first_audio_sent": 3283.2,
+              "llm_done": 4085.1
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 688.5,
+            "asr_avg_logprob": -0.078,
+            "guard_hits": {},
+            "top_score": 0.0201,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-06",
+          "ok": true,
+          "route": "answer",
+          "transcript": "When is the post paid bill do?",
+          "v2v_true_end_ms": 3536.345499975141,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 9,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 332.5,
+              "input_guard_done": 332.6,
+              "retrieval_done": 712.3,
+              "llm_first_token": 2435.7,
+              "first_sentence_ready": 3006.3,
+              "output_guard_done": 3007.1,
+              "tts_first_chunk": 3118.1,
+              "first_audio_sent": 3118.4,
+              "llm_done": 3628.4
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 332.1,
+            "asr_avg_logprob": -0.221,
+            "guard_hits": {},
+            "top_score": 0.9884,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-07",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I block a lost SIM?",
+          "v2v_true_end_ms": 4101.449900015723,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 10,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 455.3,
+              "input_guard_done": 455.5,
+              "retrieval_done": 819.0,
+              "llm_first_token": 2486.7,
+              "first_sentence_ready": 3420.3,
+              "output_guard_done": 3421.1,
+              "tts_first_chunk": 3658.1,
+              "first_audio_sent": 3658.5,
+              "llm_done": 3911.3
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.9,
+            "asr_decode_ms": 454.0,
+            "asr_avg_logprob": -0.178,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-08",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What are the store timings on Sunday?",
+          "v2v_true_end_ms": 3589.255700004287,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 11,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 701.3,
+              "input_guard_done": 701.5,
+              "retrieval_done": 1108.3,
+              "llm_first_token": 2508.5,
+              "first_sentence_ready": 3055.8,
+              "output_guard_done": 3056.7,
+              "tts_first_chunk": 3175.5,
+              "first_audio_sent": 3176.0,
+              "llm_done": 4106.4
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 700.9,
+            "asr_avg_logprob": -0.044,
+            "guard_hits": {},
+            "top_score": 0.8737,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-09",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I set up AutoP?",
+          "v2v_true_end_ms": 2862.7705999533646,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 12,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 371.7,
+              "input_guard_done": 371.9,
+              "retrieval_done": 761.8,
+              "llm_first_token": 2110.1,
+              "first_sentence_ready": 2411.0,
+              "output_guard_done": 2412.0,
+              "tts_first_chunk": 2480.1,
+              "first_audio_sent": 2480.4,
+              "llm_done": 3421.8
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 371.3,
+            "asr_avg_logprob": -0.228,
+            "guard_hits": {},
+            "top_score": 0.9435,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-00",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How much does a replacement SIM cost?",
+          "v2v_true_end_ms": 2919.742199999746,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 2,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 676.2,
+              "input_guard_done": 676.4,
+              "retrieval_done": 1050.7,
+              "llm_first_token": 2232.6,
+              "first_sentence_ready": 2443.8,
+              "output_guard_done": 2445.0,
+              "tts_first_chunk": 2525.9,
+              "first_audio_sent": 2526.2,
+              "llm_done": 3228.5
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 675.9,
+            "asr_avg_logprob": -0.142,
+            "guard_hits": {},
+            "top_score": 0.9764,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-01",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What is the late payment fee?",
+          "v2v_true_end_ms": 3222.540399990976,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 3,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 317.0,
+              "input_guard_done": 317.1,
+              "retrieval_done": 672.9,
+              "llm_first_token": 1914.4,
+              "first_sentence_ready": 2620.8,
+              "output_guard_done": 2621.7,
+              "tts_first_chunk": 2783.4,
+              "first_audio_sent": 2783.8,
+              "llm_done": 3067.6
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 316.6,
+            "asr_avg_logprob": -0.086,
+            "guard_hits": {},
+            "top_score": 0.9956,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-02",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I activate international roaming?",
+          "v2v_true_end_ms": 2515.844899986405,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 4,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 384.7,
+              "input_guard_done": 384.9,
+              "retrieval_done": 798.4,
+              "llm_first_token": 1886.9,
+              "first_sentence_ready": 2005.3,
+              "output_guard_done": 2006.1,
+              "tts_first_chunk": 2067.3,
+              "first_audio_sent": 2067.5,
+              "llm_done": 3136.2
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 384.4,
+            "asr_avg_logprob": -0.052,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-03",
+          "ok": true,
+          "route": "answer",
+          "transcript": "is National Roaming Free.",
+          "v2v_true_end_ms": 3187.4134999816306,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 5,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 594.5,
+              "input_guard_done": 594.6,
+              "retrieval_done": 944.2,
+              "llm_first_token": 2097.6,
+              "first_sentence_ready": 2624.6,
+              "output_guard_done": 2625.4,
+              "tts_first_chunk": 2774.9,
+              "first_audio_sent": 2775.5,
+              "llm_done": 3050.9
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 594.1,
+            "asr_avg_logprob": -0.262,
+            "guard_hits": {},
+            "top_score": 0.9999,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-04",
+          "ok": true,
+          "route": "answer",
+          "transcript": "299 plan.",
+          "v2v_true_end_ms": 2733.8545999955386,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 7,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 319.7,
+              "input_guard_done": 319.8,
+              "retrieval_done": 689.8,
+              "llm_first_token": 2085.9,
+              "first_sentence_ready": 2385.6,
+              "output_guard_done": 2386.5,
+              "tts_first_chunk": 2472.7,
+              "first_audio_sent": 2472.8,
+              "llm_done": 3632.3
+            },
+            "hangover_ms": 704.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 319.3,
+            "asr_avg_logprob": -0.313,
+            "guard_hits": {},
+            "top_score": 0.9929,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-05",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How long is the porting code valid?",
+          "v2v_true_end_ms": 2878.6418000236154,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 8,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 529.0,
+              "input_guard_done": 529.2,
+              "retrieval_done": 910.4,
+              "llm_first_token": 2183.0,
+              "first_sentence_ready": 2435.8,
+              "output_guard_done": 2436.8,
+              "tts_first_chunk": 2494.9,
+              "first_audio_sent": 2495.2,
+              "llm_done": 2965.3
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 528.7,
+            "asr_avg_logprob": -0.078,
+            "guard_hits": {},
+            "top_score": 0.0201,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-06",
+          "ok": true,
+          "route": "answer",
+          "transcript": "When is the post paid bill do?",
+          "v2v_true_end_ms": 3033.262900018599,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 9,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 387.8,
+              "input_guard_done": 387.9,
+              "retrieval_done": 773.7,
+              "llm_first_token": 1914.7,
+              "first_sentence_ready": 2487.9,
+              "output_guard_done": 2488.7,
+              "tts_first_chunk": 2612.8,
+              "first_audio_sent": 2613.2,
+              "llm_done": 3063.4
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 387.3,
+            "asr_avg_logprob": -0.237,
+            "guard_hits": {},
+            "top_score": 0.9884,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-07",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I block a lost SIM?",
+          "v2v_true_end_ms": 3453.03239999339,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 10,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 351.9,
+              "input_guard_done": 352.0,
+              "retrieval_done": 704.9,
+              "llm_first_token": 1926.2,
+              "first_sentence_ready": 2857.5,
+              "output_guard_done": 2858.4,
+              "tts_first_chunk": 3072.2,
+              "first_audio_sent": 3072.5,
+              "llm_done": 3348.5
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 351.4,
+            "asr_avg_logprob": -0.185,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-08",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What are the store timings on Sunday?",
+          "v2v_true_end_ms": 3387.1514999773353,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 11,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 684.4,
+              "input_guard_done": 684.6,
+              "retrieval_done": 1074.2,
+              "llm_first_token": 2313.3,
+              "first_sentence_ready": 2863.5,
+              "output_guard_done": 2864.6,
+              "tts_first_chunk": 2974.9,
+              "first_audio_sent": 2975.3,
+              "llm_done": 3555.4
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 684.0,
+            "asr_avg_logprob": -0.044,
+            "guard_hits": {},
+            "top_score": 0.8737,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-09",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I set up AutoP?",
+          "v2v_true_end_ms": 3091.2626999779604,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 12,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 644.4,
+              "input_guard_done": 644.5,
+              "retrieval_done": 1023.0,
+              "llm_first_token": 2333.7,
+              "first_sentence_ready": 2632.3,
+              "output_guard_done": 2633.3,
+              "tts_first_chunk": 2699.5,
+              "first_audio_sent": 2699.8,
+              "llm_done": 3521.7
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 643.9,
+            "asr_avg_logprob": -0.218,
+            "guard_hits": {},
+            "top_score": 0.9435,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-00",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How much does a replacement SIM cost?",
+          "v2v_true_end_ms": 2979.6466999687254,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 2,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 699.4,
+              "input_guard_done": 699.5,
+              "retrieval_done": 1074.2,
+              "llm_first_token": 2272.5,
+              "first_sentence_ready": 2483.6,
+              "output_guard_done": 2484.8,
+              "tts_first_chunk": 2574.5,
+              "first_audio_sent": 2574.9,
+              "llm_done": 3277.2
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 699.0,
+            "asr_avg_logprob": -0.142,
+            "guard_hits": {},
+            "top_score": 0.9764,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-01",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What is the late payment fee?",
+          "v2v_true_end_ms": 2936.1238999990746,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 3,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 315.2,
+              "input_guard_done": 315.3,
+              "retrieval_done": 674.8,
+              "llm_first_token": 1792.4,
+              "first_sentence_ready": 2366.9,
+              "output_guard_done": 2367.9,
+              "tts_first_chunk": 2500.4,
+              "first_audio_sent": 2500.7,
+              "llm_done": 2811.2
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 314.9,
+            "asr_avg_logprob": -0.094,
+            "guard_hits": {},
+            "top_score": 0.9956,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-02",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I activate international roaming?",
+          "v2v_true_end_ms": 2498.553399986122,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 4,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 334.2,
+              "input_guard_done": 334.3,
+              "retrieval_done": 707.2,
+              "llm_first_token": 1881.6,
+              "first_sentence_ready": 1999.5,
+              "output_guard_done": 2000.4,
+              "tts_first_chunk": 2065.0,
+              "first_audio_sent": 2065.3,
+              "llm_done": 2948.6
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.4,
+            "asr_decode_ms": 333.4,
+            "asr_avg_logprob": -0.048,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-03",
+          "ok": true,
+          "route": "answer",
+          "transcript": "is National Roaming Free.",
+          "v2v_true_end_ms": 3149.2370000341907,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 5,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 522.9,
+              "input_guard_done": 523.1,
+              "retrieval_done": 877.8,
+              "llm_first_token": 2057.2,
+              "first_sentence_ready": 2583.7,
+              "output_guard_done": 2584.6,
+              "tts_first_chunk": 2728.0,
+              "first_audio_sent": 2728.4,
+              "llm_done": 3143.9
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 522.5,
+            "asr_avg_logprob": -0.242,
+            "guard_hits": {},
+            "top_score": 0.9999,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-04",
+          "ok": true,
+          "route": "answer",
+          "transcript": "is the smart. 299 plan.",
+          "v2v_true_end_ms": 2846.092800027691,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 7,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 566.7,
+              "input_guard_done": 566.8,
+              "retrieval_done": 934.9,
+              "llm_first_token": 2268.7,
+              "first_sentence_ready": 2769.1,
+              "output_guard_done": 2770.1,
+              "tts_first_chunk": 2886.2,
+              "first_audio_sent": 2886.6,
+              "llm_done": 3888.5
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 566.3,
+            "asr_avg_logprob": -0.31,
+            "guard_hits": {},
+            "top_score": 0.9999,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-05",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How long is the porting code valid?",
+          "v2v_true_end_ms": 3090.631700004451,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 8,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 762.5,
+              "input_guard_done": 762.7,
+              "retrieval_done": 1139.4,
+              "llm_first_token": 2360.8,
+              "first_sentence_ready": 2636.6,
+              "output_guard_done": 2637.6,
+              "tts_first_chunk": 2715.3,
+              "first_audio_sent": 2715.5,
+              "llm_done": 3171.0
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 762.0,
+            "asr_avg_logprob": -0.068,
+            "guard_hits": {},
+            "top_score": 0.0201,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-06",
+          "ok": true,
+          "route": "answer",
+          "transcript": "the postpaid bill do.",
+          "v2v_true_end_ms": 3039.1403999528848,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 9,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 651.3,
+              "input_guard_done": 651.5,
+              "retrieval_done": 1042.1,
+              "llm_first_token": 2216.1,
+              "first_sentence_ready": 2539.8,
+              "output_guard_done": 2541.0,
+              "tts_first_chunk": 2628.1,
+              "first_audio_sent": 2628.3,
+              "llm_done": 3757.4
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 651.0,
+            "asr_avg_logprob": -0.33,
+            "guard_hits": {},
+            "top_score": 0.9358,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-07",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I block a lost SIM?",
+          "v2v_true_end_ms": 3401.8872000160627,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 10,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 392.9,
+              "input_guard_done": 393.0,
+              "retrieval_done": 771.3,
+              "llm_first_token": 1843.4,
+              "first_sentence_ready": 2755.5,
+              "output_guard_done": 2756.5,
+              "tts_first_chunk": 2987.7,
+              "first_audio_sent": 2988.1,
+              "llm_done": 3245.0
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.1,
+            "asr_decode_ms": 392.4,
+            "asr_avg_logprob": -0.191,
+            "guard_hits": {},
+            "top_score": 0.9998,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-08",
+          "ok": true,
+          "route": "answer",
+          "transcript": "What are the store timings on Sunday?",
+          "v2v_true_end_ms": 3458.641900040675,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 11,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 709.2,
+              "input_guard_done": 709.3,
+              "retrieval_done": 1101.4,
+              "llm_first_token": 2356.8,
+              "first_sentence_ready": 2902.9,
+              "output_guard_done": 2903.9,
+              "tts_first_chunk": 3018.4,
+              "first_audio_sent": 3018.6,
+              "llm_done": 3412.0
+            },
+            "hangover_ms": 448.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 708.7,
+            "asr_avg_logprob": -0.044,
+            "guard_hits": {},
+            "top_score": 0.8737,
+            "fallbacks": [],
+            "language": "en"
+          }
+        },
+        {
+          "clip": "bench-bench-09",
+          "ok": true,
+          "route": "answer",
+          "transcript": "How do I set up AutoP?",
+          "v2v_true_end_ms": 3086.1579999909736,
+          "server": {
+            "type": "turn_metrics",
+            "turn": 12,
+            "route": "answer",
+            "interrupted": false,
+            "timings_ms": {
+              "asr_final": 615.1,
+              "input_guard_done": 615.2,
+              "retrieval_done": 996.0,
+              "llm_first_token": 2328.5,
+              "first_sentence_ready": 2628.3,
+              "output_guard_done": 2629.3,
+              "tts_first_chunk": 2701.5,
+              "first_audio_sent": 2701.7,
+              "llm_done": 3505.3
+            },
+            "hangover_ms": 416.0,
+            "provider": "ollama",
+            "asr_queue_wait_ms": 0.2,
+            "asr_decode_ms": 614.7,
+            "asr_avg_logprob": -0.221,
+            "guard_hits": {},
+            "top_score": 0.9435,
+            "fallbacks": [],
+            "language": "en"
+          }
+        }
+      ]
+    }
+  ]
+}

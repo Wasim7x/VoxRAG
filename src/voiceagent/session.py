@@ -144,8 +144,10 @@ class CallSession:
         self.tasks: set[asyncio.Task] = set()
         self.dead_turns: set[int] = set()
         self.hints: list[str] = []  # scripted transcripts for MockASR (tests, load test)
+        self.asr_language: str | None = None  # detected on the first clear turn, then reused
         self.speech_started_while_speaking = False
         self.pending_prefix = ""  # transcript of a turn cut off before any audio was played
+        self.pending_audio: np.ndarray | None = None  # same, when it was cut off before ASR finished
         self.last_activity = time.monotonic()
         self.silence_stage = 0
         self.reasks = 0
@@ -432,7 +434,9 @@ class CallSession:
             if len(audio) < 8000:
                 continue
             hint = self.hints[0] if self.hints else None
-            res = await loop.run_in_executor(self.svc.asr_pool, self.svc.asr.transcribe, audio, True, hint)
+            res = await loop.run_in_executor(
+                self.svc.asr_pool, self.svc.asr.transcribe, audio, True, hint, self.asr_language
+            )
             if res.text and res.text != last and self.endpointer.in_speech:
                 last = res.text
                 self.send({"type": "partial_transcript", "text": redact(res.text)})
@@ -516,11 +520,20 @@ class CallSession:
         started: list[float] = []
         hint = self.hints.pop(0) if self.hints else None
 
+        lang = self.asr_language
+        cfg = self.s.asr
+
         def job() -> ASRResult:
             started.append(time.perf_counter())
-            return self.svc.asr.transcribe(audio, False, hint)
+            res = self.svc.asr.transcribe(audio, False, hint, lang)
+            if lang is not None and res.low_confidence(cfg.min_avg_logprob, cfg.max_no_speech_prob):
+                # maybe the caller switched language: decode again with detection
+                res = self.svc.asr.transcribe(audio, False, hint, None)
+            return res
 
         res = await loop.run_in_executor(self.svc.asr_pool, job)
+        if cfg.sticky_language and not res.low_confidence(cfg.min_avg_logprob, cfg.max_no_speech_prob):
+            self.asr_language = res.language
         wait = (started[0] - submitted) if started else 0.0
         self.svc.metrics.asr_queue_wait.observe(wait)
         self.svc.asr_waits.append(wait)
@@ -546,6 +559,11 @@ class CallSession:
             "hangover_ms": hangover_s * 1000,
         }
         self.sm.to(CallState.THINKING)
+        if audio is not None and self.pending_audio is not None:
+            # the previous utterance was cut off by this one before it was transcribed: decode both together
+            cap = int(self.s.endpointing.max_utterance_s * 16000)
+            audio = np.concatenate([self.pending_audio, audio])[-cap:]
+        self.pending_audio = None
         try:
             if audio is not None:
                 asr, asr_wait = await self._transcribe(audio)
@@ -568,10 +586,14 @@ class CallSession:
             await self._wait_played(spoken)
             heard_complete = True
         except asyncio.CancelledError:
-            if spoken.play_start is None and user_text and not res.sentences:
-                # Cut off before any audio: keep the words so the next utterance continues them.
-                self.pending_prefix = user_text
-                user_text = ""
+            if spoken.play_start is None and not res.sentences:
+                # Cut off before any audio (usually the caller paused mid-sentence and went on): keep the
+                # words, or the audio if ASR had not finished, so the next utterance continues them.
+                if user_text:
+                    self.pending_prefix = user_text
+                    user_text = ""
+                elif asr is None and audio is not None:
+                    self.pending_audio = audio
             raise
         finally:
             self._after_turn(user_text, res, spoken, heard_complete, asr, asr_wait, record)

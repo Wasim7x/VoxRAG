@@ -32,9 +32,12 @@ class ASR(ABC):
     model: str = ""
 
     @abstractmethod
-    def transcribe(self, audio: np.ndarray, partial: bool = False, hint: str | None = None) -> ASRResult:
+    def transcribe(
+        self, audio: np.ndarray, partial: bool = False, hint: str | None = None, language: str | None = None
+    ) -> ASRResult:
         """Decode float32 16 kHz mono audio. `partial` asks for the cheapest settings.
 
+        `language` skips language detection (the session passes the language detected earlier in the call).
         `hint` is only used by MockASR (a scripted transcript sent by a test or load-test client)."""
 
     def warmup(self) -> None:
@@ -51,7 +54,9 @@ class MockASR(ASR):
         self.default_text = default_text
         self.delay_s = delay_s
 
-    def transcribe(self, audio: np.ndarray, partial: bool = False, hint: str | None = None) -> ASRResult:
+    def transcribe(
+        self, audio: np.ndarray, partial: bool = False, hint: str | None = None, language: str | None = None
+    ) -> ASRResult:
         import time
 
         if self.delay_s:
