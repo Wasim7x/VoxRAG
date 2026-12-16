@@ -221,3 +221,27 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- project specific ---
+.env
+.venv/
+models/
+data/downloads/
+data/asr/
+data/noise/
+data/audio/
+data/index/
+data/state/
+data/logs/
+data/quarantine_report.json
+results/tmp/
+*.wav
+*.flac
+*.mp3
+*.onnx
+*.bin
+*.npy
+*.db
+*.db-wal
+*.db-shm
+.ruff_cache/

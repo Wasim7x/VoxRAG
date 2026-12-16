@@ -22,7 +22,7 @@ audio:
 
 vad:
   backend: silero              # silero | energy (energy is for tests only)
-  model_path: models/silero_vad.onnx
+  model_path: auto            # auto = Silero VAD v6 ONNX bundled with faster-whisper
   threshold: 0.5
   neg_threshold: 0.35          # hysteresis: speech continues until prob drops below this
 

@@ -1,0 +1,44 @@
+# Fixed replies. The LLM never writes these; the server plays them (audio is pre-synthesised at
+# startup). {company} and {topics} are filled from configs/default.yaml and the KB index.
+greeting:
+  en: "Hello, thank you for calling {company}. How can I help you today?"
+  hinglish: "Namaste, {company} mein call karne ke liye dhanyavaad. Main aapki kya madad kar sakti hoon?"
+goodbye:
+  en: "Thank you for calling {company}. Goodbye."
+  hinglish: "{company} ko call karne ke liye dhanyavaad. Alvida."
+thanks:
+  en: "You are welcome. Is there anything else I can help with?"
+  hinglish: "Koi baat nahi. Kya main aur kuch madad kar sakti hoon?"
+capabilities:
+  en: "I can answer questions about {company} {topics}."
+  hinglish: "Main {company} ke {topics} ke baare mein sawaalon ka jawab de sakti hoon."
+blocked:
+  en: "Sorry, I cannot help with that request. I can answer questions about {company} services."
+  hinglish: "Maaf kijiye, main is request mein madad nahi kar sakti. Main {company} ki services ke baare mein bata sakti hoon."
+blocked_end:
+  en: "I am not able to continue this call. Thank you for calling {company}. Goodbye."
+  hinglish: "Main yeh call aage nahi badha sakti. {company} ko call karne ke liye dhanyavaad. Alvida."
+out_of_context:
+  en: "Sorry, that is outside what I can help with. I can answer questions about {company} plans, billing, SIM and network services."
+  hinglish: "Maaf kijiye, yeh meri madad ke daayre se bahar hai. Main {company} ke plans, billing, SIM aur network services ke baare mein bata sakti hoon."
+no_answer:
+  en: "I do not have that information. I can connect you to a human agent if you like."
+  hinglish: "Mere paas yeh jaankari nahi hai. Aap chahein to main aapko ek human agent se connect kar sakti hoon."
+handoff:
+  en: "I could not understand you clearly. Let me connect you to a human agent."
+  hinglish: "Main aapki baat saaf nahi samajh paayi. Main aapko ek human agent se connect karti hoon."
+reask:
+  en: "Sorry, I did not catch that. Could you please repeat?"
+  hinglish: "Maaf kijiye, main samajh nahi paayi. Kya aap dobara bol sakte hain?"
+still_there:
+  en: "Are you still there?"
+  hinglish: "Kya aap abhi bhi line par hain?"
+busy:
+  en: "All our lines are busy right now. Please call again in a few minutes."
+  hinglish: "Abhi saari lines busy hain. Kripya kuch der baad dobara call karein."
+memory_empty:
+  en: "I do not have any earlier conversation with you to refer to."
+  hinglish: "Mere paas aapke saath pichli koi baatcheet ka record nahi hai."
+forgotten:
+  en: "Done. I have deleted your previous conversations."
+  hinglish: "Ho gaya. Maine aapki pichli baatcheet delete kar di hai."
