@@ -74,6 +74,8 @@ class ASRConfig(BaseModel):
     min_avg_logprob: float = -1.0
     max_no_speech_prob: float = 0.6
     max_reasks: int = 2
+    languages: list[str] = Field(default_factory=lambda: ["en", "hi"])
+    mock_delay_ms: int = 0
 
 
 class TTSConfig(BaseModel):
@@ -132,6 +134,7 @@ class RAGConfig(BaseModel):
     reranker: str = "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
     chunk_tokens: int = 200
     chunk_overlap_tokens: int = 30
+    merge_sections: bool = True
     candidates: int = 20
     rerank_top_n: int = 20
     final_k: int = 4

@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "date": "2026-12-16T22:10:26",
+    "command": "scripts/eval_rag.py --select",
+    "git_commit": "214152b",
+    "hardware": {
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13980HX",
+      "cores_physical": 24,
+      "cores_logical": 32,
+      "ram_gb": 31.7,
+      "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "os": "Windows 10",
+      "python": "3.11.15"
+    },
+    "synthetic_data": true
+  },
+  "split": "dev",
+  "n_questions": 32,
+  "embedders": {
+    "intfloat/multilingual-e5-small": {
+      "dense": {
+        "recall@1": 0.719,
+        "recall@3": 0.938,
+        "recall@5": 0.969,
+        "recall@10": 1.0,
+        "mrr": 0.827,
+        "latency_ms": {
+          "n": 32,
+          "p50": 15.9,
+          "p95": 17.1,
+          "mean": 16.1
+        },
+        "n": 32
+      },
+      "hybrid": {
+        "recall@1": 0.844,
+        "recall@3": 0.969,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.909,
+        "latency_ms": {
+          "n": 32,
+          "p50": 16.4,
+          "p95": 20.2,
+          "mean": 16.7
+        },
+        "n": 32
+      },
+      "load_s": 15.8,
+      "index_s": 4.1,
+      "dim": 384
+    },
+    "intfloat/multilingual-e5-base": {
+      "dense": {
+        "recall@1": 0.688,
+        "recall@3": 0.938,
+        "recall@5": 0.969,
+        "recall@10": 1.0,
+        "mrr": 0.813,
+        "latency_ms": {
+          "n": 32,
+          "p50": 27.0,
+          "p95": 31.6,
+          "mean": 27.4
+        },
+        "n": 32
+      },
+      "hybrid": {
+        "recall@1": 0.844,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.917,
+        "latency_ms": {
+          "n": 32,
+          "p50": 27.8,
+          "p95": 30.4,
+          "mean": 28.1
+        },
+        "n": 32
+      },
+      "load_s": 7.2,
+      "index_s": 10.1,
+      "dim": 768
+    },
+    "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2": {
+      "dense": {
+        "recall@1": 0.469,
+        "recall@3": 0.781,
+        "recall@5": 0.844,
+        "recall@10": 0.875,
+        "mrr": 0.641,
+        "latency_ms": {
+          "n": 32,
+          "p50": 15.6,
+          "p95": 17.1,
+          "mean": 15.8
+        },
+        "n": 32
+      },
+      "hybrid": {
+        "recall@1": 0.719,
+        "recall@3": 0.875,
+        "recall@5": 0.906,
+        "recall@10": 1.0,
+        "mrr": 0.813,
+        "latency_ms": {
+          "n": 32,
+          "p50": 15.4,
+          "p95": 19.0,
+          "mean": 15.9
+        },
+        "n": 32
+      },
+      "load_s": 3.4,
+      "index_s": 2.0,
+      "dim": 384
+    }
+  },
+  "rerankers": {
+    "cross-encoder/ms-marco-MiniLM-L6-v2": {
+      "recall@1": 0.781,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.885,
+      "latency_ms": {
+        "n": 32,
+        "p50": 331.7,
+        "p95": 356.9,
+        "mean": 333.6
+      },
+      "n": 32,
+      "top10": {
+        "recall@1": 0.781,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.885,
+        "latency_ms": {
+          "n": 32,
+          "p50": 172.1,
+          "p95": 185.0,
+          "mean": 168.8
+        },
+        "n": 32
+      }
+    },
+    "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1": {
+      "recall@1": 0.844,
+      "recall@3": 0.969,
+      "recall@5": 0.969,
+      "recall@10": 1.0,
+      "mrr": 0.91,
+      "latency_ms": {
+        "n": 32,
+        "p50": 650.6,
+        "p95": 691.3,
+        "mean": 653.1
+      },
+      "n": 32,
+      "top10": {
+        "recall@1": 0.844,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.917,
+        "latency_ms": {
+          "n": 32,
+          "p50": 334.3,
+          "p95": 365.3,
+          "mean": 335.4
+        },
+        "n": 32
+      }
+    },
+    "BAAI/bge-reranker-v2-m3": {
+      "recall@1": 0.906,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.953,
+      "latency_ms": {
+        "n": 32,
+        "p50": 7769.9,
+        "p95": 8462.0,
+        "mean": 7818.5
+      },
+      "n": 32,
+      "top10": {
+        "recall@1": 0.906,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "recall@10": 1.0,
+        "mrr": 0.953,
+        "latency_ms": {
+          "n": 32,
+          "p50": 3762.6,
+          "p95": 5288.5,
+          "mean": 4003.1
+        },
+        "n": 32
+      }
+    }
+  },
+  "chunking": {
+    "merge_sections": {
+      "recall@1": 0.844,
+      "recall@3": 0.969,
+      "recall@5": 0.969,
+      "recall@10": 1.0,
+      "mrr": 0.91,
+      "latency_ms": {
+        "n": 32,
+        "p50": 690.6,
+        "p95": 709.9,
+        "mean": 688.6
+      },
+      "n": 32,
+      "n_chunks": 95
+    },
+    "one_chunk_per_section": {
+      "recall@1": 0.844,
+      "recall@3": 1.0,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "mrr": 0.917,
+      "latency_ms": {
+        "n": 32,
+        "p50": 426.3,
+        "p95": 668.2,
+        "mean": 459.5
+      },
+      "n": 32,
+      "n_chunks": 214
+    }
+  },
+  "selection_rule": "fastest embedder with hybrid MRR >= best - 0.02",
+  "selected_embedder": "intfloat/multilingual-e5-small"
+}

@@ -129,6 +129,7 @@ rag:
   reranker: cross-encoder/mmarco-mMiniLMv2-L12-H384-v1
   chunk_tokens: 200
   chunk_overlap_tokens: 30
+  merge_sections: true         # merge short adjacent sections up to chunk_tokens (see DECISIONS)
   candidates: 20               # dense and BM25 each return this many before fusion
   rerank_top_n: 20
   final_k: 4
@@ -174,7 +175,7 @@ guardrails:
   groundedness: true
   groundedness_min_overlap: 0.3
   allowed_url_domains: [zyntel.example]
-  allowed_phone_numbers: ["1800 555 0199", "5995"]   # fictional support numbers used in the KB
+  allowed_phone_numbers: ["1800 555 0199", "5995", "+91 22 5550 0199"]   # fictional support numbers used in the KB
 
 metrics:
   turn_log: data/logs/turns.jsonl
