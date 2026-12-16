@@ -187,12 +187,17 @@ async def eval_answers(settings, items: list[dict], judge: Judge, router=None) -
             )
             row["faithful_proxy"] = round(proxy_faithfulness(res.reply, ctx_text), 3)
             row["correct_proxy"] = proxy_correct(res.reply, it["reference"])
-            row["faithful_judge"] = await judge.ask(faithfulness_prompt(res.reply, ctx_text))
-            row["correct_judge"] = await judge.ask(
-                correctness_prompt(it["question"], res.reply, it["reference"])
-            )
+            row["_judge"] = (faithfulness_prompt(res.reply, ctx_text), correctness_prompt(
+                it["question"], res.reply, it["reference"]))  # fmt: skip
         per.append(row)
         print(f"{it['id']} {it['type']:<10} {res.route:<14} {res.reply[:70]!r}")
+    # Judge after all answers: interleaving two local models makes Ollama reload one on every call
+    # (both do not fit in GPU memory), which would inflate the answerer's first-token latency.
+    for row in per:
+        prompts = row.pop("_judge", None)
+        if prompts:
+            row["faithful_judge"] = await judge.ask(prompts[0])
+            row["correct_judge"] = await judge.ask(prompts[1])
 
     def rate(rows, key, val=True):
         vals = [r.get(key) for r in rows if r.get(key) is not None]

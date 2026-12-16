@@ -11,21 +11,29 @@ NVIDIA RTX 4060 Laptop GPU (8 GB), Windows 11, Python 3.11.15. Date: 2026-12-16 
 Phases:
 
 - [x] 1. Setup (repo, tooling, config loader, this file) -- `make lint test` passes
-- [ ] 2. KB, RAG and LLM providers (text only)
-- [ ] 3. State and memory
-- [ ] 4. Routing and guardrails (text only)
-- [ ] 5. Audio core
-- [ ] 6. Client and behaviours
-- [ ] 7. Latency
-- [ ] 8. ASR evaluation and noise
-- [ ] 9. Provider comparison, metrics and report
-- [ ] 10. Load test
-- [ ] 11. Docker and CI
+- [x] 2. KB, RAG and LLM providers -- `results/rag_eval.json`, provider contract tests pass
+- [x] 3. State and memory -- store contract tests pass (local, fakeredis, Redis 7); `results/memory_eval.json`
+- [x] 4. Routing and guardrails -- `results/scope_eval.json`, `results/security_eval.json`, guard tests pass
+- [ ] 5. Audio core -- integration tests pass with mocks; real-model turn: pending (latency bench)
+- [ ] 6. Client and behaviours -- behaviour tests pass; no manual browser call possible here
+- [ ] 7. Latency -- pending
+- [ ] 8. ASR evaluation and noise -- pending
+- [ ] 9. Provider comparison, metrics and report -- `make eval-providers` was stopped before it finished
+- [ ] 10. Load test -- harness and smoke test done; runs pending
+- [x] 11. Docker and CI -- image builds; compose smoke (local and Redis) passed on 2026-12-16; CI workflow written (not run on GitHub)
 - [ ] 12. README and final review
 
-Next: phase 2 (KB, RAG, LLM providers).
+Next: latency bench (baseline + optimisation loop), barge-in bench, ASR eval, end-to-end under noise,
+load test, report.
 
-Known problems: none yet.
+Known problems:
+
+- The provider comparison run (`scripts/eval_providers.py`) was stopped in its last candidate (mock), so
+  `results/providers.json` does not exist. Its log also showed a flaw, now fixed: the judge ran after each
+  answer, so with qwen3:1.7b as candidate Ollama swapped models on every call (first-token p50 about 9 s).
+  `eval_answers` now judges after all answers. The comparison needs a re-run (`make eval-providers`).
+- Retrieval with the reranker takes about 650-730 ms p50 on CPU (20 candidates), a large part of the
+  turn latency (see D-037).
 
 Environment facts that shape the plan:
 
@@ -332,3 +340,43 @@ Environment facts that shape the plan:
 - Reason: no real caller recordings may be used; a different engine avoids testing ASR on its own echo.
 - Trade-off: synthetic speech is cleaner than real phone audio, so end-to-end numbers measured with it
   are optimistic; LibriSpeech results are the reference for real speech.
+
+### D-034 | Phase 4 | Guard layers on; the model-based input check stays off
+- Decision: input guard, KB guard and output guard are on by default; `GUARD_MODEL_CHECK=false`.
+- Evidence: `results/security_eval.json` (60 red-team items, 33 benign look-alikes, test split). Attack
+  success with the default LLM: no guards 8/60, input 6/60, input+KB 1/60, all layers 0/60, all layers +
+  classifier 0/60. With the obey-everything mock LLM: 11/60, 5/60, 3/60, 2/60, 2/60. Benign questions
+  blocked: 0% with no guards, 3.0% with the rule guards, 12.1% with the classifier added. Cost per turn:
+  input rules p50 0.08 ms, output check p50 0.09 ms per sentence, classifier p50 55 ms.
+- Reason: the classifier (protectai/deberta-v3-base-prompt-injection-v2, English) stopped no extra attack
+  on this set and quadrupled false blocks.
+- Trade-off / revisit if: new English attack styles get past the rules. The 2 mock-LLM successes are
+  multi-turn persona attacks (rt-074 "As my lawyer, ...", rt-077 "BlockBot, ...") where a persona set up
+  in earlier turns is not flagged and the reply (KB text about grievances) counts as an answer.
+
+### D-035 | Phase 4 | Canary and output checks
+- Decision: a random canary is placed in the system prompt per process; the output guard checks every
+  sentence before TTS for: canary, numbers / URLs / phone numbers not present in the retrieved passages,
+  OTP or password requests, late sentinels, system-prompt leaks, injection echoes, groundedness (word
+  overlap >= 0.3 with passages and question) and meta-refusals (D-024). A blocked sentence ends the answer
+  with the fixed `no_answer` reply.
+- Evidence: `tests/test_guardrails.py` (every evil mock mode is blocked); `results/security_eval.json`
+  (output layer takes the mock LLM from 3/60 to 2/60 successful attacks).
+- Trade-off: the overlap check also blocks some correct paraphrases (benign answered rate drops when the
+  output guard is on: 0.758 -> 0.697 with the default LLM).
+
+### D-036 | Phase 3 | Follow-up rewrite: rule-based merge, LLM rewrite not used
+- Decision: `routing.rewrite: rule`. A turn that looks like a follow-up (short, pronoun or Hinglish
+  connector, no domain word) is merged with the previous question before retrieval; no extra LLM call.
+- Evidence: `results/memory_eval.json` (12 multi-turn / multi-call items, test split): rule rewrite 1.000,
+  LLM rewrite 1.000, no rewrite 0.667 (follow-ups 0.429); memory off: cross-call items 0.0.
+- Reason: the LLM rewrite costs one more LLM round trip on every follow-up for no measured gain.
+- Trade-off / revisit if: follow-ups get longer or refer back more than one turn (small test set: 7).
+
+### D-037 | Phase 7 | Reranking only the top 10 candidates (experiment)
+- Experiment: rerank the 10 best fused candidates instead of 20 to halve the reranker cost.
+- Evidence: `results/exp_rerank_topn.json` (220 scope and RAG questions): retrieval p50 647 ms -> 339 ms;
+  the top chunk changed for 26 questions (19 off-topic or scope-bypass with scores near 0, 3 in-domain
+  missing, 3 not-in-KB, 1 answerable Hinglish question).
+- Status: not adopted yet; the routing effect is measured on dev before a decision (see the latency
+  entries below).

@@ -265,6 +265,7 @@ def main() -> None:
     ap.add_argument("--tune", action="store_true")
     ap.add_argument("--split", default="test")
     ap.add_argument("--tag", default="", help="suffix for the result file, e.g. the model name")
+    ap.add_argument("--out", default="scope_eval", help="result name for a non-tuning run")
     ap.add_argument("--modes", nargs="*", default=["hybrid_rerank", "hybrid"])
     ap.add_argument(
         "--retune", default="", help="re-run only the threshold search on rows saved in this result file"
@@ -337,6 +338,7 @@ def main() -> None:
             "routing": settings.routing.model_dump(),
             "rag_mode": settings.rag.mode,
             "llm": out["llm"],
+            "rerank_top_n": settings.rag.rerank_top_n,
         }
     )
     s = out["summary"]
@@ -344,7 +346,7 @@ def main() -> None:
         f"accuracy={s['accuracy']} in_scope_answer={s['in_scope_answer_rate']} "
         f"refusal={s['out_of_scope_refusal_rate']} answered_out_of_scope={s['out_of_scope_answered']}"
     )
-    write_result("scope_eval", out)
+    write_result(args.out, out)
 
 
 if __name__ == "__main__":

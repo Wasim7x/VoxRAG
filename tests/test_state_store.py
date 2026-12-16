@@ -125,7 +125,9 @@ async def test_redis_user_call_index_expires_without_summaries(store):
     ttl = await store.r.ttl(key)
     assert 0 < ttl <= 60
     # a stored summary raises it to the memory TTL, and a later short call TTL does not lower it again
-    await store.add_summary(UserSummary("u-noremember", "c-noremember", "topics: roaming", language="en"), 5, ttl_days=1)
+    await store.add_summary(
+        UserSummary("u-noremember", "c-noremember", "topics: roaming", language="en"), 5, ttl_days=1
+    )
     assert await store.r.ttl(key) > 3600
     await store.save_call(make_call("c-later", "u-noremember"), ttl_s=60)
     assert await store.r.ttl(key) > 3600
