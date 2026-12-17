@@ -105,11 +105,11 @@ def latency() -> tuple[str, str]:
     total = fin["v2v_endpoint_ms"]["p50"] or 0
     b = fin["budget_ms"]
     stage_rows = []
-    tried = {
-        "asr": "model size (tiny/base/small), int8, greedy, no timestamps, partials off/on",
-        "retrieval": "reranker input 20 vs 10 candidates, reranker on/off",
-        "llm_first_token": "model choice, warm-up, keep_alive, short system prompt",
-        "tts_first_chunk": "first-chunk rule (short first sentence), cached audio for fixed replies",
+    tried = {  # only changes that were measured (runs below, or the named result / decision)
+        "asr": "language detected once per call (D-038); model size in the ASR table",
+        "retrieval": "rerank 20 vs 10 candidates (D-037); reranker on/off in the RAG table",
+        "llm_first_token": "qwen3.5 vs qwen3:1.7b on dev (D-023); Groq run below",
+        "endpointing_hangover": "fixed at 400 ms (D-029); not tuned",
     }
     for k, v in b.items():
         share = (
